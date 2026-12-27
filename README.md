@@ -1,0 +1,28 @@
+# Counsellor tools
+
+Small browser tools for making personalised learner documents. No server and no build step: GitHub Pages serves the files as they are.
+
+## Folders
+
+- `index.html` – the home page that lists every tool.
+- `handout/` – the learner handout builder (7-page guide, saved as a PDF).
+- `data/universities.json` – the university guide, shared by every tool. One record per programme:
+  `n` university, `p` programme, `t` total fee, `s` per semester, `a` approvals, `e` EMI from, `f` why it fits, `o` fee offer, `x` extra details (not printed), `c` course, `v` 1 = fee needs checking.
+
+## Adding a tool
+
+1. Make a folder, for example `scholarship/`, with its own `index.html`.
+2. Add one line to the `TOOLS` list in the home page's `index.html`, with `ready:true`.
+3. Reuse what is already here:
+   - Load the university guide with `fetch('../data/universities.json')`.
+   - Read the advisor's details from `localStorage` key `cvAdvisor` (adv, role, phone, help).
+   - Read saved universities, notes, document lists and WhatsApp messages from `localStorage` key `cvLib`.
+   - Build PDFs the same way as `handout/`: html2canvas and jsPDF from cdnjs.
+
+## Updating the university guide
+
+Replace `data/universities.json` with a new export in the same format. Fees in the current file are historical and should be checked before they go to a learner.
+
+## Privacy
+
+GitHub Pages sites are public: anyone with the link can open every file here. Keep internal figures and anything about learners out of this repository. Saved items stay in each person's own browser.

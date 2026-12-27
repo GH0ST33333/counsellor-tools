@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Counsellor tools</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef2fb,#0b1430);--panel:light-dark(#fff,#13204a);--ink:light-dark(#0e1a3a,#e9eeff);--mute:light-dark(#55607d,#a9b4d6);--line:light-dark(#d6ddef,#2a3970);--blue:#1044E9;--mint:#16DDB6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Montserrat,system-ui,sans-serif}
+header{background:var(--blue);color:#fff;padding:40px 20px 56px}
+header div,main{max-width:960px;margin:0 auto}
+h1{margin:0;font:italic 600 clamp(32px,6vw,48px)/1.1 "Playfair Display",Georgia,serif}
+h1 span{color:var(--mint)}
+header p{margin:10px 0 0;color:#dbe4ff;max-width:560px}
+main{padding:0 20px 40px;margin-top:-28px;display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+a.card,div.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;color:inherit;text-decoration:none;min-height:150px}
+a.card:hover,a.card:focus-visible{border-color:var(--blue);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 30%,transparent)}
+.card h2{margin:0 0 6px;font-size:19px}
+.card p{margin:0;color:var(--mute);font-size:14px}
+.tag{display:inline-block;margin-top:12px;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--mint);color:#06322c}
+.soon .tag{background:var(--line);color:var(--mute)}
+</style>
+</head>
+<body>
+<header><div><h1>Counsellor <span>tools</span></h1><p>Make personalised learner documents in a minute. Your details and saved universities are shared by every tool here, on this device.</p></div></header>
+<main id="tools"></main>
+<script>
+{
+// To add a tool: put it in its own folder (for example scholarship/index.html) and add one line here.
+const TOOLS = [
+  {name:'Learner handout', path:'handout/', about:'A 7-page College Vidya guide with the learner\'s shortlist, saved as a PDF.', ready:true},
+  {name:'Scholarship offer maker', path:'scholarship/', about:'A PDF scholarship offer for one learner.', ready:false},
+  {name:'Voucher maker', path:'voucher/', about:'A cashback or coupon voucher as a PDF.', ready:false}
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('tools').innerHTML = TOOLS.map(t => t.ready
+  ? `<a class="card" href="${esc(t.path)}"><h2>${esc(t.name)}</h2><p>${esc(t.about)}</p><span class="tag">Open</span></a>`
+  : `<div class="card soon"><h2>${esc(t.name)}</h2><p>${esc(t.about)}</p><span class="tag">Coming soon</span></div>`).join('');
+}
+</script>
+</body>
+</html>
