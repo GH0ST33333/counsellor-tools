@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>University hub</title>
+<meta name="claude:search" content="A counsellor's directory of online universities. Search and filter universities, open one to see its fees, specialisations, learning, exams, projects, placements, reviews and pitch notes, compare up to three side by side, and add or edit universities. College Vidya blue with italic serif headings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500;1,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1330);--soft:light-dark(#f3f6ff,#121c42);--line:light-dark(#d6ddef,#26336a);--ink:light-dark(#0e1a3a,#eef2ff);--mut:light-dark(#55607d,#a9b6dc);--blue:#1044E9;--deep:light-dark(#0c3ccf,#0a2aa0);--mint:#16DDB6;--warn:light-dark(#fff7e0,#3a2f0a);--warnink:light-dark(#3a2a00,#ffe7a8);--red:light-dark(#c8341d,#ff8a75)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,Arial,sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+:root[data-theme=dark] a,.dk a{color:#8fb0ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) a{color:#8fb0ff}}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-style:italic;line-height:1.08;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.band{padding:clamp(22px,4vw,44px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.top{background:var(--blue);color:#fff}
+header.top .row{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header.top img{height:44px;width:auto;display:block}
+header.top nav{display:flex;gap:8px;flex-wrap:wrap}
+.nb{background:transparent;border:1.5px solid rgba(255,255,255,.5);color:#fff;border-radius:999px;padding:9px 16px;min-height:44px;font-weight:600;font-size:15px}
+.nb.on{background:#fff;color:var(--blue);border-color:#fff}
+.hero h1{font-size:clamp(34px,5vw,52px);font-weight:700;margin:22px 0 8px;color:#fff}
+.hero h1 b{font:800 1em/1 Montserrat,Arial,sans-serif;font-style:normal;color:var(--mint);letter-spacing:-1px}
+.hero p{margin:0;color:#dbe4ff;max-width:640px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.tools input,.tools select{min-height:46px;border-radius:12px;border:0;padding:10px 14px;font-size:16px;background:#fff;color:#0e1a3a}
+.tools input{flex:1 1 260px}
+.tools select{flex:0 1 190px}
+.chip{border:1.5px solid rgba(255,255,255,.55);background:transparent;color:#fff;border-radius:999px;padding:8px 14px;min-height:44px;font-weight:600;font-size:14px}
+.chip[aria-pressed=true]{background:var(--mint);border-color:var(--mint);color:#06322c}
+.count{margin:18px 0 0;color:#dbe4ff;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}
+.card{border:1.5px solid var(--line);border-radius:18px;padding:16px 18px;background:var(--bg);display:flex;flex-direction:column;gap:8px;position:relative;text-align:left;width:100%}
+.card:hover{border-color:var(--blue)}
+.card.pri{background:var(--soft);border-color:color-mix(in srgb,var(--blue) 55%,var(--line))}
+.card h3{font-size:22px;font-weight:700;padding-right:30px}
+.card .loc{font-size:14px;color:var(--mut)}
+.card .fee{font-weight:800;color:var(--blue);font-size:17px}
+:root[data-theme=dark] .card .fee{color:#8fb0ff}
+.card .fee small{display:block;font-weight:600;color:var(--mut);font-size:12.5px}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.tag{font-size:12.5px;font-weight:600;padding:2px 9px;border-radius:999px;border:1px solid var(--line);background:var(--bg)}
+.tag.m{background:#e6fbf6;border-color:#9ff0de;color:#06322c}
+.tag.b{background:var(--blue);border-color:var(--blue);color:#fff}
+.tag.w{background:var(--warn);border-color:transparent;color:var(--warnink)}
+.card .open{all:unset;position:absolute;inset:0;border-radius:18px;cursor:pointer}
+.card .open:focus-visible{outline:3px solid var(--mint)}
+.card label.pick{position:relative;z-index:1;display:flex;gap:8px;align-items:center;font-size:13.5px;font-weight:600;color:var(--mut);min-height:36px;align-self:flex-start}
+.card label.pick input{width:20px;height:20px;accent-color:var(--blue)}
+.cmpbar{position:sticky;bottom:0;background:var(--ink);color:var(--bg);padding:12px max(5vw,16px);display:none;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;z-index:5}
+.cmpbar.on{display:flex}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:12px;padding:11px 18px;min-height:44px;font-weight:700;font-size:15px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.mint{background:var(--mint);color:#06322c}
+.btn.light{background:#fff;color:var(--blue)}
+/* detail */
+.dhead{background:var(--blue);color:#fff}
+.dhead h1{font-size:clamp(32px,5vw,50px);font-weight:700;margin:14px 0 6px;color:#fff}
+.dhead .sub{color:#dbe4ff;font-size:15px}
+.dhead .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.dhead .acts a,.dhead .acts button{color:#fff}
+.dhead .acts .btn.light{color:var(--blue)}
+.dhead .acts .btn.ghost{color:#fff;border-color:rgba(255,255,255,.55)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:0;background:var(--deep);color:#fff}
+.stats div{padding:16px max(2vw,12px)}
+.stats strong{display:block;font:800 30px/1 Montserrat,Arial,sans-serif}
+.stats span{display:block;font-size:13px;color:#cdd9ff;margin-top:6px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:4}
+.tabs button{flex:none;border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;min-height:44px;font-weight:600;font-size:14px}
+.tabs button[aria-selected=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.sec{max-width:1240px;margin:0 auto}
+.sec h2{font-size:clamp(28px,3.6vw,38px);font-weight:700;margin:6px 0 14px}
+.sec h2 em{color:#4F74EE;font-weight:500}
+.sec h3{font-size:22px;font-weight:700;color:var(--blue);margin:22px 0 8px}
+:root[data-theme=dark] .sec h3{color:#8fb0ff}
+.lead{color:var(--mut);max-width:780px;margin:0 0 14px}
+.verdict{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.vc{border:1.5px solid var(--line);border-radius:16px;padding:14px 16px}
+.vc:first-child{border-color:var(--blue);background:var(--soft)}
+.vc b{display:block;font:italic 700 19px/1.2 "Playfair Display",Georgia,serif;margin-bottom:4px}
+.vc span{font-size:15px;color:var(--mut)}
+.qa{display:grid;gap:8px}
+.qa>div{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.qa b{background:var(--soft);padding:10px 14px;font-size:15px}
+.qa span{padding:10px 14px;font-size:15px;color:var(--mut)}
+@media(max-width:600px){.qa>div{grid-template-columns:1fr}}
+.list{list-style:none;margin:0;padding:0}
+.list li{position:relative;padding:9px 0 9px 24px;border-bottom:1px solid var(--line);font-size:15.5px}
+.list li::before{content:"";position:absolute;left:4px;top:18px;width:9px;height:9px;border-radius:50%;background:var(--blue)}
+.list.red li::before{background:#e8452c}.list.mint li::before{background:var(--mint)}
+.hint{background:var(--warn);color:var(--warnink);border-radius:0 12px 12px 0;border-left:4px solid #f2b705;padding:12px 16px;margin-top:12px;font-size:15px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.box{border:1.5px solid var(--line);border-radius:16px;padding:14px 18px}
+.box.blue{background:var(--blue);border-color:var(--blue);color:#fff}
+.box.blue .list li{border-color:#3a63ee}.box.blue .list li::before{background:var(--mint)}
+.box h4{margin:0 0 6px;font-size:13px;letter-spacing:1px;color:var(--blue)}
+.box.blue h4{color:var(--mint)}
+.trk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px}
+.trk>div{border:1px solid var(--line);border-radius:14px;padding:12px 15px}
+.trk .n{font-size:12px;font-weight:700;color:var(--blue)}
+:root[data-theme=dark] .trk .n{color:#8fb0ff}
+.trk h4{margin:2px 0 4px;font-size:16px}
+.trk p{margin:0;font-size:14.5px;color:var(--mut)}
+.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+.certs>div{background:var(--blue);color:#fff;border-radius:14px;padding:13px 15px}
+.certs h4{margin:0 0 4px;color:var(--mint);font-size:16px}
+.certs p{margin:0;font-size:14.5px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{background:var(--blue);color:#fff;text-align:left;padding:9px 10px;font-size:13px;white-space:nowrap}
+td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap}
+td.a{color:var(--blue);font-weight:800}
+:root[data-theme=dark] td.a{color:#8fb0ff}
+td small{display:block;color:var(--mut);font-size:12.5px}
+td.name{font-weight:700}
+.score{display:flex;gap:16px;align-items:center;border:1.5px solid var(--blue);border-radius:14px;padding:10px 16px;background:var(--soft);margin-bottom:8px}
+.score strong{font:800 30px/1 Montserrat,Arial,sans-serif;color:var(--blue);min-width:86px}
+:root[data-theme=dark] .score strong{color:#8fb0ff}
+.score span{color:var(--mut);font-size:15px}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px}
+.links a{display:block;border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;text-decoration:none;color:var(--ink)}
+.links a b{display:block}
+.links a span{font-size:13px;color:var(--blue);overflow-wrap:anywhere}
+:root[data-theme=dark] .links a span{color:#8fb0ff}
+.pend{border:2px dashed var(--line);border-radius:18px;padding:22px;text-align:center;color:var(--mut)}
+textarea{width:100%;min-height:180px;border:1.5px solid var(--line);border-radius:12px;padding:12px;font-size:16px;background:var(--bg)}
+form.add{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+form.add label{display:grid;gap:4px;font-size:14px;font-weight:600}
+form.add input,form.add select{min-height:46px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px;background:var(--bg)}
+form.add .wide{grid-column:1/-1}
+.msg{font-size:14px;color:var(--mut);min-height:20px}
+footer{color:var(--mut);font-size:13px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-weight:600}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top band">
+ <div class="wrap">
+  <div class="row"><img src="logo_white.png" alt="College Vidya">
+   <nav><button class="nb on" id="nav-all" type="button">Universities</button><button class="nb" id="nav-cmp" type="button">Compare</button><button class="nb" id="nav-add" type="button">Add university</button></nav></div>
+ </div>
+</header>
+<main id="view"><div class="band"><p class="lead" id="loading">Loading universities…</p></div></main>
+<div class="cmpbar" id="cmpbar"><span id="cmptxt"></span><span><button class="btn mint" id="cmpgo" type="button">Compare</button> <button class="btn ghost" id="cmpclr" type="button" style="color:inherit;border-color:currentColor">Clear</button></span></div>
+<footer class="band"><div class="wrap" id="src">Data from your course list and research notes.</div></footer>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const url=u=>/^https:\/\//.test(String(u||''))?esc(u):'';
+const inr=n=>{if(n===''||n==null||isNaN(n))return esc(n);return '\u20b9'+Number(n).toLocaleString('en-IN')};
+const rs=s=>esc(s).replace(/Rs /g,'\u20b9');
+const STATIC=!window.claude;
+let U=[],notes={},db=null,live=false,picked=new Set(),filt={q:'',pri:false,done:false,prog:'',state:''},tab='overview';
+try{picked=new Set(JSON.parse(localStorage.getItem('uh-picked')||'[]'))}catch(e){}
+const savePicked=()=>{try{localStorage.setItem('uh-picked',JSON.stringify([...picked]))}catch(e){}};
+const byOrder=(a,b)=>(a.order??999)-(b.order??999)||a.name.localeCompare(b.name);
+const progs=u=>[...new Set([...(u.sheet?.programmes||[]),...(u.sheet?.other_programmes||[])])];
+
+function list(){
+ const states=[...new Set(U.map(u=>u.state).filter(Boolean))].sort();
+ const allp=[...new Set(U.flatMap(u=>u.sheet?.programmes||[]))];
+ const q=filt.q.toLowerCase();
+ const shown=U.filter(u=>(!filt.pri||u.priority)&&(!filt.done||u.status==='done')&&(!filt.prog||(u.sheet?.programmes||[]).includes(filt.prog))&&(!filt.state||u.state===filt.state)&&(!q||[u.name,u.state,u.location,u.sheet?.uncommon,(u.sheet?.programmes||[]).join(' ')].join(' ').toLowerCase().includes(q)));
+ $('view').innerHTML=`<section class="top band hero" style="background:var(--blue);color:#fff;padding-top:0"><div class="wrap">
+  <h1>Every university, <b>one tap away.</b></h1>
+  <p>${U.length} universities from your course list. ${U.filter(u=>u.priority).length} are priority, ${U.filter(u=>u.status==='done').length} fully researched.</p>
+  <div class="tools"><input id="q" type="search" placeholder="Search a university, state or specialisation" value="${esc(filt.q)}" aria-label="Search">
+  <select id="fprog" aria-label="Programme"><option value="">Any programme</option>${allp.map(p=>`<option ${filt.prog===p?'selected':''}>${esc(p)}</option>`).join('')}</select>
+  <select id="fstate" aria-label="State"><option value="">Any state</option>${states.map(s=>`<option ${filt.state===s?'selected':''}>${esc(s)}</option>`).join('')}</select></div>
+  <div class="tools" style="margin-top:10px"><button class="chip" id="fpri" type="button" aria-pressed="${filt.pri}">Priority only</button><button class="chip" id="fdone" type="button" aria-pressed="${filt.done}">Researched only</button></div>
+  <p class="count">${shown.length} shown</p></div></section>
+  <section class="band"><div class="wrap grid">${shown.map(card).join('')||'<p class="pend">No university matches. Clear a filter or add one.</p>'}</div></section>`;
+ $('q').addEventListener('input',e=>{filt.q=e.target.value;const p=e.target.selectionStart;list();$('q').focus();$('q').setSelectionRange(p,p)});
+ $('fprog').onchange=e=>{filt.prog=e.target.value;list()};
+ $('fstate').onchange=e=>{filt.state=e.target.value;list()};
+ $('fpri').onclick=()=>{filt.pri=!filt.pri;list()};
+ $('fdone').onclick=()=>{filt.done=!filt.done;list()};
+ document.querySelectorAll('.card .open').forEach(b=>b.onclick=()=>{location.hash=b.dataset.id});
+ document.querySelectorAll('.card input[type=checkbox]').forEach(c=>c.onchange=()=>{c.checked?picked.add(c.value):picked.delete(c.value);if(picked.size>3){picked.delete(c.value);c.checked=false}savePicked();bar()});
+ bar();
+}
+function card(u){
+ const s=u.sheet||{};
+ return `<article class="card ${u.priority?'pri':''}"><button class="open" type="button" data-id="${esc(u.id)}" aria-label="Open ${esc(u.name)}"></button>
+ <h3>${esc(u.name)}</h3><div class="loc">${esc([u.location,u.state].filter(Boolean).join(', '))}</div>
+ <div class="tags">${u.priority?'<span class="tag b">Priority</span>':''}${u.status==='done'?'<span class="tag m">Researched</span>':'<span class="tag">Research pending</span>'}${u.flag?'<span class="tag w">Row incomplete</span>':''}</div>
+ ${s.mba_fee?`<div class="fee">MBA ${esc(s.mba_fee)}<small>${esc(s.fee_term)}</small></div>`:''}
+ <div class="tags">${progs(u).map(p=>`<span class="tag">${esc(p)}</span>`).join('')}</div>
+ ${s.uncommon?`<div class="loc">Rare: ${esc(s.uncommon)}</div>`:''}
+ <label class="pick"><input type="checkbox" value="${esc(u.id)}" ${picked.has(u.id)?'checked':''}> Compare</label></article>`;
+}
+function bar(){const b=$('cmpbar');b.classList.toggle('on',picked.size>0);$('cmptxt').textContent=`${picked.size} of 3 picked: `+[...picked].map(id=>U.find(u=>u.id===id)?.name).filter(Boolean).join(', ')}
+
+const TABS=[['overview','Overview'],['fees','Fees'],['programmes','Programmes'],['learning','Learning & LMS'],['exams','Exams'],['projects','Projects & clubs'],['placements','Placements & reviews'],['pitch','Pitch notes'],['links','Links'],['notes','Your notes'],['edit','Edit']];
+const qa=a=>`<div class="qa">${(a||[]).map(x=>`<div><b>${esc(x.k)}</b><span>${rs(x.v)}</span></div>`).join('')}</div>`;
+const ul=(a,c='')=>`<ul class="list ${c}">${(a||[]).map(x=>`<li>${rs(x)}</li>`).join('')}</ul>`;
+function sheetBox(u){const s=u.sheet||{};const r=[['MBA fee',s.mba_fee],['Payment term',s.fee_term],['Registration',s.registration],['Specialisation',s.specialisation],['Loan partners',s.loans],['Scholarship',s.scholarship],['Uncommon specialisations',s.uncommon],['Programmes',progs(u).join(', ')],['Founded',u.legacy],['NIRF / NAAC',[u.nirf,u.naac].filter(Boolean).join(' / ')],['International',u.intl],['Lead lock',s.lead_lock]].filter(x=>x[1]);return qa(r.map(([k,v])=>({k,v})))}
+function detail(u){
+ const done=u.status==='done';
+ const head=`<section class="dhead band"><div class="wrap"><button class="btn ghost" id="back" type="button" style="color:#fff;border-color:rgba(255,255,255,.55)">← All universities</button>
+ <h1>${esc(u.online_name||u.name)}</h1><div class="sub">${esc([u.location,u.state].filter(Boolean).join(', '))}${u.updated?' · researched '+esc(u.updated):''}</div>
+ <div class="acts">${u.pdf?`<a class="btn mint" href="${esc(u.pdf)}">Open PDF brief</a>`:''}${url(u.doc)?`<a class="btn light" href="${url(u.doc)}">Open the doc</a>`:''}${url(u.url)?`<a class="btn ghost" href="${url(u.url)}">Official site</a>`:''}</div></div></section>
+ ${u.stats?`<div class="stats">${u.stats.map(s=>`<div><strong>${esc(s.n)}</strong><span>${esc(s.l)}</span></div>`).join('')}</div>`:''}
+ <div class="tabs" role="tablist">${TABS.filter(t=>(done||['overview','notes','edit'].includes(t[0]))&&!(STATIC&&['notes','edit'].includes(t[0]))).map(([k,l])=>`<button role="tab" type="button" data-t="${k}" aria-selected="${tab===k}">${l}</button>`).join('')}</div>`;
+ $('view').innerHTML=head+`<section class="band"><div class="sec" id="pane"></div></section>`;
+ $('back').onclick=()=>{location.hash=''};
+ document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;detail(u);document.querySelector('.tabs').scrollIntoView({block:'start'})});
+ if(!done&&!['overview','notes','edit'].includes(tab))tab='overview';
+ $('pane').innerHTML=pane(u,tab);
+ if(tab==='notes')wireNotes(u);
+ if(tab==='edit')wireForm(u);
+}
+function pane(u,t){
+ const done=u.status==='done';
+ if(t==='overview')return done?`<h2>The 30-second <em>verdict</em></h2><p class="lead">${esc(u.sources_note)}</p><div class="verdict">${u.verdict.map(v=>`<div class="vc"><b>${esc(v.k)}</b><span>${rs(v.v)}</span></div>`).join('')}</div><h3>From your course list</h3>${sheetBox(u)}`
+  :`<h2>From your <em>course list</em></h2>${sheetBox(u)}<p class="pend" style="margin-top:16px">Full research for ${esc(u.name)} isn't in yet. Research for this university is still to come.</p>`;
+ if(t==='fees')return `<h2>What each programme <em>costs</em></h2><p class="lead">${rs(u.fees_note)}</p><div class="scroll"><table><thead><tr><th>Programme</th><th class="n">List fee</th><th class="n">After scholarship</th><th class="n">Off</th><th class="n">Per year</th><th class="n">Per semester</th></tr></thead><tbody>${u.fees.map(f=>`<tr><td class="name">${esc(f.p)}${f.alt?`<small>Other block: ${rs(f.alt)}</small>`:''}</td><td class="n">${inr(f.list)}</td><td class="n a">${inr(f.after)}</td><td class="n">${esc(f.pct)}</td><td class="n">${inr(f.year)}</td><td class="n">${inr(f.sem)}</td></tr>`).join('')}</tbody></table></div><div class="hint"><b>Early bird:</b> ${rs(u.scholarship_note)}</div>
+  <h3>Two official sites</h3><div class="scroll"><table class="stack"><thead><tr><th>Site</th><th>Run by</th><th>LMS</th><th>Admission charge</th></tr></thead><tbody>${u.sites.map(s=>`<tr><td class="name">${esc(s.site)}</td><td>${esc(s.run_by)}</td><td>${esc(s.lms)}</td><td>${rs(s.admission_charge)}</td></tr>`).join('')}</tbody></table></div>
+  <h3>Other fees you will hear</h3>${ul(u.fee_differences)}<h3>Extra costs a learner can hit later</h3>${ul(u.extra_costs,'red')}`;
+ if(t==='programmes')return `<h2>Programmes and <em>specialisations</em></h2><div class="trk">${u.specs.map(s=>`<div><div class="n">${esc(s.n)} options</div><h4>${esc(s.p)}</h4><p>${esc(s.list)}</p></div>`).join('')}</div><div class="hint">${esc(u.spec_note)}</div><h3>Eligibility and admission</h3>${qa(u.eligibility)}<h3>What they study</h3>${qa(u.curriculum.map(c=>({k:c.t,v:c.v})))}<h3>Add-ons, and what they really are</h3><div class="certs">${u.addons.map(a=>`<div><h4>${esc(a.k)}</h4><p>${esc(a.v)}</p></div>`).join('')}</div>`;
+ if(t==='learning')return `<h2>How the learning <em>works</em></h2>${qa(u.learning)}`;
+ if(t==='exams')return `<h2>Assignments, exams, <em>results</em></h2>${qa(u.exams)}`;
+ if(t==='projects')return `<h2>Projects and <em>practical work</em></h2>${qa(u.projects)}<h3>Co-curricular and campus</h3>${qa(u.cocurricular)}`;
+ if(t==='placements')return `<h2>Placements, the <em>honest</em> version</h2>${ul(u.placements)}<h3>What learners say</h3>${u.reviews.map(r=>`<div class="score"><strong>${esc(r.score)||'–'}</strong><span><b>${esc(r.src)}${r.count?' · '+esc(r.count):''}</b><br>${esc(r.v)}</span></div>`).join('')}`;
+ if(t==='pitch')return `<h2>Red flags and <em>strengths</em></h2><div class="two"><div class="box"><h4>HANDLE THESE FIRST</h4>${ul(u.red_flags,'red')}</div><div class="box blue"><h4>LEAN ON THESE</h4>${ul(u.strengths)}</div></div><h3>Ask the university before you promise</h3>${ul(u.ask,'mint')}`;
+ if(t==='links')return `<h2>Links you can <em>send</em></h2><div class="links">${u.links.filter(l=>url(l.u)).map(l=>`<a href="${url(l.u)}"><b>${esc(l.l)}</b><span>${esc(l.u)}</span></a>`).join('')}</div>`;
+ if(t==='notes')return `<h2>Your <em>notes</em></h2><p class="lead">Objections you hear, offers your team lead shares, anything you want next time. ${live?'Saved for you on this page.':'Notes need the page open on claude.ai while signed in.'}</p><textarea id="note" aria-label="Notes">${esc(notes[u.id]||'')}</textarea><p><button class="btn" id="savenote" type="button" ${live?'':'disabled'}>Save notes</button> <span class="msg" id="nmsg"></span></p>`;
+ if(t==='edit')return `<h2>Edit <em>${esc(u.name)}</em></h2>`+form(u);
+ return '';
+}
+function wireNotes(u){$('savenote').onclick=async()=>{if(!db)return;$('nmsg').textContent='Saving…';try{await db.doc('notes/'+u.id).set({text:$('note').value,at:new Date().toLocaleString('en-IN')});notes[u.id]=$('note').value;$('nmsg').textContent='Saved.'}catch(e){$('nmsg').textContent='Could not save just now.'}}}
+const PL=['BA','BBA','BCom','BCA','BJMC','MBA','MCA','MCom','MA'];
+function form(u){u=u||{sheet:{}};const s=u.sheet||{};const f=(id,l,v,w='')=>`<label class="${w}" for="${id}">${l}<input id="${id}" value="${esc(v)}"></label>`;
+ return `<form class="add" id="uform">${f('f-name','University name',u.name,'wide')}${f('f-state','State',u.state)}${f('f-loc','Location',u.location)}${f('f-url','Official online site (https)',u.url)}${f('f-mba','MBA fee',s.mba_fee)}${f('f-term','Payment term / OTP',s.fee_term)}${f('f-reg','Registration fee',s.registration)}${f('f-spec','Single / dual',s.specialisation)}${f('f-loan','Loan partners',s.loans)}${f('f-sch','Scholarship',s.scholarship)}${f('f-unc','Uncommon specialisations',s.uncommon,'wide')}
+ <fieldset class="wide" style="border:1.5px solid var(--line);border-radius:12px"><legend>Programmes offered</legend><div class="tags">${PL.map(p=>`<label style="display:flex;gap:6px;align-items:center;min-height:40px;margin-right:10px"><input type="checkbox" name="fp" value="${p}" ${(s.programmes||[]).includes(p)?'checked':''} style="width:20px;height:20px;min-height:0"> ${p}</label>`).join('')}</div></fieldset>
+ <label for="f-pri" style="display:flex;gap:8px;align-items:center"><input id="f-pri" type="checkbox" ${u.priority?'checked':''} style="width:22px;height:22px;min-height:0"> Priority university</label>
+ <div class="wide"><button class="btn" type="submit" ${live?'':'disabled'}>Save university</button> <span class="msg" id="fmsg">${live?'':'Saving needs the page open on claude.ai while signed in.'}</span></div></form>`}
+function wireForm(u){$('uform').onsubmit=async e=>{e.preventDefault();if(!db)return;const v=i=>$(i).value.trim();const name=v('f-name');if(!name){$('fmsg').textContent='Add a name first.';return}
+ const id=u?.id||name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+ const old=U.find(x=>x.id===id);const rec=JSON.parse(JSON.stringify(old||{id,status:'pending',order:999}));
+ Object.assign(rec,{name,state:v('f-state'),location:v('f-loc'),url:/^https:\/\//.test(v('f-url'))?v('f-url'):'',priority:$('f-pri').checked});
+ rec.sheet=Object.assign(rec.sheet||{},{mba_fee:v('f-mba'),fee_term:v('f-term'),registration:v('f-reg'),specialisation:v('f-spec'),loans:v('f-loan'),scholarship:v('f-sch'),uncommon:v('f-unc'),programmes:[...document.querySelectorAll('input[name=fp]:checked')].map(c=>c.value)});
+ $('fmsg').textContent='Saving…';try{await db.doc('universities/'+id).set(rec);$('fmsg').textContent='Saved.';if(!u)location.hash=id}catch(err){$('fmsg').textContent='Could not save just now.'}}}
+function compare(){
+ const L=[...picked].map(id=>U.find(u=>u.id===id)).filter(Boolean);
+ nav('nav-cmp');
+ if(L.length<2){$('view').innerHTML=`<section class="band"><div class="sec"><h2>Compare <em>universities</em></h2><p class="pend">Tick Compare on 2 or 3 university cards, then come back here.</p><p><button class="btn" id="go" type="button">Pick universities</button></p></div></section>`;$('go').onclick=()=>{location.hash=''};return}
+ const rows=[['State',u=>[u.location,u.state].filter(Boolean).join(', ')],['MBA fee',u=>u.sheet?.mba_fee],['Payment term',u=>u.sheet?.fee_term],['Registration',u=>u.sheet?.registration],['Single / dual',u=>u.sheet?.specialisation],['Programmes',u=>progs(u).join(', ')],['Uncommon specialisations',u=>u.sheet?.uncommon],['Scholarship',u=>u.sheet?.scholarship],['Loan partners',u=>u.sheet?.loans],['NIRF / NAAC',u=>[u.nirf,u.naac].filter(Boolean).join(' / ')],['Exams',u=>u.exams?.find(x=>x.k==='End-term')?.v],['Marks split',u=>u.exams?.find(x=>x.k==='Marks')?.v],['Live classes',u=>u.learning?.find(x=>x.k==='Live classes')?.v],['Placements',u=>u.placements?.[0]],['Biggest red flag',u=>u.red_flags?.[0]],['Best strength',u=>u.strengths?.[0]],['Research',u=>u.status==='done'?'Done '+(u.updated||''):'Pending']];
+ $('view').innerHTML=`<section class="band"><div class="sec"><h2>${L.map(u=>esc(u.name)).join(' <em>vs</em> ')}</h2><p class="lead">Rows from research show "–" where a university isn't researched yet.</p><div class="scroll"><table class="stack"><thead><tr><th></th>${L.map(u=>`<th>${esc(u.name)}</th>`).join('')}</tr></thead><tbody>${rows.map(([k,f])=>`<tr><td class="name">${k}</td>${L.map(u=>`<td>${rs(f(u)||'–')}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div></section>`;
+}
+function addView(){nav('nav-add');$('view').innerHTML=`<section class="band"><div class="sec"><h2>Add a <em>university</em></h2><p class="lead">Fill in what's on your course list. It shows up as research pending until Claude researches it.</p>${form(null)}</div></section>`;wireForm(null)}
+if(STATIC){$('nav-add').hidden=true}
+function nav(id){['nav-all','nav-cmp','nav-add'].forEach(n=>$(n).classList.toggle('on',n===id))}
+function route(){
+ const h=decodeURIComponent(location.hash.slice(1));
+ if(h==='compare')return compare();
+ if(h==='add-university'&&!STATIC)return addView();
+ const u=U.find(x=>x.id===h);
+ if(u){nav('nav-all');tab=tab||'overview';detail(u);window.scrollTo(0,0);return}
+ nav('nav-all');list();
+}
+$('nav-all').onclick=()=>{location.hash=''};$('nav-cmp').onclick=()=>{location.hash='compare'};$('nav-add').onclick=()=>{location.hash='add-university'};
+$('cmpgo').onclick=()=>{location.hash='compare'};$('cmpclr').onclick=()=>{picked.clear();savePicked();route()};
+let lastHash=location.hash;addEventListener('hashchange',()=>{if(location.hash!==lastHash){tab='overview';lastHash=location.hash}route()});
+
+async function fallback(){try{const r=await fetch('data/universities.json');U=(await r.json()).sort(byOrder);$('src').textContent=STATIC?'Research updated '+(U.map(u=>u.updated).filter(Boolean).sort().pop()||'')+'. Fees change often: check the current fee before you quote it.':'Showing the saved copy of your data. Open this page on claude.ai while signed in to see live updates and save notes.'}catch(e){$('view').innerHTML='<div class="band"><p class="pend">Could not load the universities just now. Reload the page.</p></div>'}route()}
+async function boot(){
+ let gotLive=false;
+ const timer=setTimeout(()=>{if(!gotLive&&!U.length)fallback()},10000);
+ try{db=await window.claude?.use?.('db')}catch(e){db=null}
+ if(!db){clearTimeout(timer);if(!U.length)fallback();return}
+ db.collection('universities').onSnapshot(snap=>{
+  if(!snap.docs.length&&snap.metadata?.fromCache)return;
+  if(!snap.docs.length){clearTimeout(timer);if(!U.length)fallback();return}
+  gotLive=true;live=true;clearTimeout(timer);
+  U=snap.docs.map(d=>d.data()).sort(byOrder);
+  $('src').textContent='Live data: '+U.length+' universities. Updates appear here as soon as they are saved.';
+  if(!document.activeElement||!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))route();
+ },err=>{clearTimeout(timer);if(!U.length)fallback()});
+ db.collection('notes').onSnapshot(snap=>{notes={};snap.docs.forEach(d=>{notes[d.id]=d.data().text||''})},()=>{});
+}
+fallback().then(()=>boot());
+}
+</script>
+</body>
+</html>

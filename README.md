@@ -7,6 +7,7 @@ Small browser tools for making personalised learner documents. No server and no 
 - `index.html` – the home page that lists every tool.
 - `handout/` – the learner handout builder (7-page guide, saved as a PDF).
 - `report/` – the detailed learner report. Paste an intake ([LEARNER], [UNIVERSITY], [OTHERS], [WHY] blocks) and it builds a Herin-style report. `engine.js` reads the intake and makes the pages, `prompts.js` holds the call questions and AI prompts, `samples.js` the blank template and two made-up test profiles.
+- `hub/` – the University hub. `hub/data/universities.json` holds one record per university (course-list fields plus the full research for researched ones), and `hub/pdfs/` a counsellor brief PDF for each researched university. The page reads only that file, so updating a university means replacing its record and its PDF.
 - `data/pathways.txt` – the career pathway library used by the report. Paste each PATHWAY PACK from Gemini Deep Research here. The two blocks in it now are sample text.
 - `data/universities.json` – the university guide, shared by every tool. One record per programme:
   `n` university, `p` programme, `t` total fee, `s` per semester, `a` approvals, `e` EMI from, `f` why it fits, `o` fee offer, `x` extra details (not printed), `c` course, `v` 1 = fee needs checking.
