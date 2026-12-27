@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>University hub</title>
-<meta name="claude:search" content="A counsellor's directory of online universities. Search and filter universities, open one to see its fees, specialisations, learning, exams, projects, placements, reviews and pitch notes, compare up to three side by side, and add or edit universities. College Vidya blue with italic serif headings.">
+<meta name="claude:search" content="A counsellor's directory of online universities. Search and filter universities, check the counsellor's fee sheet against official fees, open one to see its fees, specialisations, learning, exams, projects, placements, reviews and pitch notes, compare up to three side by side, and add or edit universities. College Vidya blue with italic serif headings.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500;1,700&display=swap" rel="stylesheet">
 <style>
@@ -52,6 +52,7 @@ header.top nav{display:flex;gap:8px;flex-wrap:wrap}
 .tag.m{background:#e6fbf6;border-color:#9ff0de;color:#06322c}
 .tag.b{background:var(--blue);border-color:var(--blue);color:#fff}
 .tag.w{background:var(--warn);border-color:transparent;color:var(--warnink)}
+.tag.r{background:#fde4df;border-color:#f6b3a6;color:#8a1f0e}
 .card .open{all:unset;position:absolute;inset:0;border-radius:18px;cursor:pointer}
 .card .open:focus-visible{outline:3px solid var(--mint)}
 .card label.pick{position:relative;z-index:1;display:flex;gap:8px;align-items:center;font-size:13.5px;font-weight:600;color:var(--mut);min-height:36px;align-self:flex-start}
@@ -163,7 +164,7 @@ const url=u=>/^https:\/\//.test(String(u||''))?esc(u):'';
 const inr=n=>{if(n===''||n==null||isNaN(n))return esc(n);return '\u20b9'+Number(n).toLocaleString('en-IN')};
 const rs=s=>esc(s).replace(/Rs /g,'\u20b9');
 const STATIC=!window.claude;
-let U=[],notes={},db=null,live=false,picked=new Set(),filt={q:'',pri:false,done:false,prog:'',state:''},tab='overview';
+let U=[],notes={},db=null,live=false,picked=new Set(),filt={q:'',pri:false,done:false,mis:false,prog:'',state:''},tab='overview';
 try{picked=new Set(JSON.parse(localStorage.getItem('uh-picked')||'[]'))}catch(e){}
 const savePicked=()=>{try{localStorage.setItem('uh-picked',JSON.stringify([...picked]))}catch(e){}};
 const byOrder=(a,b)=>(a.order??999)-(b.order??999)||a.name.localeCompare(b.name);
@@ -173,14 +174,14 @@ function list(){
  const states=[...new Set(U.map(u=>u.state).filter(Boolean))].sort();
  const allp=[...new Set(U.flatMap(u=>u.sheet?.programmes||[]))];
  const q=filt.q.toLowerCase();
- const shown=U.filter(u=>(!filt.pri||u.priority)&&(!filt.done||u.status==='done')&&(!filt.prog||(u.sheet?.programmes||[]).includes(filt.prog))&&(!filt.state||u.state===filt.state)&&(!q||[u.name,u.state,u.location,u.sheet?.uncommon,(u.sheet?.programmes||[]).join(' ')].join(' ').toLowerCase().includes(q)));
+ const shown=U.filter(u=>(!filt.pri||u.priority)&&(!filt.done||u.status==='done')&&(!filt.mis||(u.fee_check||[]).some(x=>x.status==='mismatch'))&&(!filt.prog||(u.sheet?.programmes||[]).includes(filt.prog))&&(!filt.state||u.state===filt.state)&&(!q||[u.name,u.state,u.location,u.sheet?.uncommon,(u.sheet?.programmes||[]).join(' ')].join(' ').toLowerCase().includes(q)));
  $('view').innerHTML=`<section class="top band hero" style="background:var(--blue);color:#fff;padding-top:0"><div class="wrap">
   <h1>Every university, <b>one tap away.</b></h1>
   <p>${U.length} universities from your course list. ${U.filter(u=>u.priority).length} are priority, ${U.filter(u=>u.status==='done').length} fully researched.</p>
   <div class="tools"><input id="q" type="search" placeholder="Search a university, state or specialisation" value="${esc(filt.q)}" aria-label="Search">
   <select id="fprog" aria-label="Programme"><option value="">Any programme</option>${allp.map(p=>`<option ${filt.prog===p?'selected':''}>${esc(p)}</option>`).join('')}</select>
   <select id="fstate" aria-label="State"><option value="">Any state</option>${states.map(s=>`<option ${filt.state===s?'selected':''}>${esc(s)}</option>`).join('')}</select></div>
-  <div class="tools" style="margin-top:10px"><button class="chip" id="fpri" type="button" aria-pressed="${filt.pri}">Priority only</button><button class="chip" id="fdone" type="button" aria-pressed="${filt.done}">Researched only</button></div>
+  <div class="tools" style="margin-top:10px"><button class="chip" id="fpri" type="button" aria-pressed="${filt.pri}">Priority only</button><button class="chip" id="fdone" type="button" aria-pressed="${filt.done}">Researched only</button><button class="chip" id="fmis" type="button" aria-pressed="${filt.mis}">Sheet mismatches</button></div>
   <p class="count">${shown.length} shown</p></div></section>
   <section class="band"><div class="wrap grid">${shown.map(card).join('')||'<p class="pend">No university matches. Clear a filter or add one.</p>'}</div></section>`;
  $('q').addEventListener('input',e=>{filt.q=e.target.value;const p=e.target.selectionStart;list();$('q').focus();$('q').setSelectionRange(p,p)});
@@ -188,6 +189,7 @@ function list(){
  $('fstate').onchange=e=>{filt.state=e.target.value;list()};
  $('fpri').onclick=()=>{filt.pri=!filt.pri;list()};
  $('fdone').onclick=()=>{filt.done=!filt.done;list()};
+ $('fmis').onclick=()=>{filt.mis=!filt.mis;list()};
  document.querySelectorAll('.card .open').forEach(b=>b.onclick=()=>{location.hash=b.dataset.id});
  document.querySelectorAll('.card input[type=checkbox]').forEach(c=>c.onchange=()=>{c.checked?picked.add(c.value):picked.delete(c.value);if(picked.size>3){picked.delete(c.value);c.checked=false}savePicked();bar()});
  bar();
@@ -196,7 +198,7 @@ function card(u){
  const s=u.sheet||{};
  return `<article class="card ${u.priority?'pri':''}"><button class="open" type="button" data-id="${esc(u.id)}" aria-label="Open ${esc(u.name)}"></button>
  <h3>${esc(u.name)}</h3><div class="loc">${esc([u.location,u.state].filter(Boolean).join(', '))}</div>
- <div class="tags">${u.priority?'<span class="tag b">Priority</span>':''}${u.status==='done'?'<span class="tag m">Researched</span>':'<span class="tag">Research pending</span>'}${u.flag?'<span class="tag w">Row incomplete</span>':''}</div>
+ <div class="tags">${u.priority?'<span class="tag b">Priority</span>':''}${u.status==='done'?'<span class="tag m">Researched</span>':'<span class="tag">Research pending</span>'}${u.flag?'<span class="tag w">Row incomplete</span>':''}${(u.fee_check||[]).filter(x=>x.status==='mismatch').length?`<span class="tag r">${(u.fee_check||[]).filter(x=>x.status==='mismatch').length} sheet mismatch</span>`:''}</div>
  ${s.mba_fee?`<div class="fee">MBA ${esc(s.mba_fee)}<small>${esc(s.fee_term)}</small></div>`:''}
  <div class="tags">${progs(u).map(p=>`<span class="tag">${esc(p)}</span>`).join('')}</div>
  ${s.uncommon?`<div class="loc">Rare: ${esc(s.uncommon)}</div>`:''}
@@ -204,7 +206,7 @@ function card(u){
 }
 function bar(){const b=$('cmpbar');b.classList.toggle('on',picked.size>0);$('cmptxt').textContent=`${picked.size} of 3 picked: `+[...picked].map(id=>U.find(u=>u.id===id)?.name).filter(Boolean).join(', ')}
 
-const TABS=[['overview','Overview'],['fees','Fees'],['programmes','Programmes'],['learning','Learning & LMS'],['exams','Exams'],['projects','Projects & clubs'],['placements','Placements & reviews'],['pitch','Pitch notes'],['links','Links'],['notes','Your notes'],['edit','Edit']];
+const TABS=[['overview','Overview'],['check','Fee check'],['fees','Fees'],['programmes','Programmes'],['learning','Learning & LMS'],['exams','Exams'],['projects','Projects & clubs'],['placements','Placements & reviews'],['pitch','Pitch notes'],['links','Links'],['notes','Your notes'],['edit','Edit']];
 const qa=a=>`<div class="qa">${(a||[]).map(x=>`<div><b>${esc(x.k)}</b><span>${rs(x.v)}</span></div>`).join('')}</div>`;
 const ul=(a,c='')=>`<ul class="list ${c}">${(a||[]).map(x=>`<li>${rs(x)}</li>`).join('')}</ul>`;
 function sheetBox(u){const s=u.sheet||{};const r=[['MBA fee',s.mba_fee],['Payment term',s.fee_term],['Registration',s.registration],['Specialisation',s.specialisation],['Loan partners',s.loans],['Scholarship',s.scholarship],['Uncommon specialisations',s.uncommon],['Programmes',progs(u).join(', ')],['Founded',u.legacy],['NIRF / NAAC',[u.nirf,u.naac].filter(Boolean).join(' / ')],['International',u.intl],['Lead lock',s.lead_lock]].filter(x=>x[1]);return qa(r.map(([k,v])=>({k,v})))}
@@ -231,6 +233,7 @@ function pane(u,t){
   <h3>Two official sites</h3><div class="scroll"><table class="stack"><thead><tr><th>Site</th><th>Run by</th><th>LMS</th><th>Admission charge</th></tr></thead><tbody>${u.sites.map(s=>`<tr><td class="name">${esc(s.site)}</td><td>${esc(s.run_by)}</td><td>${esc(s.lms)}</td><td>${rs(s.admission_charge)}</td></tr>`).join('')}</tbody></table></div>
   <h3>Other fees you will hear</h3>${ul(u.fee_differences)}<h3>Extra costs a learner can hit later</h3>${ul(u.extra_costs,'red')}`;
  if(t==='programmes')return `<h2>Programmes and <em>specialisations</em></h2><div class="trk">${u.specs.map(s=>`<div><div class="n">${esc(s.n)} options</div><h4>${esc(s.p)}</h4><p>${esc(s.list)}</p></div>`).join('')}</div><div class="hint">${esc(u.spec_note)}</div><h3>Eligibility and admission</h3>${qa(u.eligibility)}<h3>What they study</h3>${qa(u.curriculum.map(c=>({k:c.t,v:c.v})))}<h3>Add-ons, and what they really are</h3><div class="certs">${u.addons.map(a=>`<div><h4>${esc(a.k)}</h4><p>${esc(a.v)}</p></div>`).join('')}</div>`;
+ if(t==='check'){const F=u.fee_check||[];const sc=u.scope||{};const cl={match:'m','mismatch':'r','not on site':'w','no sheet figure':''};return `<h2>Your sheet vs the <em>official site</em></h2><p class="lead">${['match','mismatch','not on site','no sheet figure'].map(k=>F.filter(x=>x.status===k).length+' '+k).join(' · ')}</p><div class="scroll"><table class="stack"><thead><tr><th>Item</th><th>Your sheet</th><th>Official site</th><th>Result</th></tr></thead><tbody>${F.map(x=>`<tr><td class="name">${esc(x.item)}${x.note?`<small>${rs(x.note)}</small>`:''}</td><td>${rs(x.sheet)||'–'}</td><td>${rs(x.official)||'–'}</td><td><span class="tag ${cl[x.status]||''}">${esc(x.status)}</span></td></tr>`).join('')}</tbody></table></div><div class="hint"><b>Programmes you sell here:</b> ${esc((sc.sold||[]).join(', ')||'none on the sheet')}.${(sc.not_offered||[]).length?' Not offered online: '+esc(sc.not_offered.join(', '))+'.':''} ${rs(sc.note)}</div>`}
  if(t==='learning')return `<h2>How the learning <em>works</em></h2>${qa(u.learning)}`;
  if(t==='exams')return `<h2>Assignments, exams, <em>results</em></h2>${qa(u.exams)}`;
  if(t==='projects')return `<h2>Projects and <em>practical work</em></h2>${qa(u.projects)}<h3>Co-curricular and campus</h3>${qa(u.cocurricular)}`;
@@ -258,7 +261,7 @@ function compare(){
  const L=[...picked].map(id=>U.find(u=>u.id===id)).filter(Boolean);
  nav('nav-cmp');
  if(L.length<2){$('view').innerHTML=`<section class="band"><div class="sec"><h2>Compare <em>universities</em></h2><p class="pend">Tick Compare on 2 or 3 university cards, then come back here.</p><p><button class="btn" id="go" type="button">Pick universities</button></p></div></section>`;$('go').onclick=()=>{location.hash=''};return}
- const rows=[['State',u=>[u.location,u.state].filter(Boolean).join(', ')],['MBA fee',u=>u.sheet?.mba_fee],['Payment term',u=>u.sheet?.fee_term],['Registration',u=>u.sheet?.registration],['Single / dual',u=>u.sheet?.specialisation],['Programmes',u=>progs(u).join(', ')],['Uncommon specialisations',u=>u.sheet?.uncommon],['Scholarship',u=>u.sheet?.scholarship],['Loan partners',u=>u.sheet?.loans],['NIRF / NAAC',u=>[u.nirf,u.naac].filter(Boolean).join(' / ')],['Exams',u=>u.exams?.find(x=>x.k==='End-term')?.v],['Marks split',u=>u.exams?.find(x=>x.k==='Marks')?.v],['Live classes',u=>u.learning?.find(x=>x.k==='Live classes')?.v],['Placements',u=>u.placements?.[0]],['Biggest red flag',u=>u.red_flags?.[0]],['Best strength',u=>u.strengths?.[0]],['Research',u=>u.status==='done'?'Done '+(u.updated||''):'Pending']];
+ const rows=[['State',u=>[u.location,u.state].filter(Boolean).join(', ')],['MBA fee',u=>u.sheet?.mba_fee],['Payment term',u=>u.sheet?.fee_term],['Registration',u=>u.sheet?.registration],['Single / dual',u=>u.sheet?.specialisation],['Programmes',u=>progs(u).join(', ')],['Uncommon specialisations',u=>u.sheet?.uncommon],['Scholarship',u=>u.sheet?.scholarship],['Loan partners',u=>u.sheet?.loans],['NIRF / NAAC',u=>[u.nirf,u.naac].filter(Boolean).join(' / ')],['Exams',u=>u.exams?.find(x=>x.k==='End-term')?.v],['Marks split',u=>u.exams?.find(x=>x.k==='Marks')?.v],['Live classes',u=>u.learning?.find(x=>x.k==='Live classes')?.v],['Placements',u=>u.placements?.[0]],['Biggest red flag',u=>u.red_flags?.[0]],['Best strength',u=>u.strengths?.[0]],['Sheet mismatches',u=>(u.fee_check||[]).filter(x=>x.status==='mismatch').map(x=>x.item).join(', ')||'None'],['Not offered online',u=>(u.scope?.not_offered||[]).join(', ')||'–'],['Research',u=>u.status==='done'?'Done '+(u.updated||''):'Pending']];
  $('view').innerHTML=`<section class="band"><div class="sec"><h2>${L.map(u=>esc(u.name)).join(' <em>vs</em> ')}</h2><p class="lead">Rows from research show "–" where a university isn't researched yet.</p><div class="scroll"><table class="stack"><thead><tr><th></th>${L.map(u=>`<th>${esc(u.name)}</th>`).join('')}</tr></thead><tbody>${rows.map(([k,f])=>`<tr><td class="name">${k}</td>${L.map(u=>`<td>${rs(f(u)||'–')}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div></section>`;
 }
 function addView(){nav('nav-add');$('view').innerHTML=`<section class="band"><div class="sec"><h2>Add a <em>university</em></h2><p class="lead">Fill in what's on your course list. It shows up as research pending until Claude researches it.</p>${form(null)}</div></section>`;wireForm(null)}
