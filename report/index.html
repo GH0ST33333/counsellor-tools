@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detailed learner report</title>
+<meta name="guide-data" content="../data/universities.json">
+<meta name="pathway-data" content="../data/pathways.txt">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=Playfair+Display:ital,wght@1,500;1,600;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="report.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef2fb,#0b1430);--panel:light-dark(#ffffff,#13204a);--ink:light-dark(#0e1a3a,#e9eeff);--mute:light-dark(#55607d,#a9b4d6);--line:light-dark(#d6ddef,#2a3970);--blue:#1044E9;--mint:#16DDB6;--warn:light-dark(#9a5b00,#ffc46b)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Montserrat,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+.top{position:sticky;top:0;z-index:5;background:var(--blue);color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.top h1{margin:0;font:italic 600 22px/1.1 "Playfair Display",Georgia,serif}
+.top h1 a{color:#fff;text-decoration:none}.top h1 span{color:var(--mint)}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;font-weight:600;font-size:14px;cursor:pointer}
+.btn.main{background:var(--mint);border-color:var(--mint);color:#062a2a}
+.btn:disabled{opacity:.6}
+.btn:focus-visible,.btn2:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+#msg{width:100%;font-size:14px;margin:0}#msg:empty{display:none}
+.wrap{max-width:1280px;margin:0 auto;padding:16px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:1000px){.wrap{grid-template-columns:minmax(0,440px) minmax(0,1fr);align-items:start}.form{position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto}}
+.form{display:grid;gap:12px;align-content:start}
+details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:4px 14px 14px}
+summary{cursor:pointer;font-weight:700;font-size:15px;padding:12px 0 8px}
+label{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--mute)}
+input,textarea{font-size:16px;width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:light-dark(#fbfcff,#0e1838)}
+textarea{min-height:90px;resize:vertical}
+#intake{min-height:300px;font:13.5px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+#paths{min-height:120px;font:13px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.full{grid-column:1/-1}
+.row2{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn2{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--blue);background:transparent;color:light-dark(var(--blue),#9db4ff);font-weight:600;font-size:14px;cursor:pointer}
+.hint{font-size:13px;color:var(--mute);margin:6px 0 0}
+.checks{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:4px;font-size:13.5px}
+.checks li{padding:6px 10px;border-radius:8px;background:light-dark(#fff6e5,#3a2c0c);color:var(--warn);font-weight:600}
+.checks li.ok{background:light-dark(#e6fbf6,#0d3a33);color:light-dark(#06604f,#7ff0d6)}
+.pg{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500;color:var(--ink);min-height:40px}
+.pg input{width:22px;min-height:22px;height:22px;flex:none;accent-color:var(--blue)}
+.lib{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px;max-height:260px;overflow:auto}
+.lib li{display:flex;gap:10px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:10px;padding:6px 6px 6px 12px;font-size:14px}
+.lib li span{color:var(--mute);font-size:12.5px;display:block}
+.lib li button{min-height:40px;padding:0 10px;border:0;background:transparent;color:var(--mute);font-weight:600;cursor:pointer;flex:none}
+.steps1{margin:6px 0 0;padding-left:20px;font-size:14px;color:var(--ink)}
+.steps1 li{margin:4px 0}
+.preview{display:grid;gap:16px}
+.sheet{width:100%;overflow:hidden;border-radius:6px;box-shadow:0 6px 24px rgba(6,30,100,.18);background:#fff;position:relative}
+.sheet>.page{transform-origin:0 0}
+.sheet.over{outline:4px solid #f2b705}
+#stage{position:absolute;left:-10000px;top:0;width:794px}
+.empty{background:var(--panel);border:1px dashed var(--line);border-radius:14px;padding:30px;text-align:center;color:var(--mute)}
+</style>
+</head>
+<body>
+<div class="top">
+  <h1><a href="../">Counsellor <span>tools</span></a> · Detailed report</h1>
+  <div class="acts">
+    <button class="btn" id="newBtn" type="button">New learner</button>
+    <button class="btn main" id="pdfBtn" type="button">Save PDF</button>
+  </div>
+  <p id="msg" role="status" aria-live="polite"></p>
+</div>
+
+<div class="wrap">
+<form class="form" id="f" autocomplete="off" onsubmit="return false">
+
+  <details open>
+    <summary>1 · Paste the learner's intake</summary>
+    <ol class="steps1">
+      <li>On the call, ask the questions in section 2.</li>
+      <li>Give the transcript or your notes to Gemini or NotebookLM with the <b>transcript prompt</b>. It returns a [LEARNER] block.</li>
+      <li>Run the <b>shortlist research prompt</b> for the universities. It returns [UNIVERSITY] and [OTHERS] blocks.</li>
+      <li>Paste both here, add a [WHY] block if you like, and check the preview.</li>
+    </ol>
+    <label style="margin-top:10px">Intake<textarea id="intake" spellcheck="false" placeholder="[LEARNER]&#10;Name: ...&#10;Programme: MBA&#10;...&#10;&#10;[UNIVERSITY]&#10;Name: ...&#10;Pick: yes"></textarea></label>
+    <div class="row2">
+      <button class="btn2" type="button" id="dMba">Load MBA test profile</button>
+      <button class="btn2" type="button" id="dBba">Load BBA test profile</button>
+      <button class="btn2" type="button" id="tpl">Insert blank template</button>
+    </div>
+    <ul class="checks" id="checks"></ul>
+  </details>
+
+  <details>
+    <summary>2 · Call questions and AI prompts</summary>
+    <p class="hint">Each button copies the text, ready to paste.</p>
+    <div class="row2">
+      <button class="btn2 cp" type="button" data-k="QUESTIONS">Copy call questions</button>
+      <button class="btn2 cp" type="button" data-k="TRANSCRIPT_PROMPT">Copy transcript prompt</button>
+      <button class="btn2 cp" type="button" data-k="SHORTLIST_PROMPT">Copy shortlist research prompt</button>
+      <button class="btn2 cp" type="button" data-k="PATHWAY_PROMPT">Copy pathway converter prompt</button>
+    </div>
+    <p class="hint">Transcript prompt: Gemini or NotebookLM. Shortlist research: Perplexity for 2 or 3 universities, Gemini Deep Research when you also want the full picture table. Pathway converter: turns a Gemini Deep Research report into pathway blocks for section 3.</p>
+  </details>
+
+  <details>
+    <summary>3 · Career pathway library <span class="count" id="pathCount"></span></summary>
+    <p class="hint">The career page matches the learner's programme and specialisation to a pathway here. Pathways come from the site's data file and from what you save on this device. A pathway in the intake itself wins over both.</p>
+    <label style="margin-top:8px">Paste a PATHWAY PACK<textarea id="paths" spellcheck="false" placeholder="[PATHWAY]&#10;Programme: MBA&#10;Specialisation: Finance&#10;..."></textarea></label>
+    <div class="row2"><button class="btn2" type="button" id="savePaths">Save to this device</button></div>
+    <ul class="lib" id="pathList"></ul>
+  </details>
+
+  <details>
+    <summary>4 · Pages to include</summary>
+    <div id="pageToggles"></div>
+    <p class="hint">Pages with nothing to show are left out by themselves, for example the full picture when there is no [OTHERS] block.</p>
+  </details>
+
+  <details>
+    <summary>5 · Your details</summary>
+    <p class="hint">Remembered on this device and shared with the handout builder. Learner details are never saved.</p>
+    <div class="grid">
+      <label>Your name<input id="adv" maxlength="40"></label>
+      <label>Your role<input id="role" maxlength="50"></label>
+      <label>WhatsApp or call<input id="phone" maxlength="30" inputmode="tel"></label>
+      <label>Helpline<input id="help" maxlength="30"></label>
+      <label class="full">Pre-counselling form link<input id="form" maxlength="200" inputmode="url"></label>
+      <label class="full">Sign-off line<input id="sign" maxlength="60"></label>
+      <label>Date on the cover<input id="date" type="date"></label>
+    </div>
+  </details>
+</form>
+
+<section class="preview" id="preview" aria-label="Report preview"></section>
+</div>
+<div id="stage" aria-hidden="true"></div>
+
+<script src="engine.js"></script>
+<script src="samples.js"></script>
+<script src="prompts.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = CVReport.esc;
+const say = t => { $('msg').textContent = t; };
+let GUIDE = [], FILE_PATHS = [], MY_PATHS = [];
+
+/* advisor details, merged into the handout builder's saved object */
+const ADV = ['adv','role','phone','help','form','sign'];
+const DEF = {adv:'Kshitij', role:'Career Development Advisor', phone:'', help:'1800 420 5757', form:'', sign:'Guiding dreams to reality'};
+let saved = {}; try { saved = JSON.parse(localStorage.getItem('cvAdvisor') || '{}') || {}; } catch(e) {}
+ADV.forEach(k => { $(k).value = typeof saved[k] === 'string' ? saved[k] : DEF[k]; });
+const saveAdv = () => { try { const o = JSON.parse(localStorage.getItem('cvAdvisor') || '{}') || {}; ADV.forEach(k => o[k] = $(k).value); localStorage.setItem('cvAdvisor', JSON.stringify(o)); } catch(e) {} };
+const d = new Date(), pad = n => String(n).padStart(2,'0');
+$('date').value = `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const fmtDate = s => { if(!s) return ''; const [y,m,dd] = s.split('-').map(Number); return new Date(y, m-1, dd).toLocaleDateString('en-IN', {day:'numeric', month:'long', year:'numeric'}); };
+
+/* page toggles */
+let OFF = {}; try { OFF = JSON.parse(localStorage.getItem('cvReportPages') || '{}') || {}; } catch(e) {}
+$('pageToggles').innerHTML = CVReport.PAGES.map(([id,l]) => `<label class="pg"><input type="checkbox" data-pg="${id}" ${OFF[id] ? '' : 'checked'}>${esc(l)}</label>`).join('');
+$('pageToggles').addEventListener('change', ev => { const id = ev.target.dataset.pg; if(!id) return; OFF[id] = !ev.target.checked; try { localStorage.setItem('cvReportPages', JSON.stringify(OFF)); } catch(e) {} render(); });
+
+/* pathway library */
+const PKEY = 'cvPaths';
+try { MY_PATHS = CVReport.parsePaths(localStorage.getItem(PKEY) || ''); } catch(e) {}
+function allPaths(){
+  const mine = MY_PATHS.map(p => ({...p, mine:true}));
+  return mine.concat(FILE_PATHS.filter(f => !mine.some(m => m.prog.toLowerCase() === f.prog.toLowerCase() && m.spec.toLowerCase() === f.spec.toLowerCase())));
+}
+function toText(p){
+  const L = ['[PATHWAY]', `Programme: ${p.prog}`, `Specialisation: ${p.spec}`];
+  if(p.sample) L.push('Sample: yes');
+  L.push(`In one line: ${p.one}`, `Suits: ${p.suits}`, `Not for: ${p.notfor}`, 'Roles:', ...p.roles.map(r => `- ${r.r} | ${r.lv} | ${r.pay} | ${r.src}`),
+    'Skills:', ...p.skills.map(s => `- ${s}`), 'Tools:', ...p.tools.map(s => `- ${s}`), 'Certifications:', ...p.certs.map(c => `- ${c.n} | ${c.by} | ${c.cost} | ${c.why}`),
+    `Growth: ${p.growth.map(g => (g.h ? g.h + ': ' : '') + g.t).join(' ; ')}`, `Demand: ${p.demand}`, `Watch out: ${p.watch}`, 'Sources:', ...p.src.map(s => `- ${s}`), '');
+  return L.join('\n');
+}
+function storePaths(){ try { localStorage.setItem(PKEY, MY_PATHS.map(toText).join('\n')); } catch(e) {} }
+function drawPaths(){
+  const all = allPaths();
+  $('pathCount').textContent = `(${all.length})`;
+  $('pathList').innerHTML = all.map((p,i) => `<li><div><b>${esc(p.prog)} · ${esc(p.spec)}</b><span>${p.mine ? 'Saved on this device' : 'From the site'}${p.sample ? ' · sample text' : ''}</span></div>${p.mine ? `<button type="button" data-del="${i}">Remove</button>` : ''}</li>`).join('') || '<li>No pathways yet.</li>';
+}
+$('pathList').addEventListener('click', ev => {
+  const i = ev.target.dataset.del; if(i === undefined) return;
+  const p = allPaths()[+i]; MY_PATHS = MY_PATHS.filter(m => !(m.prog === p.prog && m.spec === p.spec));
+  storePaths(); drawPaths(); render(); say(`Removed ${p.prog} ${p.spec}.`);
+});
+$('savePaths').addEventListener('click', () => {
+  const got = CVReport.parsePaths($('paths').value);
+  if(!got.length){ say('No [PATHWAY] blocks found. Each one needs "Programme:" and "Specialisation:" lines.'); return; }
+  got.forEach(g => { MY_PATHS = MY_PATHS.filter(m => !(m.prog.toLowerCase() === g.prog.toLowerCase() && m.spec.toLowerCase() === g.spec.toLowerCase())); MY_PATHS.push(g); });
+  storePaths(); drawPaths(); render(); $('paths').value = '';
+  say(`Saved ${got.length} pathway${got.length > 1 ? 's' : ''} on this device.`);
+});
+
+/* intake */
+$('dMba').addEventListener('click', () => { $('intake').value = CVSamples.DUMMY_MBA; render(); say('Loaded the MBA test profile. Everything in it is made up.'); });
+$('dBba').addEventListener('click', () => { $('intake').value = CVSamples.DUMMY_BBA; render(); say('Loaded the BBA test profile. Everything in it is made up.'); });
+$('tpl').addEventListener('click', () => { $('intake').value = CVSamples.TEMPLATE; render(); $('intake').focus(); say('Blank template inserted.'); });
+$('newBtn').addEventListener('click', () => { $('intake').value = ''; render(); $('intake').focus(); say('Cleared. Paste the new learner\'s intake.'); });
+document.querySelectorAll('.cp').forEach(b => b.addEventListener('click', () => {
+  const txt = CVPrompts[b.dataset.k];
+  navigator.clipboard.writeText(txt).then(() => say(`Copied: ${b.textContent.replace(/^Copy /,'')}.`), () => {
+    const t = document.createElement('textarea'); t.value = txt; document.body.appendChild(t); t.select();
+    try { document.execCommand('copy'); say('Copied.'); } catch(e) { say('Copy was blocked. Select the text and copy it by hand.'); }
+    t.remove();
+  });
+}));
+
+/* render */
+function current(){
+  const D = CVReport.build($('intake').value, {guide:GUIDE, paths:allPaths()});
+  const A = {adv:$('adv').value.trim(), role:$('role').value.trim(), wa:$('phone').value.trim(), help:$('help').value.trim(), form:$('form').value.trim(), sign:$('sign').value.trim(), date:fmtDate($('date').value), logoBase:''};
+  return {D, A, P:CVReport.pages(D, A, Object.fromEntries(Object.entries(OFF).map(([k,v]) => [k, !v])))};
+}
+function fit(){ document.querySelectorAll('.sheet').forEach(s => { const p = s.firstElementChild, k = s.clientWidth / 794; p.style.transform = `scale(${k})`; s.style.height = (1123 * k) + 'px'; }); }
+function overflow(){
+  const bad = [];
+  document.querySelectorAll('#preview .sheet').forEach((s, i) => {
+    const p = s.firstElementChild, r = p.getBoundingClientRect(), k = r.height / 1123 || 1;
+    const kids = [...p.children].filter(c => !c.matches('.foot,.pno,.brand,.sample,.thanks,.glow,.bar,.in,.tag,h1,.card,.sub'));
+    const low = kids.reduce((m, c) => Math.max(m, (c.getBoundingClientRect().bottom - r.top) / k), 0);
+    const limit = p.querySelector('.thanks') ? 1123 - 400 : 1123 - 58;
+    const over = low > limit; s.classList.toggle('over', over);
+    if(over) bad.push(`Page ${String(i).padStart(2,'0')} is too full. Shorten its lines or turn off a section.`);
+  });
+  return bad;
+}
+function render(){
+  const {D, P} = current();
+  const has = $('intake').value.trim();
+  $('preview').innerHTML = has ? P.map(p => `<div class="sheet">${p.html}</div>`).join('') : '<div class="empty">Paste an intake, or load a test profile, to see the report here.</div>';
+  fit();
+  requestAnimationFrame(() => {
+    const over = has ? overflow() : [];
+    const items = has ? D.warn.concat(over) : [];
+    $('checks').innerHTML = has ? (items.length ? items.map(w => `<li>${esc(w)}</li>`).join('') : `<li class="ok">Looks complete: ${P.length} pages.</li>`) : '';
+  });
+}
+new ResizeObserver(() => { clearTimeout(window._ft); window._ft = setTimeout(() => { fit(); }, 60); }).observe($('preview'));
+let rt;
+$('f').addEventListener('input', ev => { if(ev.target.id === 'paths') return; if(ADV.includes(ev.target.id)) saveAdv(); clearTimeout(rt); rt = setTimeout(render, 200); });
+document.fonts && document.fonts.ready.then(render);
+
+/* PDF */
+async function save(blob, name){
+  const file = new File([blob], name, {type:'application/pdf'});
+  if(window.matchMedia('(pointer: coarse)').matches && navigator.canShare?.({files:[file]})){
+    try { await navigator.share({files:[file], title:name}); say('PDF shared.'); return; }
+    catch(e){ if(e && e.name === 'AbortError'){ say('Sharing cancelled.'); return; } }
+  }
+  const url = URL.createObjectURL(blob), a = document.createElement('a');
+  a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+  say(`Downloaded “${name}”.`);
+}
+$('pdfBtn').addEventListener('click', async () => {
+  if(!$('intake').value.trim()){ say('Paste an intake first.'); return; }
+  if(!window.html2canvas || !window.jspdf){ say('The PDF tools are still loading. Try again in a few seconds.'); return; }
+  const btn = $('pdfBtn'); btn.disabled = true;
+  try{
+    await document.fonts.ready;
+    const {D, P} = current(), stage = $('stage');
+    const pdf = new window.jspdf.jsPDF({unit:'mm', format:'a4', orientation:'portrait', compress:true});
+    for(let i = 0; i < P.length; i++){
+      say(`Building page ${i+1} of ${P.length}…`);
+      stage.innerHTML = P[i].html;
+      await Promise.all([...stage.querySelectorAll('img')].map(im => im.complete ? 0 : new Promise(r => { im.onload = im.onerror = r; })));
+      const canvas = await html2canvas(stage.firstElementChild, {scale:2, backgroundColor:'#ffffff', logging:false, width:794, height:1123, windowWidth:794, useCORS:true});
+      if(i) pdf.addPage();
+      pdf.addImage(canvas.toDataURL('image/jpeg', 0.9), 'JPEG', 0, 0, 210, 297, undefined, 'FAST');
+      const r0 = stage.firstElementChild.getBoundingClientRect(), mm = 210 / 794;
+      stage.querySelectorAll('[data-href]').forEach(el => { const r = el.getBoundingClientRect(), url = CVReport.fixUrl(el.dataset.href); if(url && r.width) pdf.link((r.left - r0.left) * mm, (r.top - r0.top) * mm, r.width * mm, r.height * mm, {url}); });
+    }
+    stage.innerHTML = '';
+    const name = `College Vidya report - ${D.L.name || 'Learner'}${D.L.prog ? ' - Online ' + D.L.prog : ''}.pdf`.replace(/[\\/:*?"<>|]/g, '');
+    await save(pdf.output('blob'), name);
+  }catch(e){ say('Something went wrong while building the PDF. Please try again.'); }
+  finally{ btn.disabled = false; }
+});
+
+/* data files */
+const guideUrl = document.querySelector('meta[name="guide-data"]').content, pathUrl = document.querySelector('meta[name="pathway-data"]').content;
+fetch(guideUrl).then(r => r.ok ? r.json() : []).then(j => { GUIDE = Array.isArray(j) ? j : []; render(); }).catch(() => {});
+fetch(pathUrl).then(r => r.ok ? r.text() : '').then(t => { FILE_PATHS = CVReport.parsePaths(t); drawPaths(); render(); }).catch(() => drawPaths());
+drawPaths(); render();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+// Career pathway library for the learner report builder.
+// Paste each PATHWAY PACK from your Gemini research below. One [PATHWAY] block per specialisation.
+// The two blocks below are SAMPLE TEXT for testing only. Delete them once your research is in.
+
+[PATHWAY]
+Programme: MBA
+Specialisation: Marketing
+Sample: yes
+In one line: Prepares you to plan, run and measure how a company wins and keeps customers, from brand and product marketing to sales leadership.
+Suits: Sales and customer-facing professionals who want to move into planning roles; commerce graduates who like people and numbers.
+Not for: Someone who wants a pure finance or coding job.
+Roles:
+- Marketing Executive | Entry | | 
+- Digital Marketing Specialist | Entry | | 
+- Brand Executive | Entry | | 
+- Product Marketing Manager | Experienced | | 
+- Brand Manager | Experienced | | 
+Skills:
+- Market research; Campaign planning; Consumer insight; Presentation; Data reading
+Tools:
+- Excel; Google Ads; Meta Ads Manager; Google Analytics; Power BI
+Certifications:
+- Google Ads Search | Google | Free | Shows hands-on campaign skills
+- Google Analytics | Google | Free | Proves you can read campaign data
+- HubSpot Inbound Marketing | HubSpot | Free | Covers content and funnel basics
+Growth: Years 0-2: Marketing or brand executive ; Years 3-5: Assistant brand manager, product marketing lead ; Years 6+: Brand manager, marketing head
+Demand: Sample text. Replace with the demand line from your Gemini research.
+Watch out: Sample text. Replace with the watch-out from your Gemini research.
+Sources:
+- Sample text, replace with research sources
+
+[PATHWAY]
+Programme: BBA
+Specialisation: Digital Marketing
+Sample: yes
+In one line: Teaches you to bring customers to a business online, through social media, search, content and ads.
+Suits: Students who already create content or help a family business online.
+Not for: Someone who dislikes writing, design or looking at numbers.
+Roles:
+- Social Media Executive | Entry | | 
+- SEO Executive | Entry | | 
+- Performance Marketing Executive | Entry | | 
+- Digital Marketing Manager | Experienced | | 
+Skills:
+- Content writing; Social media planning; SEO basics; Reading ad reports
+Tools:
+- Canva; Meta Business Suite; Google Ads; Google Search Console
+Certifications:
+- Google Digital Marketing & E-commerce | Google via Coursera | Paid, aid available | A widely known starter certificate
+- HubSpot Content Marketing | HubSpot | Free | Builds a content portfolio
+Growth: Years 0-2: Social media or SEO executive ; Years 3-5: Digital marketing lead ; Years 6+: Digital marketing manager or own agency
+Demand: Sample text. Replace with the demand line from your Gemini research.
+Watch out: Sample text. Replace with the watch-out from your Gemini research.
+Sources:
+- Sample text, replace with research sources
