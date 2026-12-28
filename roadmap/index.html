@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roadmap prompt builder</title>
+<meta name="claude:search" content="Builds the full AI prompt for a personalised MBA, MCA, BBA or BCA university recommendation and career roadmap handout from a learner's details. Paste the learner's WhatsApp reply, add universities from the University hub, and copy the finished prompt into an AI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef2fb,#0b1430);--panel:light-dark(#fff,#13204a);--soft:light-dark(#f3f6ff,#18275a);--ink:light-dark(#0e1a3a,#e9eeff);--mut:light-dark(#55607d,#a9b4d6);--line:light-dark(#d6ddef,#2a3970);--blue:#1044E9;--mint:#16DDB6;--em:light-dark(#1044E9,#8fb0ff);--warn:light-dark(#8a4b00,#ffc979);--warnbg:light-dark(#fff2dc,#3a2a0a)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--em)}
+h1,h2{font-family:"Playfair Display",Georgia,serif;font-style:italic;margin:0;line-height:1.1}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+header{background:var(--blue);color:#fff;padding:22px max(5vw,16px) 54px}
+.wrap{max-width:1240px;margin:0 auto}
+.toprow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.toprow img{height:40px;width:auto;display:block}
+.toprow nav{display:flex;gap:8px;flex-wrap:wrap}
+.toprow a{color:#fff;font-weight:600;font-size:14px;text-decoration:none;border:1.5px solid rgba(255,255,255,.5);border-radius:999px;padding:8px 14px}
+header h1{font-size:clamp(32px,5vw,50px);margin:22px 0 8px}
+header h1 span{color:var(--mint)}
+header p{margin:0;color:#dbe4ff;max-width:680px}
+main{max-width:1240px;margin:-30px auto 0;padding:0 max(5vw,16px) 48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:18px;align-items:start}
+@media (max-width:980px){main{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+form{display:grid;gap:14px}
+.panel h2{font-size:24px;margin-bottom:4px}
+.panel > p.sub{margin:0 0 6px;color:var(--mut);font-size:14px}
+.fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:10px;margin-top:10px}
+.fields .wide{grid-column:1/-1}
+label{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--mut)}
+input,select,textarea{min-height:42px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--panel);font-size:15px;font-weight:500;color:var(--ink);width:100%}
+textarea{resize:vertical;line-height:1.45}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);outline:none}
+input.need,select.need{border-color:var(--warn);background:var(--warnbg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:1.5px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 14px;min-height:42px;font-weight:600;font-size:14px;color:var(--ink);text-decoration:none}
+.btn:hover{border-color:var(--blue)}
+.btn.main{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.small{min-height:36px;padding:5px 12px;font-size:13px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.hint{margin:8px 0 0;font-size:13px;color:var(--mut)}
+.got{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:4px;font-size:14px}
+.got li.miss{color:var(--warn)}
+.uni{border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px;background:var(--soft);display:grid;gap:8px}
+.uni .top{display:flex;gap:8px;align-items:end;flex-wrap:wrap}
+.uni .top label{flex:1 1 240px}
+.uni .chk{display:flex;gap:6px;align-items:center;font-weight:600;font-size:13px;color:var(--ink);min-height:42px}
+.uni .chk input{width:20px;min-height:20px}
+.uni textarea{font-size:14px}
+.empty{color:var(--mut);font-size:14px;margin:10px 0 0}
+aside{position:sticky;top:12px;display:grid;gap:10px;max-height:calc(100vh - 24px)}
+@media (max-width:980px){aside{position:static;max-height:none}}
+aside .panel{display:grid;gap:10px;min-height:0;grid-template-rows:auto auto minmax(0,1fr) auto}
+.ptop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.count{font-size:13px;color:var(--mut)}
+.left{margin:0;padding:10px 12px;border-radius:12px;background:var(--warnbg);color:var(--warn);font-size:13px;font-weight:600}
+.left:empty{display:none}
+#out{min-height:420px;height:100%;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;background:var(--soft)}
+@media (max-width:980px){#out{height:60vh}}
+.bar{display:flex;gap:8px;flex-wrap:wrap}
+.bar .main{flex:1 1 180px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--panel);padding:10px 16px;border-radius:12px;font-size:14px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center}
+#toast.on{opacity:1}
+details > summary{cursor:pointer;font-weight:700;min-height:28px}
+.mcopy{display:none}
+@media (max-width:980px){.mcopy{display:inline-flex;position:fixed;right:14px;bottom:14px;z-index:5;box-shadow:0 6px 20px rgba(0,0,0,.25)}body{padding-bottom:70px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="toprow"><img src="../hub/logo_white.png" alt="College Vidya"><nav><a href="../handout/">Learner handout</a><a href="../">All counsellor tools</a></nav></div>
+  <h1>Roadmap <span>prompt</span> builder</h1>
+  <p>Fill the learner once and copy a full prompt for a personalised university recommendation and career roadmap. Paste it into ChatGPT, Gemini or Claude with research turned on, and it makes the PDF, your counsellor summary and a WhatsApp note.</p>
+</div></header>
+
+<main>
+<form id="f" autocomplete="off" onsubmit="return false">
+
+  <section class="panel">
+    <h2>Paste the learner's reply</h2>
+    <p class="sub">The 13-question WhatsApp reply, numbered or not, or the AI prompt's labelled output.</p>
+    <textarea id="reply" rows="5" spellcheck="false" aria-label="Learner's reply" placeholder="1. Full name: ...&#10;2. City and state: ...&#10;3. Highest qualification, with %: ...&#10;...&#10;13. When do you want to start? ..."></textarea>
+    <div class="row"><button class="btn main" id="fill" type="button">Fill from reply</button><button class="btn" id="clearReply" type="button">Clear box</button></div>
+    <ul class="got" id="got" aria-live="polite"></ul>
+  </section>
+
+  <section class="panel">
+    <h2>Learner</h2>
+    <div class="fields">
+      <label>Learner name<input data-k="name"></label>
+      <label>Refer to them as<select data-k="pron"><option value="they">Their name (they / them)</option><option value="she">She / her</option><option value="he">He / him</option></select></label>
+      <label>City<input data-k="city" placeholder="City, State"></label>
+      <label>Qualification<input data-k="qual" placeholder="Graduation with 70%"></label>
+      <label>Graduation stream<input data-k="stream" placeholder="B.Com, B.Sc, BA..."></label>
+      <label>Years of work experience<input data-k="years" inputmode="decimal" placeholder="0 for a fresher"></label>
+      <label>Current profession<input data-k="role" placeholder="Teacher, Sales executive..."></label>
+      <label class="wide">Experience background<input data-k="background" placeholder="What the work involves, in a few words"></label>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Programme and goals</h2>
+    <div class="fields">
+      <label>Programme<input data-k="prog" list="progs" placeholder="MBA"></label>
+      <label>Mode<input data-k="mode" placeholder="100% Online"></label>
+      <label>Preferred specialisation<input data-k="spec" list="specs" placeholder="Human Resource Management"></label>
+      <label>Additional interest<input data-k="interest" placeholder="HR Analytics, Digital Marketing..."></label>
+      <label class="wide">Primary objective<input data-k="objective" placeholder="Career transition from ... to ..."></label>
+      <label class="wide">Secondary objective<input data-k="objective2" placeholder="Practical skill development"></label>
+      <label class="wide">Decision factors<input data-k="factors" placeholder="Reputation, practical skills, placement assistance, flexibility"></label>
+      <label>Device<input data-k="device" placeholder="Windows laptop"></label>
+      <label>Preferred intake<input data-k="intake" placeholder="January"></label>
+      <label class="wide">Planning assumption<input data-k="planning" id="planning"></label>
+    </div>
+    <datalist id="progs"><option>MBA</option><option>MCA</option><option>BBA</option><option>BCA</option><option>M.Com</option><option>B.Com</option><option>MA</option><option>BA</option><option>M.Sc</option></datalist>
+    <datalist id="specs"><option>Human Resource Management</option><option>Marketing Management</option><option>Finance Management</option><option>Business Analytics</option><option>Operations and Supply Chain Management</option><option>Information Technology Management</option><option>International Business</option><option>Banking and Financial Services</option><option>Data Science</option><option>Artificial Intelligence and Machine Learning</option><option>Cloud Computing and Cyber Security</option><option>Full Stack Development</option><option>General / Dual specialisation</option></datalist>
+  </section>
+
+  <section class="panel">
+    <h2>Budget and payment</h2>
+    <div class="fields">
+      <label>Budget from (₹)<input data-k="budgetMin" inputmode="numeric" placeholder="100000"></label>
+      <label>Budget up to (₹)<input data-k="budgetMax" inputmode="numeric" placeholder="150000"></label>
+      <label>Maximum affordable total (₹)<input data-k="ceiling" inputmode="numeric" id="ceiling"></label>
+      <label>Payment preference<input data-k="pay" placeholder="EMI / one-time / per semester"></label>
+      <label class="wide">Monthly EMI restriction<input data-k="emiLimit" id="emiLimit"></label>
+    </div>
+    <p class="hint" id="budgetNote"></p>
+  </section>
+
+  <section class="panel">
+    <h2>Universities</h2>
+    <p class="sub">The prompt asks the AI to research these first and to check every figure you add. Pick the programme before adding from the hub, so the right fees come in.</p>
+    <div class="fields"><label class="wide">Learner's own university preferences<input data-k="prefs" placeholder="Manipal, Amity and suitable alternatives"></label></div>
+    <div class="row">
+      <label style="flex:1 1 260px">Add from the University hub<select id="hubPick"><option value="">Loading the hub…</option></select></label>
+      <button class="btn" id="addHub" type="button" style="align-self:end">Add</button>
+      <button class="btn" id="addBlank" type="button" style="align-self:end">Add another university</button>
+    </div>
+    <div id="unis"></div>
+    <div class="fields">
+      <label>Preliminary first choice<select data-k="firstChoice" id="firstChoice"></select></label>
+      <label class="wide">Why it's the first choice<input data-k="firstWhy" placeholder="its HR Analytics and Training and Development curriculum"></label>
+    </div>
+  </section>
+
+  <section class="panel">
+    <details id="shape"><summary>Shape the handout (optional)</summary>
+      <div class="fields">
+        <label class="wide">Cover heading<input data-k="cover" id="cover"></label>
+        <label class="wide">Where they want to end up<input data-k="target" id="target" placeholder="Corporate HR"></label>
+        <label class="wide">Transferable skill examples, one per line<textarea data-k="skills" rows="5" placeholder="Classroom management → Employee engagement&#10;Lesson planning → Training programme design"></textarea></label>
+        <div class="wide row" style="margin-top:0"><button class="btn small" id="suggest" type="button">Suggest examples for this move</button><span class="hint" id="suggestNote" style="margin:0"></span></div>
+        <label class="wide">Career pathways to analyse, one per line<textarea data-k="paths" id="paths" rows="5"></textarea></label>
+        <label class="wide">Pathway to look at closely<input data-k="focus" list="pathList" placeholder="Learning and Development"></label>
+        <label class="wide">Other notes for the AI<textarea data-k="notes" rows="3" placeholder="Anything from the call that changes the advice"></textarea></label>
+      </div>
+      <datalist id="pathList"></datalist>
+      <p class="hint">Leave these empty and the prompt picks sensible ones from the specialisation and their current work.</p>
+    </details>
+  </section>
+
+  <section class="panel">
+    <h2>Your details</h2>
+    <div class="fields">
+      <label>Your name<input data-k="counsellor" id="counsellor"></label>
+      <label>Organisation<input data-k="org" placeholder="College Vidya"></label>
+    </div>
+    <p class="hint">Your name is saved on this device and shared with the other tools. Learner details stay in this tab only.</p>
+  </section>
+</form>
+
+<aside>
+  <section class="panel">
+    <div class="ptop"><h2>The prompt</h2><span class="count" id="count"></span></div>
+    <p class="left" id="left"></p>
+    <textarea id="out" readonly aria-label="Finished prompt" spellcheck="false"></textarea>
+    <div class="bar">
+      <button class="btn main" id="copy" type="button">Copy prompt</button>
+      <button class="btn" id="example" type="button">Fill a made-up example</button>
+      <button class="btn" id="reset" type="button">New learner</button>
+    </div>
+  </section>
+</aside>
+</main>
+<button class="btn main mcopy" id="mcopy" type="button">Copy prompt</button>
+<div id="toast" role="status"></div>
+
+<script src="../shared/reply.js"></script>
+<script src="template.js"></script>
+<script>
+{
+const T = window.CVRoadmap;
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY = 'cvRoadmap';             // this tab's learner (sessionStorage)
+const ME = 'cvRoadmapMe';            // organisation (localStorage)
+const inputs = () => [...document.querySelectorAll('[data-k]')];
+
+let L = {pron:'they', unis:[]};
+let HUB = [];
+
+/* ---------- saving ---------- */
+function load(){
+  try { const s = JSON.parse(sessionStorage.getItem(KEY) || 'null'); if(s && typeof s === 'object') L = Object.assign({pron:'they', unis:[]}, s); } catch(e) {}
+  try { const a = JSON.parse(localStorage.getItem('cvAdvisor') || '{}'); if(a.adv && !L.counsellor) L.counsellor = a.adv; } catch(e) {}
+  try { const m = JSON.parse(localStorage.getItem(ME) || '{}'); if(m.org && !L.org) L.org = m.org; } catch(e) {}
+  if(!Array.isArray(L.unis)) L.unis = [];
+}
+function save(){
+  try { sessionStorage.setItem(KEY, JSON.stringify(L)); } catch(e) {}
+  try { const a = JSON.parse(localStorage.getItem('cvAdvisor') || '{}'); a.adv = L.counsellor || ''; localStorage.setItem('cvAdvisor', JSON.stringify(a)); } catch(e) {}
+  try { localStorage.setItem(ME, JSON.stringify({org: L.org || ''})); } catch(e) {}
+}
+
+/* ---------- form <-> L ---------- */
+function toForm(){
+  inputs().forEach(el => { const v = L[el.dataset.k]; if(el.tagName === 'SELECT' && el.id === 'firstChoice') return; el.value = v == null ? (el.tagName === 'SELECT' ? el.options[0].value : '') : v; });
+  renderUnis();
+}
+function renderUnis(){
+  $('unis').innerHTML = L.unis.length ? L.unis.map((u, i) => `
+    <div class="uni" data-i="${i}">
+      <div class="top">
+        <label>University<input data-u="name" value="${esc(u.name)}"></label>
+        <span class="chk"><input type="checkbox" data-u="compare" id="cmp${i}" ${u.compare ? 'checked' : ''}><label for="cmp${i}" style="display:inline;color:inherit">Over budget, compare only</label></span>
+        <button class="btn small" type="button" data-del="${i}">Remove</button>
+      </div>
+      <label>What you know so far, one fact per line<textarea data-u="findings" rows="4" placeholder="Published programme fee — ₹1,02,000&#10;Semester fee — ₹25,500&#10;Relevant subjects: ...">${esc(u.findings)}</textarea></label>
+      <label>Official links, one per line<textarea data-u="links" rows="2" placeholder="https://...">${esc(u.links)}</textarea></label>
+    </div>`).join('') : '<p class="empty">No universities yet. Add them from the hub or type them in.</p>';
+  renderChoice();
+}
+function renderChoice(){
+  const sel = $('firstChoice'), names = L.unis.map(u => (u.name || '').trim()).filter(Boolean);
+  if(L.firstChoice && !names.includes(L.firstChoice)) L.firstChoice = '';
+  sel.innerHTML = '<option value="">None, let the research decide</option>' + names.map(n => `<option${n === L.firstChoice ? ' selected' : ''}>${esc(n)}</option>`).join('');
+}
+
+/* ---------- live hints that depend on other fields ---------- */
+function hints(){
+  const pack = T.packFor(L.spec);
+  const first = (L.name || '').trim().split(' ')[0] || 'Learner';
+  const role = (L.role || '').trim(), fresher = L.years === '0' || !role;
+  const target = (L.target || '').trim() || (pack ? pack.target : (L.spec || L.prog || 'the new field'));
+  $('target').placeholder = pack ? pack.target : 'Where they want to work';
+  $('cover').placeholder = fresher ? `${first}, Your Path into ${target}` : `${first}, Your Journey from ${role} to ${target}`;
+  $('paths').placeholder = pack ? pack.paths.join('\n') : 'Leave empty and the AI picks six pathways for the specialisation';
+  $('pathList').innerHTML = (pack ? pack.paths : []).map(p => `<option>${esc(p)}</option>`).join('');
+  const max = +String(L.budgetMax || '').replace(/[^\d]/g, '');
+  $('ceiling').placeholder = max ? String(max) : '150000';
+  $('emiLimit').placeholder = (L.ceiling || max) ? `Flexible, provided the total stays within ${T.inr(+String(L.ceiling || max).replace(/[^\d]/g, ''))}` : 'Flexible within the total budget';
+  const yr = T.planningYear(L.intake);
+  $('planning').placeholder = yr ? `${L.intake.trim()} ${yr}, subject to learner confirmation` : 'Worked out from the intake';
+  const amounts = ['budgetMin','budgetMax','ceiling'].map(k => T.inr(+String(L[k] || '').replace(/[^\d]/g, ''))).filter(Boolean);
+  $('budgetNote').textContent = amounts.length ? 'Reads as ' + amounts.join(', ') + '.' : 'Type amounts in rupees, like 150000.';
+  const sug = T.suggest(role, L.spec);
+  $('suggest').hidden = !sug;
+  $('suggestNote').textContent = sug ? '' : (role && L.spec ? 'No ready examples for this move, so write a few or leave it to the AI.' : 'Fill the profession and specialisation to get examples.');
+}
+
+/* ---------- the prompt ---------- */
+function render(){
+  hints();
+  const out = T.build(L);
+  $('out').value = out;
+  $('count').textContent = out.split(/\s+/).filter(Boolean).length.toLocaleString('en-IN') + ' words';
+  const m = T.missing(L);
+  $('left').textContent = m.length ? 'Still empty: ' + m.join(', ') + '. The prompt says "Not specified" for these.' : '';
+  save();
+}
+
+let t;
+document.addEventListener('input', e => {
+  const el = e.target;
+  if(el.dataset.k){ L[el.dataset.k] = el.value; el.classList.remove('need'); }
+  else if(el.dataset.u){
+    const i = +el.closest('.uni').dataset.i, u = L.unis[i];
+    if(el.dataset.u === 'name' && L.firstChoice && L.firstChoice === (u.name || '').trim()) L.firstChoice = el.value.trim();
+    u[el.dataset.u] = el.type === 'checkbox' ? el.checked : el.value;
+    if(el.dataset.u === 'name') renderChoice();
+  } else return;
+  clearTimeout(t); t = setTimeout(render, 150);
+});
+document.addEventListener('change', e => { if(e.target.dataset.u === 'compare' || e.target.tagName === 'SELECT'){ const el = e.target; if(el.dataset.k) L[el.dataset.k] = el.value; render(); } });
+
+/* ---------- universities ---------- */
+fetch('../hub/data/universities.json').then(r => r.ok ? r.json() : Promise.reject(r.status)).then(d => {
+  HUB = Array.isArray(d) ? d.slice().sort((a, b) => a.name.localeCompare(b.name)) : [];
+  $('hubPick').innerHTML = '<option value="">Pick a university</option>' + HUB.map(r => `<option value="${esc(r.id)}">${esc(r.name)}${r.fees && r.fees.length ? '' : ' (not researched)'}</option>`).join('');
+}).catch(() => { $('hubPick').innerHTML = '<option value="">The hub did not load</option>'; });
+
+$('addHub').addEventListener('click', () => {
+  const rec = HUB.find(r => r.id === $('hubPick').value);
+  if(!rec){ toast('Pick a university first'); return; }
+  const u = T.fromHub(rec, L.prog);
+  if(L.unis.some(x => x.name === u.name)){ toast(`${rec.name} is already on the list`); return; }
+  const max = +String(L.ceiling || L.budgetMax || '').replace(/[^\d]/g, '');
+  const fee = ((rec.fees || []).find(f => new RegExp('^' + (L.prog || 'MBA').replace(/[^A-Za-z]/g, ''), 'i').test(f.p || '')) || {});
+  u.compare = !!(max && fee.after && fee.after > max);
+  L.unis.push(u); renderUnis(); render();
+  toast(u.compare ? `Added ${rec.name}, marked over budget` : `Added ${rec.name}`);
+});
+$('addBlank').addEventListener('click', () => { L.unis.push({name:'', findings:'', links:''}); renderUnis(); render(); const ins = document.querySelectorAll('.uni input[data-u=name]'); ins[ins.length - 1].focus(); });
+$('unis').addEventListener('click', e => { const b = e.target.closest('[data-del]'); if(!b) return; L.unis.splice(+b.dataset.del, 1); renderUnis(); render(); });
+
+/* ---------- paste a reply ---------- */
+const NAMES = {name:'Name', city:'City', qual:'Qualification', years:'Years of experience', role:'Profession', prog:'Programme', spec:'Specialisation', objective:'Objective', budgetMax:'Budget', pay:'Payment', prefs:'University preferences', factors:'Decision factors', device:'Device', intake:'Intake'};
+$('fill').addEventListener('click', () => {
+  const txt = $('reply').value;
+  if(!window.CVReply){ toast('The reply reader did not load. Refresh the page.'); return; }
+  if(!txt.trim()){ toast('Paste the learner\'s reply first'); $('reply').focus(); return; }
+  const P = window.CVReply.parse(txt);
+  if(!P.found.length){ $('got').innerHTML = '<li class="miss">I couldn\'t find any answers in that text. Check it is the learner\'s reply.</li>'; return; }
+  const got = T.fromReply(P);
+  Object.assign(L, got);
+  if(got.name) L.name = window.CVReply.cleanName(got.name);
+  const sug = T.suggest(L.role, L.spec);
+  if(sug && !(L.skills || '').trim()){ L.skills = sug.skills.join('\n'); if(!(L.focus || '').trim()) L.focus = sug.focus; }
+  toForm(); render();
+  document.querySelectorAll('.need').forEach(el => el.classList.remove('need'));
+  const rows = Object.keys(NAMES).map(k => {
+    const has = L[k] != null && String(L[k]).trim() !== '';
+    if(!has){ const el = document.querySelector(`[data-k="${k}"]`); if(el) el.classList.add('need'); }
+    return has ? `<li><b>${esc(NAMES[k])}:</b> ${esc(k === 'budgetMax' ? T.inr(L[k]) : L[k])}</li>` : `<li class="miss"><b>${esc(NAMES[k])}:</b> not in the reply</li>`;
+  });
+  P.warn.forEach(w => rows.unshift(`<li class="miss">${esc(w)}</li>`));
+  rows.push('<li>Check the pronoun, budget range and universities, then copy.</li>');
+  $('got').innerHTML = rows.join('');
+});
+$('clearReply').addEventListener('click', () => { $('reply').value = ''; $('got').innerHTML = ''; });
+
+/* ---------- other buttons ---------- */
+$('suggest').addEventListener('click', () => {
+  const sug = T.suggest(L.role, L.spec); if(!sug) return;
+  L.skills = sug.skills.join('\n'); if(!(L.focus || '').trim()) L.focus = sug.focus;
+  toForm(); render(); toast('Examples added. Edit them to fit the learner');
+});
+$('copy').addEventListener('click', async () => {
+  const out = $('out').value;
+  try { await navigator.clipboard.writeText(out); }
+  catch(e){ $('out').select(); document.execCommand('copy'); }
+  const m = T.missing(L);
+  toast(m.length ? `Prompt copied, with ${m.length} field${m.length > 1 ? 's' : ''} still empty` : 'Prompt copied. Paste it into your AI with research on');
+});
+$('mcopy').addEventListener('click', () => $('copy').click());
+$('reset').addEventListener('click', () => {
+  const keep = {counsellor: L.counsellor, org: L.org};
+  L = Object.assign({pron:'they', unis:[]}, keep);
+  $('reply').value = ''; $('got').innerHTML = '';
+  document.querySelectorAll('.need').forEach(el => el.classList.remove('need'));
+  toForm(); render(); toast('Cleared for a new learner');
+});
+$('example').addEventListener('click', () => {
+  // A made-up learner, only to show how the prompt reads.
+  const keep = {counsellor: L.counsellor, org: L.org};
+  L = Object.assign({
+    name:'Asha Example', pron:'she', city:'Indore, Madhya Pradesh', qual:'Graduation with 72%', stream:'B.Sc', years:'6', role:'Teacher',
+    background:'School teaching and private tuition', prog:'MBA', mode:'100% Online', spec:'Human Resource Management', interest:'HR Analytics',
+    objective:'Career transition from teaching to corporate HR', objective2:'Practical skill development', factors:'University reputation, practical skills, placement assistance and flexibility',
+    device:'Windows laptop and occasional smartphone', intake:'January', budgetMin:'100000', budgetMax:'150000', pay:'EMI', prefs:'Manipal, Amity and suitable alternatives',
+    unis:[{name:'Example University Online', findings:'Published programme fee — ₹1,10,000 (made-up figure)\nRelevant subjects: HR Analytics, Training and Development', links:''}]
+  }, keep);
+  const sug = T.suggest(L.role, L.spec); L.skills = sug.skills.join('\n'); L.focus = sug.focus;
+  toForm(); render(); toast('Made-up example filled. Replace it with your learner');
+});
+
+let tt;
+function toast(msg){ const el = $('toast'); el.textContent = msg; el.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('on'), 2600); }
+
+load(); toForm(); render();
+}
+</script>
+</body>
+</html>
