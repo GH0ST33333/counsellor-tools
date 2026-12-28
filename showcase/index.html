@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your university options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500;1,700&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1044E9;--blue2:#3d6bff;--mint:#16DDB6;--violet:#7b5cff;--amber:#ffc65c;--ink:#eef2ff;--mut:#aab6dd;--glass:rgba(255,255,255,.06);--glass2:rgba(255,255,255,.1);--line:rgba(255,255,255,.14);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:#060b22;color:var(--ink);font:16px/1.5 Montserrat,system-ui,sans-serif;overflow-x:hidden}
+button,select,input{font:inherit;color:inherit}
+.sky{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:radial-gradient(120% 90% at 10% 0%,#0d1c5c 0%,#060b22 55%,#04081a 100%)}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;animation:drift 22s ease-in-out infinite alternate}
+.b1{width:46vw;height:46vw;left:-10vw;top:-12vw;background:#1044E9}
+.b2{width:34vw;height:34vw;right:-8vw;top:20vh;background:#16DDB6;opacity:.28;animation-duration:28s}
+.b3{width:38vw;height:38vw;left:30vw;bottom:-18vw;background:#7b5cff;opacity:.35;animation-duration:34s}
+@keyframes drift{to{transform:translate(6vw,4vh) scale(1.12)}}
+.grain{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:3px 3px;opacity:.25;mix-blend-mode:overlay}
+@media (prefers-reduced-motion:reduce){.blob,.rise{animation:none!important}}
+
+/* setup bar for the counsellor */
+.setup{position:relative;z-index:5;margin:16px auto 0;max-width:1180px;padding:14px 16px;border:1px solid var(--line);border-radius:18px;background:rgba(8,14,40,.75);backdrop-filter:blur(14px);display:grid;gap:12px}
+.setup .row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.setup label{display:grid;gap:4px;font-size:12px;color:var(--mut);font-weight:600}
+.setup input,.setup select{background:#0c1640;border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-width:150px}
+.btn{border:0;border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer;background:var(--glass2);border:1px solid var(--line)}
+.btn.primary{background:linear-gradient(135deg,var(--blue),var(--blue2));border-color:transparent;box-shadow:0 8px 24px rgba(16,68,233,.45)}
+.btn:focus-visible,.pick button:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.picks{display:flex;flex-wrap:wrap;gap:8px}
+.pick{display:flex;align-items:center;gap:6px;padding:4px 6px 4px 10px;border:1px solid var(--line);border-radius:999px;font-size:13px;background:var(--glass)}
+.pick.off{opacity:.45}
+.pick button{background:none;border:0;cursor:pointer;padding:2px 6px;border-radius:6px;color:var(--mut)}
+.hint{font-size:12px;color:var(--mut);margin:0}
+.setup h2{margin:0;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--mint)}
+
+/* slides */
+.deck{position:relative;z-index:2}
+.slide{min-height:100vh;display:grid;align-content:center;padding:64px clamp(18px,5vw,72px) 88px;max-width:1280px;margin:0 auto}
+.kicker{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--mint);font-weight:700;margin:0 0 12px}
+h1,h2.big{font:italic 700 clamp(40px,7vw,92px)/1.02 "Playfair Display",Georgia,serif;margin:0;letter-spacing:-.01em}
+h1 em,h2.big em{font-style:italic;background:linear-gradient(90deg,var(--mint),#8fb0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:clamp(17px,1.8vw,22px);color:var(--mut);max-width:760px;margin:22px 0 0}
+.cover-meta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--glass);border:1px solid var(--line);font-size:14px;font-weight:600}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--mint);display:inline-block}
+.brand{display:flex;align-items:center;gap:14px;margin-bottom:40px}
+.brand img{height:30px}
+.brand span{font-size:13px;color:var(--mut)}
+
+.uni{display:grid;gap:22px;grid-template-columns:1.2fr 1fr;align-items:start}
+@media (max-width:900px){.uni{grid-template-columns:1fr}}
+.rankno{font:italic 700 18px "Playfair Display",serif;color:var(--mint)}
+.uhead{display:flex;gap:18px;align-items:center;margin-bottom:8px}
+.mono{flex:none;width:72px;height:72px;border-radius:22px;display:grid;place-items:center;font:800 24px Montserrat;background:linear-gradient(135deg,var(--blue),var(--violet));box-shadow:0 12px 30px rgba(16,68,233,.45)}
+.uname{font:italic 700 clamp(32px,4.6vw,58px)/1.05 "Playfair Display",serif;margin:0}
+.ucity{color:var(--mut);font-size:15px;margin:4px 0 0}
+.tagline{font-size:clamp(18px,1.9vw,24px);margin:14px 0 18px;max-width:640px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03));border:1px solid var(--line);border-radius:24px;padding:22px;backdrop-filter:blur(10px)}
+.card h3{margin:0 0 10px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.points{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.points li{display:flex;gap:10px;align-items:flex-start;font-size:16px}
+.points li::before{content:"";flex:none;width:20px;height:20px;margin-top:2px;border-radius:50%;background:radial-gradient(circle at 50% 50%,var(--mint) 0 4px,rgba(22,221,182,.18) 5px)}
+.fee{display:grid;gap:14px}
+.feebig{font:800 clamp(38px,4.6vw,60px)/1 Montserrat;letter-spacing:-.02em}
+.feebig small{font:600 15px Montserrat;color:var(--mut);letter-spacing:0;margin-left:6px}
+.strike{color:var(--mut);text-decoration:line-through;font-size:15px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.stat b{display:block;font-size:20px}
+.stat span{font-size:12px;color:var(--mut)}
+.bar{height:10px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;border-radius:999px;background:linear-gradient(90deg,var(--mint),var(--blue2));width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.fit{display:inline-flex;gap:6px;align-items:center;font-weight:700;font-size:14px;padding:6px 12px;border-radius:999px}
+.fit.fits{background:rgba(22,221,182,.14);color:var(--mint)}
+.fit.stretch{background:rgba(255,198,92,.14);color:var(--amber)}
+.fit.over{background:rgba(143,176,255,.14);color:#b9ccff}
+.mini{font-size:13px;color:var(--mut);margin:0}
+.two{display:grid;gap:14px;margin-top:16px}
+
+/* compare */
+.cmp{width:100%;border-collapse:separate;border-spacing:0;margin-top:26px;font-size:15px;overflow:hidden;border-radius:20px;border:1px solid var(--line);background:rgba(255,255,255,.04)}
+.cmp th,.cmp td{padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.cmp thead th{font:italic 700 20px "Playfair Display",serif;background:rgba(16,68,233,.25)}
+.cmp tbody th{color:var(--mut);font-size:12px;letter-spacing:.1em;text-transform:uppercase;width:150px}
+.cmp tr:last-child td,.cmp tr:last-child th{border-bottom:0}
+.cmpwrap{overflow-x:auto}
+
+.steps{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:30px}
+.step{counter-increment:s}
+.step b{display:block;font:italic 700 28px "Playfair Display",serif;color:var(--mint)}
+.foot{font-size:13px;color:var(--mut);margin-top:26px;max-width:820px}
+
+/* presenting */
+.nav{position:fixed;z-index:6;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:8px;align-items:center;padding:8px 10px;border-radius:999px;background:rgba(8,14,40,.7);border:1px solid var(--line);backdrop-filter:blur(12px)}
+.dot{width:10px;height:10px;border-radius:50%;border:0;background:rgba(255,255,255,.25);cursor:pointer;padding:0}
+.dot.on{background:var(--mint);width:26px;border-radius:999px}
+.nav .btn{padding:6px 12px;font-size:13px}
+body.presenting .setup{display:none}
+body.presenting .slide{min-height:100vh}
+.rise{opacity:0;transform:translateY(24px)}
+.slide.seen .rise{animation:rise .8s cubic-bezier(.2,.8,.2,1) forwards}
+.slide.seen .rise:nth-child(2){animation-delay:.08s}.slide.seen .rise:nth-child(3){animation-delay:.16s}.slide.seen .rise:nth-child(4){animation-delay:.24s}
+@keyframes rise{to{opacity:1;transform:none}}
+.empty{padding:40px;text-align:center;color:var(--mut)}
+@media print{.setup,.nav,.sky{display:none}body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="grain"></div></div>
+
+<section class="setup" id="setup" aria-label="Set up before you share your screen">
+  <h2>Set up, then present</h2>
+  <div class="row">
+    <label>Learner's first name<input id="f-name" autocomplete="off" placeholder="e.g. Asha"></label>
+    <label>Programme<select id="f-prog"></select></label>
+    <label>Budget<select id="f-band"></select></label>
+    <label>Specialisation (optional)<input id="f-spec" autocomplete="off" placeholder="e.g. HR"></label>
+    <label>Show<select id="f-max"><option>3</option><option selected>4</option><option>5</option><option>6</option></select></label>
+    <button class="btn primary" id="go" type="button">Present full screen</button>
+  </div>
+  <div><p class="hint" id="pickhint">Universities for this budget. Untick or move any before you present.</p><div class="picks" id="picks"></div></div>
+  <p class="hint">Nothing you type here is saved or sent anywhere: the name stays in this tab only. Fees come from the University hub; check the current fee before the learner pays. Keys while presenting: arrow keys or space to move, Esc to stop.</p>
+</section>
+
+<main class="deck" id="deck"></main>
+<nav class="nav" id="nav" aria-label="Slides"></nav>
+
+<script src="../shared/rank.js"></script>
+<script src="content.js"></script>
+<script>
+(function(){
+'use strict';
+var R = window.CVRank, C = window.CV_SHOWCASE || {};
+var $ = function(id){return document.getElementById(id)};
+var esc = function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var U = [], rules = null, order = [], off = {};
+try { rules = JSON.parse(localStorage.getItem('cvRules') || 'null'); } catch(e) {}
+var advisor = {}; try { advisor = JSON.parse(localStorage.getItem('cvAdvisor') || '{}') || {}; } catch(e) {}
+var bands = (rules && rules.bands) || R.BANDS;
+var q = new URLSearchParams(location.search);
+
+$('f-prog').innerHTML = R.PROGS.map(function(p){return '<option>'+p+'</option>'}).join('');
+$('f-band').innerHTML = bands.map(function(b){return '<option value="'+esc(b.id)+'">'+esc(b.label)+'</option>'}).join('');
+$('f-prog').value = q.get('prog') || 'MBA';
+$('f-band').value = q.get('band') || '2';
+if (!$('f-band').value) $('f-band').selectedIndex = 3;
+try { var t = JSON.parse(sessionStorage.getItem('cvShow') || '{}'); if (t.name) $('f-name').value = t.name; if (t.spec) $('f-spec').value = t.spec; } catch(e) {}
+
+function saveTab(){ try{ sessionStorage.setItem('cvShow', JSON.stringify({name:$('f-name').value.trim(), spec:$('f-spec').value.trim()})); }catch(e){} }
+
+function initials(r){ var s=(C[r.id]&&C[r.id].short)||r.name; var w=s.replace(/University|Online/gi,'').trim().split(/\s+/); return (w.length>1?w[0][0]+w[1][0]:s.slice(0,2)).toUpperCase(); }
+function shortName(r){ return (C[r.id]&&C[r.id].short) || r.name.replace(/\s*\(.*\)/,''); }
+function band(){ var id=$('f-band').value; return bands.filter(function(b){return b.id===id})[0] || null; }
+function monthYear(d){ return d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}); }
+
+function compute(){
+  var r = rules ? Object.assign({}, rules, {showMax:Number($('f-max').value)}) : {showMax:Number($('f-max').value), stretch:0.1};
+  var ranked = R.rank(U, r, {prog:$('f-prog').value, band:$('f-band').value});
+  order = ranked; off = {};
+  // Every other university that offers the programme can be added by hand.
+  var have = {}; ranked.forEach(function(x){have[x.rec.id]=1});
+  var b = band(), extra = U.filter(function(u){return !have[u.id] && (u.priority || C[u.id]) && R.offers(u,$('f-prog').value)}).map(function(u){
+    var fee=R.feeFor(u,$('f-prog').value); return {rec:u, fee:fee, fit:R.fitOf(fee.total, b&&b.max, r.stretch||0.1), pinned:false};
+  });
+  extra.forEach(function(x){ order.push(x); off[x.rec.id]=1; });
+  drawPicks(); draw();
+}
+
+function drawPicks(){
+  $('picks').innerHTML = order.map(function(x,i){
+    var o = off[x.rec.id];
+    return '<span class="pick'+(o?' off':'')+'"><label style="display:flex;gap:6px;align-items:center;cursor:pointer"><input type="checkbox" data-i="'+i+'" '+(o?'':'checked')+'> '+esc(shortName(x.rec))+'</label>'+
+      '<button type="button" data-up="'+i+'" aria-label="Move '+esc(shortName(x.rec))+' up">&#8593;</button></span>';
+  }).join('') || '<span class="hint">No university on the list offers this programme.</span>';
+}
+$('picks').addEventListener('change', function(e){ var i=e.target.getAttribute('data-i'); if(i==null)return; var id=order[i].rec.id; if(e.target.checked) delete off[id]; else off[id]=1; drawPicks(); draw(); });
+$('picks').addEventListener('click', function(e){ var i=e.target.getAttribute('data-up'); if(i==null||i==0)return; i=Number(i); var t=order[i]; order[i]=order[i-1]; order[i-1]=t; drawPicks(); draw(); });
+
+function feeCard(x, b){
+  var f = x.fee, emi = f.emi, start = R.emiStart();
+  var fitTxt = {fits:'Inside your budget', stretch:'Just above your budget', over:'Premium option'}[x.fit];
+  if (!b || !b.max) fitTxt = emi ? 'EMI available' : 'Ask about EMI';
+  var pctBar = b && b.max ? Math.min(100, Math.round(f.total / b.max * 100)) : 0;
+  var h = '<div class="card fee rise"><h3>Fee for '+esc($('f-prog').value)+'</h3>'+
+    '<div><span class="fit '+(b&&b.max?x.fit:'fits')+'">'+esc(fitTxt)+'</span></div>'+
+    '<div class="feebig" data-count="'+f.total+'">'+esc(R.inr(f.total))+'<small>total</small></div>';
+  if (f.list && f.list > f.total) h += '<div class="strike">List fee '+esc(R.inr(f.list))+'</div>';
+  if (b && b.max) h += '<div><div class="bar"><i data-w="'+pctBar+'"></i></div><p class="mini" style="margin-top:6px">'+pctBar+'% of a '+esc(R.lakh(b.max))+' budget</p></div>';
+  h += '<div class="grid2">';
+  if (f.sem) h += '<div class="stat"><b>'+esc(R.inr(f.sem))+'</b><span>per semester</span></div>';
+  if (emi) h += '<div class="stat"><b>'+esc(R.inr(emi.amount))+'</b><span>EMI a month'+(emi.months?' for '+emi.months+' months':'')+'*</span></div>';
+  else h += '<div class="stat"><b>On request</b><span>EMI and loan options</span></div>';
+  h += '</div>';
+  if (emi) h += '<p class="mini">*EMI usually starts around '+esc(monthYear(start))+'. Not confirmed: the university or the lender confirms the start date.</p>';
+  return h + '</div>';
+}
+
+function uniSlide(x, i, b){
+  var r = x.rec, c = C[r.id] || {}, prog = $('f-prog').value;
+  var pts = (prog === 'MBA' ? (c.mba||[]) : []).concat(c.all||[]);
+  if (!pts.length) pts = (r.strengths||[]).slice(0,3);
+  var chips = [];
+  if (r.naac) chips.push('NAAC '+r.naac);
+  if (/^\d+$/.test(String(r.nirf||'').trim())) chips.push('NIRF #'+String(r.nirf).trim());
+  if (r.legacy) chips.push('Since '+r.legacy);
+  return '<section class="slide" data-k="u'+i+'"><div class="uni">'+
+    '<div><div class="rise"><p class="rankno">Option '+(i+1)+'</p><div class="uhead"><div class="mono" aria-hidden="true">'+esc(initials(r))+'</div><div><h2 class="uname">'+esc(shortName(r))+'</h2><p class="ucity">'+esc(r.online_name||r.name)+(c.city?' &middot; '+esc(c.city):'')+'</p></div></div></div>'+
+    (c.tagline?'<p class="tagline rise">'+esc(c.tagline)+'</p>':'')+
+    '<div class="chips rise">'+chips.map(function(t){return '<span class="chip"><i></i>'+esc(t)+'</span>'}).join('')+'</div>'+
+    '<div class="two"><div class="card rise"><h3>Why it stands out</h3><ul class="points">'+pts.slice(0,4).map(function(p){return '<li>'+esc(p)+'</li>'}).join('')+'</ul></div>'+
+    (c.study||c.exams?'<div class="card rise"><h3>How you study</h3>'+(c.study?'<p style="margin:0 0 8px">'+esc(c.study)+'</p>':'')+(c.exams?'<p class="mini">'+esc(c.exams)+'</p>':'')+'</div>':'')+
+    '</div></div><div>'+feeCard(x,b)+'</div></div></section>';
+}
+
+function draw(){
+  saveTab();
+  var name = $('f-name').value.trim(), spec = $('f-spec').value.trim(), prog = $('f-prog').value, b = band();
+  var list = order.filter(function(x){return !off[x.rec.id]});
+  var adv = advisor.adv || '';
+  var who = name ? esc(name)+'\u2019s' : 'Your';
+  var h = '<section class="slide seen" data-k="cover"><div class="brand rise"><img src="../hub/logo_white.png" alt="College Vidya"><span>'+(adv?'Prepared by '+esc(adv):'Personal counselling session')+'</span></div>'+
+    '<p class="kicker rise">'+esc('Online '+prog+(spec?' \u00b7 '+spec:''))+'</p>'+
+    '<h1 class="rise">'+who+' <em>shortlist</em>,<br>side by side.</h1>'+
+    '<p class="lede rise">'+list.length+' universities picked for '+(b?esc(b.label.toLowerCase()):'your budget')+'. Fees, EMI, how you study and how exams work, all on one screen.</p>'+
+    '<div class="cover-meta rise">'+list.map(function(x){return '<span class="chip"><i></i>'+esc(shortName(x.rec))+'</span>'}).join('')+'</div></section>';
+  if (!list.length) h += '<section class="slide"><p class="empty">Pick at least one university above.</p></section>';
+  list.forEach(function(x,i){ h += uniSlide(x,i,b); });
+  if (list.length > 1) {
+    var rows = [
+      ['Total fee', function(x){return '<b>'+esc(R.inr(x.fee.total))+'</b>'}],
+      ['Per semester', function(x){return x.fee.sem?esc(R.inr(x.fee.sem)):'&ndash;'}],
+      ['EMI*', function(x){return x.fee.emi?esc(R.inr(x.fee.emi.amount))+' a month':'On request'}],
+      ['Budget', function(x){return b&&b.max?'<span class="fit '+x.fit+'">'+({fits:'Inside',stretch:'Just above',over:'Premium'}[x.fit])+'</span>':'&ndash;'}],
+      ['Approvals', function(x){return esc(['NAAC '+(x.rec.naac||'-'), /^\d+$/.test(String(x.rec.nirf||'').trim())?'NIRF #'+String(x.rec.nirf).trim():''].filter(Boolean).join(' \u00b7 '))}],
+      ['Study', function(x){return esc((C[x.rec.id]||{}).study||'')}],
+      ['Exams', function(x){return esc((C[x.rec.id]||{}).exams||'')}]
+    ];
+    h += '<section class="slide" data-k="cmp"><p class="kicker rise">Side by side</p><h2 class="big rise">The <em>full picture</em></h2><div class="cmpwrap rise"><table class="cmp"><thead><tr><th></th>'+list.map(function(x){return '<th scope="col">'+esc(shortName(x.rec))+'</th>'}).join('')+'</tr></thead><tbody>'+
+      rows.map(function(r){return '<tr><th scope="row">'+r[0]+'</th>'+list.map(function(x){return '<td>'+r[1](x)+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div></section>';
+  }
+  h += '<section class="slide" data-k="next"><p class="kicker rise">What happens next</p><h2 class="big rise">Three <em>easy steps</em></h2><div class="steps">'+
+    '<div class="card rise"><b>1</b><h3>Pick your university</h3><p style="margin:0">Take a day to think it over. Ask me anything about fees, classes or exams.</p></div>'+
+    '<div class="card rise"><b>2</b><h3>Keep documents ready</h3><p style="margin:0">Mark sheets, graduation degree or provisional, Aadhaar or another ID, and a photo.</p></div>'+
+    '<div class="card rise"><b>3</b><h3>Apply and pay</h3><p style="margin:0">Pay once, per semester or by EMI. I\u2019ll walk you through the form.</p></div>'+
+    '</div><p class="foot rise">Fees are from each university\u2019s official site, last checked '+esc(lastChecked())+'. They can change, so we confirm the current fee before you pay. *EMI start dates and monthly amounts are set by the university or its lending partner and are confirmed at admission.</p></section>';
+  $('deck').innerHTML = h;
+  $('nav').innerHTML = '<button class="btn" type="button" id="prev" aria-label="Previous slide">&#8592;</button>'+Array.prototype.map.call(document.querySelectorAll('.slide'),function(s,i){return '<button class="dot'+(i?'':' on')+'" type="button" data-go="'+i+'" aria-label="Slide '+(i+1)+'"></button>'}).join('')+'<button class="btn" type="button" id="next" aria-label="Next slide">&#8594;</button>';
+  watch();
+}
+function lastChecked(){ var d=U.map(function(u){return u.updated}).filter(Boolean).sort().pop(); return d?new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'}):'recently'; }
+
+var io;
+function watch(){
+  if (io) io.disconnect();
+  io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(!e.isIntersecting) return; var s=e.target; s.classList.add('seen');
+    s.querySelectorAll('.bar i').forEach(function(b){ b.style.width=b.getAttribute('data-w')+'%'; });
+    s.querySelectorAll('[data-count]').forEach(countUp);
+    var all=[].slice.call(document.querySelectorAll('.slide')), i=all.indexOf(s);
+    document.querySelectorAll('.dot').forEach(function(d,j){ d.classList.toggle('on', j===i); });
+  }); }, {threshold:.45});
+  document.querySelectorAll('.slide').forEach(function(s){ io.observe(s); });
+}
+function countUp(el){
+  if (el.dataset.done) return; el.dataset.done=1;
+  var to=Number(el.getAttribute('data-count')), small=el.querySelector('small'), t0=null;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  function step(t){ if(!t0)t0=t; var p=Math.min(1,(t-t0)/900), v=to*(1-Math.pow(1-p,3)); el.firstChild.nodeValue=R.inr(Math.round(v/100)*100); if(p<1) requestAnimationFrame(step); else el.firstChild.nodeValue=R.inr(to); }
+  requestAnimationFrame(step);
+}
+function current(){ var all=[].slice.call(document.querySelectorAll('.slide')), y=window.scrollY+innerHeight/2; for(var i=all.length-1;i>=0;i--){ if(all[i].offsetTop<=y) return i; } return 0; }
+function goTo(i){ var all=document.querySelectorAll('.slide'); i=Math.max(0,Math.min(all.length-1,i)); all[i].scrollIntoView({behavior:'smooth'}); }
+$('nav').addEventListener('click', function(e){ var g=e.target.getAttribute('data-go'); if(g!=null) goTo(Number(g)); if(e.target.id==='prev') goTo(current()-1); if(e.target.id==='next') goTo(current()+1); });
+document.addEventListener('keydown', function(e){
+  if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+  if (e.key==='ArrowRight'||e.key==='ArrowDown'||e.key===' '||e.key==='PageDown'){ e.preventDefault(); goTo(current()+1); }
+  if (e.key==='ArrowLeft'||e.key==='ArrowUp'||e.key==='PageUp'){ e.preventDefault(); goTo(current()-1); }
+  if (e.key==='Escape' && document.body.classList.contains('presenting')) stop();
+});
+function stop(){ document.body.classList.remove('presenting'); if (document.fullscreenElement) document.exitFullscreen().catch(function(){}); }
+$('go').addEventListener('click', function(){ document.body.classList.add('presenting'); var el=document.documentElement; if (el.requestFullscreen) el.requestFullscreen().catch(function(){}); setTimeout(function(){goTo(0)},60); });
+document.addEventListener('fullscreenchange', function(){ if(!document.fullscreenElement) document.body.classList.remove('presenting'); });
+['f-prog','f-band','f-max'].forEach(function(id){ $(id).addEventListener('change', compute); });
+['f-name','f-spec'].forEach(function(id){ $(id).addEventListener('input', draw); });
+
+fetch('../hub/data/universities.json').then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(d){ U=d; compute(); })
+  .catch(function(){ $('deck').innerHTML='<section class="slide"><p class="empty">Could not load the universities just now. Reload the page.</p></section>'; });
+})();
+</script>
+</body>
+</html>
