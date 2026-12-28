@@ -20,7 +20,7 @@ button,select,input{font:inherit;color:inherit}
 .b3{width:38vw;height:38vw;left:30vw;bottom:-18vw;background:#7b5cff;opacity:.35;animation-duration:34s}
 @keyframes drift{to{transform:translate(6vw,4vh) scale(1.12)}}
 .grain{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:3px 3px;opacity:.25;mix-blend-mode:overlay}
-@media (prefers-reduced-motion:reduce){.blob,.rise{animation:none!important}}
+
 
 /* setup bar for the counsellor */
 .setup{position:relative;z-index:5;margin:16px auto 0;max-width:1180px;padding:14px 16px;border:1px solid var(--line);border-radius:18px;background:rgba(8,14,40,.75);backdrop-filter:blur(14px);display:grid;gap:12px}
@@ -33,6 +33,8 @@ button,select,input{font:inherit;color:inherit}
 .picks{display:flex;flex-wrap:wrap;gap:8px}
 .pick{display:flex;align-items:center;gap:6px;padding:4px 6px 4px 10px;border:1px solid var(--line);border-radius:999px;font-size:13px;background:var(--glass)}
 .pick.off{opacity:.45}
+.setup .pick input{min-width:0;padding:0;width:16px;height:16px;accent-color:var(--mint)}
+.pick label{color:var(--ink);font-size:13px;font-weight:600}
 .pick button{background:none;border:0;cursor:pointer;padding:2px 6px;border-radius:6px;color:var(--mut)}
 .hint{font-size:12px;color:var(--mut);margin:0}
 .setup h2{margin:0;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--mint)}
@@ -106,6 +108,7 @@ body.presenting .slide{min-height:100vh}
 .slide.seen .rise{animation:rise .8s cubic-bezier(.2,.8,.2,1) forwards}
 .slide.seen .rise:nth-child(2){animation-delay:.08s}.slide.seen .rise:nth-child(3){animation-delay:.16s}.slide.seen .rise:nth-child(4){animation-delay:.24s}
 @keyframes rise{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.blob{animation:none}.rise,.slide.seen .rise{animation:none;opacity:1;transform:none}.bar i{transition:none}}
 .empty{padding:40px;text-align:center;color:var(--mut)}
 @media print{.setup,.nav,.sky{display:none}body{background:#fff;color:#000}}
 </style>
