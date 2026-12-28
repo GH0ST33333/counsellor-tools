@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Learner handout builder</title>
-<meta name="guide-data" content="../data/universities.json">
 <meta name="claude:search" content="A fill-in builder for a personalised College Vidya learner handout. The advisor types the learner's details, course, budget and two or three shortlisted universities, sees a live A4 preview in the College Vidya brochure style, and saves it as a PDF to send. Universities, fee offers, notes, document lists and WhatsApp messages can be saved once and picked again for each learner. It works like a brochure template or a personalised counselling report.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -183,12 +182,21 @@ textarea{min-height:76px;resize:vertical}
 .res p{margin:4px 0 6px;font-size:14.5px;color:#3a4566}
 .res .lnk{display:inline-block;font-size:14.5px;font-weight:700;color:#1044E9;text-decoration:underline;overflow-wrap:anywhere}
 .res .lnk::after{content:"  ↗";text-decoration:none}
+.top h1 a{color:#fff;text-decoration:none}
+a.btn{display:inline-flex;align-items:center;text-decoration:none}
+.other[hidden]{display:none}
+details.hand{border:0;padding:0;background:transparent;margin-top:8px}
+details.hand>summary{font-size:13.5px;font-weight:600;color:light-dark(var(--blue),#9db4ff);padding:6px 0}
+.uinfo:empty{display:none}
+.uinfo{font-size:12.5px;line-height:1.45}
+.u .fn{font-size:12px;color:#55607d;margin:8px 0 0}
 </style>
 </head>
 <body>
 <header class="top">
-  <h1>Learner <span>handout</span> builder</h1>
+  <h1><a href="../">Learner <span>handout</span> builder</a></h1>
   <div class="acts">
+    <a class="btn" href="../report/" title="Open the detailed learner report">Detailed report</a>
     <button class="btn" id="newBtn" type="button">New learner</button>
     <button class="btn" id="copyBtn" type="button">Copy WhatsApp note</button>
     <button class="btn main" id="pdfBtn" type="button">Save PDF</button>
@@ -202,49 +210,38 @@ textarea{min-height:76px;resize:vertical}
       <summary>Learner</summary>
       <div class="grid">
         <label class="full">Learner's name<input id="name" maxlength="40" value="Riya Sharma"></label>
-        <label>Course<input id="course" maxlength="30" value="Online MBA"></label>
-        <label>Specialisation<input id="spec" maxlength="40" value="Marketing"></label>
+        <label>Course<select id="course"></select></label>
+        <label>Specialisation<select id="specSel"></select></label>
+        <label class="full other" id="specBox" hidden>Type the specialisation<input id="spec" maxlength="40" value="Marketing"></label>
         <label>Highest qualification<input id="qual" maxlength="40" value="Graduate (B.Com)"></label>
         <label>Right now they are<select id="status"><option>Working professional</option><option>Fresher</option><option>Looking for a job</option><option>Running a business</option><option>Student</option></select></label>
-        <label>Budget<input id="budget" maxlength="30" value="₹1.5 to 2 lakh"></label>
+        <label>Budget<select id="budget"></select></label>
         <label>Wants EMI<select id="emi"><option>Yes</option><option>No</option><option>Maybe</option></select></label>
-        <label class="full">Their goal<input id="goal" maxlength="90" value="Move from sales executive to a marketing manager role"></label>
+        <label class="full">Their goal<select id="goalSel"></select></label>
+        <label class="full other" id="goalBox" hidden>Type their goal<input id="goal" maxlength="90" value="Move from sales into a marketing manager role"></label>
       </div>
       <p class="hint">Sample details are filled in. Tap New learner to clear them.</p>
     </details>
 
     <details open>
       <summary>Shortlisted universities</summary>
+      <p class="hint" id="dataState">Loading fees…</p>
       <div id="uniForm"></div>
-      <p class="hint">Leave a university's name empty to hide it. Fees are shown exactly as you type them.</p>
-    </details>
-
-    <details id="libBox">
-      <summary>Saved universities <span class="count" id="libCount"></span></summary>
-      <p class="hint" id="libState">Loading your saved list…</p>
-      <label style="margin-top:8px">Paste rows from a sheet<textarea id="paste" rows="4" placeholder="University | Programme | Total fee | Per semester | Approvals | EMI from | Why it fits | Fee offer"></textarea></label>
-      <p class="hint">One university per line, in this order: University, Programme, Total fee, Per semester, Approvals, EMI from, Why it fits, Fee offer. Copy rows straight from Google Sheets, or put | between the parts. Pasting a university again updates it.</p>
-      <div class="row2"><button class="btn2" id="addRows" type="button">Add to saved list</button></div>
-      <p class="hint">Your university guide (287 programmes) is built into the menus. Its fees are marked historical, so check them before you send. To change one, fill it in, fix it, and tap Save to list: your version then replaces it.</p>
-      <label style="margin-top:12px">Search saved<input id="libSearch" placeholder="Name or programme"></label>
-      <ul class="lib" id="libList"></ul>
+      <p class="hint">Pick a university and a programme: the fee, per-semester fee, approvals, EMI and "why it fits" fill in by themselves. Open "Edit by hand" under a university to change anything.</p>
     </details>
 
     <details open>
       <summary>Your note to the learner</summary>
-      <label>Use a saved note<select id="noteFrom"><option value="">Choose a saved note</option></select></label>
-      <label style="margin-top:10px">Why this shortlist fits them<textarea id="note" maxlength="260">I picked these because you want a recognised degree you can finish alongside your job, with live weekend classes and a fee that stays inside your budget. My pick gives you the strongest marketing curriculum for the money.</textarea></label>
-      <label style="margin-top:10px">Documents to keep ready<textarea id="docs" maxlength="240">10th and 12th marksheets
-Graduation marksheets or degree
-A photo ID and a passport-size photo</textarea></label>
-      <div class="row2"><button class="btn2" id="saveNote" type="button">Save this note</button><button class="btn2" id="delNote" type="button">Remove chosen note</button></div>
-      <label style="margin-top:14px">Use a saved document list<select id="docsFrom"><option value="">Choose a saved list</option></select></label>
-      <div class="row2"><button class="btn2" id="saveDocs" type="button">Save this document list</button><button class="btn2" id="delDocs" type="button">Remove chosen list</button></div>
+      <label>Note on the guide<textarea id="note" maxlength="300"></textarea></label>
+      <div class="row2"><button class="btn2" id="nextNote" type="button">Another note</button></div>
+      <p class="hint">A different note is picked for each new learner, so no two guides read the same. Change any word you like.</p>
+      <label style="margin-top:12px">Documents to keep ready<textarea id="docs" maxlength="240"></textarea></label>
+      <p class="hint">Fills in from the course. Edit it if this learner needs something else.</p>
     </details>
 
     <details>
       <summary>Resources and links <span class="count" id="resCount"></span></summary>
-      <p class="hint">Save links once, like CV coupons or the session booking form. Ticked links go on their own page in the guide, and learners can tap them in the PDF.</p>
+      <p class="hint">Save links once, like your pre-counselling form or CV coupons. Ticked links go on their own page in the guide, and learners can tap them in the PDF. <span id="libState"></span></p>
       <ul class="lib" id="resList"></ul>
       <div class="grid" style="margin-top:12px">
         <label class="full">Title<input id="resT" maxlength="60" placeholder="Book your free counselling session"></label>
@@ -267,12 +264,17 @@ A photo ID and a passport-size photo</textarea></label>
     <details>
       <summary>About you (saved on this phone)</summary>
       <div class="grid">
-        <label class="full">Your name<input id="adv" maxlength="40" value="Kshitij"></label>
-        <label>Your role<input id="role" maxlength="40" value="Career Development Advisor"></label>
+        <label>Your name<select id="adv"></select></label>
         <label>Your WhatsApp or phone<input id="phone" maxlength="20" inputmode="tel" placeholder="Your number"></label>
-        <label>Helpline<input id="help" maxlength="20" value="1800 420 5757"></label>
-        <label>Date on the guide<input id="date" type="date"></label>
       </div>
+      <details class="hand">
+        <summary>Role, helpline and date</summary>
+        <div class="grid">
+          <label>Your role<input id="role" maxlength="40" value="Career Development Advisor"></label>
+          <label>Helpline<input id="help" maxlength="20" value="1800 420 5757"></label>
+          <label>Date on the guide<input id="date" type="date"></label>
+        </div>
+      </details>
     </details>
 
     <details>
@@ -295,47 +297,276 @@ A photo ID and a passport-size photo</textarea></label>
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const say = t => { $('msg').textContent = t; };
+const v = id => $(id).value.trim();
+const num = s => { const x = parseFloat(String(s).replace(/[^\d.]/g,'')); return isFinite(x) ? x : 0; };
+const inr = n => n ? '₹' + Math.round(n).toLocaleString('en-IN') : '';
 
-const UNI_SAMPLE = [
-  {n:'Sample University A', p:'Online MBA, Marketing', t:'₹1,80,000', s:'₹45,000 per semester', a:'UGC-DEB, NAAC A+', e:'₹7,500', f:'Strong marketing electives and weekend live classes', o:'10% scholarship on the full fee'},
-  {n:'Sample University B', p:'Online MBA, Marketing', t:'₹1,50,000', s:'₹37,500 per semester', a:'UGC-DEB, NAAC A', e:'₹6,250', f:'Lowest fee on your shortlist', o:''},
-  {n:'', p:'', t:'', s:'', a:'', e:'', f:'', o:''}
+/* ---------- presets ---------- */
+const TEAM = ['Kshitij','Rafique','Aradhya','Rajan','Harsh','Puja'];
+const COURSES = ['MBA','MCA','BBA','BCA','BCom','MCom','BA','MA','MSc','BCom + MBA','BBA + MBA','BCA + MCA'];
+const MBA_SPECS = ['Marketing','Finance','Human Resource Management','Business Analytics','Data Science','Operations and Supply Chain','IT Management','International Business','Hospital and Healthcare','Digital Marketing','Banking and FinTech','General Management','Dual specialisation'];
+const SPECS = {
+  MBA: MBA_SPECS,
+  BBA: ['General','Marketing','Finance','Human Resources','Business Analytics','Digital Marketing','International Business'],
+  BCA: ['General','Data Science and AI','Cloud and Cyber Security','Software Development'],
+  MCA: ['General','AI and Machine Learning','Data Science','Cyber Security','Cloud Computing'],
+  BCom: ['General','Honours','Accounting and Finance (ACCA)','Taxation'],
+  MCom: ['General','Finance','Accounting'],
+  BA: ['General','English','Economics','Political Science','Journalism and Mass Communication','Psychology','Sociology'],
+  MA: ['English','Economics','Political Science','Journalism and Mass Communication','Psychology','Sociology','Public Policy'],
+  MSc: ['Data Science','Mathematics','AI and Machine Learning'],
+  'BCom + MBA': ['General','Marketing','Finance','Human Resource Management','Business Analytics'],
+  'BBA + MBA': ['General','Marketing','Finance','Human Resource Management','Business Analytics'],
+  'BCA + MCA': ['General','Data Science and AI','Cloud and Cyber Security']
+};
+const PROMO = 'Get the degree my company asks for before my next promotion';
+const GOALS = {
+  marketing: ['Move from sales into a marketing manager role','Get promoted to a team lead or manager in sales and marketing','Switch into digital marketing and run online campaigns','Move into brand management at a consumer company','Become an area or regional sales manager','Become a key account manager for large clients','Move into product marketing at a tech company','Grow my own business with better marketing and sales','Move into market research and consumer insights','Move into business development for B2B companies','Start a marketing career after graduation',PROMO],
+  finance: ['Move into a financial analyst role','Get promoted from accounts executive to finance manager','Move into banking: relationship manager or credit roles','Build a career in investment, wealth or portfolio management','Move into corporate finance and budgeting (FP&A)','Work in a fintech company','Move into audit, tax or compliance','Move into insurance and risk management','Manage the finances of my family business better','Pair the MBA with CFA, ACCA or CMA for a global finance career','Start a finance career after graduation',PROMO],
+  hr: ['Move into an HR executive or HR generalist role','Get promoted to HR manager or HR business partner','Switch from teaching or training into HR','Move into talent acquisition and recruitment','Build a career in learning and development (training)','Move into HR analytics and people data','Move into payroll, compensation and benefits','Move from operations or sales into HR','Handle employee relations and labour law compliance','Set up HR for my own or my family\'s business','Start an HR career after graduation',PROMO],
+  analytics: ['Move into a business analyst or data analyst role','Switch from a non-tech job into analytics','Use data to make better decisions in my current role','Move into product or operations analytics at a tech company','Learn Excel, SQL, Power BI and Python for analytics jobs','Move into a data science or AI-focused role','Lead an analytics team as a manager','Move into consulting with a data focus','Move into marketing or HR analytics','Start an analytics career after graduation',PROMO],
+  operations: ['Move into an operations manager or plant manager role','Build a career in supply chain and logistics','Move into procurement and vendor management','Get promoted from supervisor to manager in operations','Move into project management, with PMP later','Move into e-commerce operations and warehousing','Move into quality and process improvement (Six Sigma)','Improve operations in my own or my family\'s business','Start an operations career after graduation',PROMO],
+  it: ['Move from a technical role into IT project or delivery management','Get promoted to team lead or manager in IT','Move into product management','Move into IT consulting or pre-sales','Lead digital transformation projects','Move into business analysis in an IT company','Move into IT service management or operations','Start a tech management career after graduation',PROMO],
+  intl: ['Move into export, import and international trade roles','Work with global clients or overseas teams','Move into international sales or business development','Grow my business into export markets','Prepare for a career abroad later','Move into global supply chain and logistics','Start an international business career after graduation',PROMO],
+  health: ['Move from clinical work into hospital administration','Become a hospital or clinic operations manager','Move into healthcare quality and NABH accreditation work','Move into pharma or medical device management','Run my own clinic or diagnostic centre better','Move into healthcare IT or health insurance','Get promoted in my current hospital','Start a healthcare management career after graduation'],
+  general: ['Get promoted to a manager role in my current company','Move into a team lead or people manager role','Switch to a better-paying job in a new industry','Grow or run my own business','Take over my family business and run it professionally','Get a recognised MBA alongside my job','Prepare for government or PSU jobs that ask for a degree','Restart my career after a break','Move abroad later with a recognised degree','Build leadership and management skills','Start a management career after graduation',PROMO],
+  bba: ['Start a career in sales, marketing or business development','Get a job in banking, finance or accounts','Start an HR or recruitment career','Move into digital marketing','Move into analytics or operations','Get a recognised degree while working','Run or grow my family business','Start my own business','Prepare for an MBA after graduation','Prepare for government jobs that need a degree','Complete the degree I missed earlier'],
+  bca: ['Become a software developer','Become a web or app developer','Start a career in data analysis','Move into cloud or cyber security','Move into AI and machine learning later','Get an IT job after 12th','Move from an IT support role into development','Get a recognised degree while working in IT','Start freelancing in tech','Prepare for an MCA after graduation','Prepare for government IT jobs'],
+  mca: ['Become a software developer or engineer','Move into data science and AI','Move into cloud computing and DevOps','Move into cyber security','Get promoted to senior developer or team lead','Switch into IT from a non-IT graduation','Get a better-paying role at a product company','Get the master\'s degree my company asks for','Prepare for government or PSU IT jobs','Move into IT teaching or training'],
+  bcom: ['Start a career in accounts or finance','Prepare for CA, CMA, CS or ACCA alongside the degree','Get a job in banking or insurance','Move into tax and GST work','Handle my family business\'s accounts','Get a recognised degree while working','Prepare for an MBA or MCom after graduation','Prepare for government jobs that need a degree','Start my own accounting or tax practice later','Complete the degree I missed earlier'],
+  mcom: ['Move into a senior accounts or finance role','Teach commerce at a school or college','Prepare for UGC NET for lecturer roles','Move into tax, audit or compliance','Get promoted in my accounts job','Move into banking or insurance','Build on my CA, CMA or ACCA studies','Prepare for government jobs'],
+  ba: ['Get a recognised degree while working','Prepare for government jobs and exams (UPSC, SSC, state PSC)','Start a career in content writing or media','Move into journalism or mass communication','Move into teaching after a B.Ed','Move into HR or administration','Prepare for a master\'s degree later','Complete the degree I missed earlier','Improve my chances of working abroad'],
+  ma: ['Teach at a school or college','Prepare for UGC NET for lecturer roles','Prepare for government jobs and exams','Move into content, media or communication roles','Move into research or policy work','Move into counselling or social sector roles','Get promoted with a master\'s degree','Get a master\'s degree while working'],
+  msc: ['Move into a data science or analytics role','Move into AI and machine learning','Teach at a school or college','Prepare for UGC NET or a PhD later','Move into research roles','Switch into tech from a science background','Get promoted with a master\'s degree']
+};
+const BUDGETS = [['Under ₹1 lakh',99999],['About ₹1 lakh',110000],['Up to ₹1.5 lakh',150000],['Up to ₹2 lakh',200000],['Up to ₹2.5 lakh',250000],['Up to ₹3 lakh',300000],['Up to ₹4 lakh',400000],['Monthly EMI only',0],['Not clear yet',0]];
+const NOTES = [
+  '{first}, I picked these because each one fits your goal and your budget. Take your time, compare them, and message me with any doubt. There is no rush to decide today.',
+  'I built this shortlist around what you told me: your goal, your budget and the time you have each week. My pick is {pick}, and I am happy to walk you through why on a call.',
+  'Every university here is recognised and fits the way you want to study. Look at the fees, the EMI and the subjects, and send me the questions that come up. I will answer each one honestly.',
+  '{first}, an online degree works when the fee feels comfortable and the classes fit your routine. Every option here does both. My honest pick for you is {pick}.',
+  'I kept this list short on purpose, so you can decide with a clear head. You pay the fee to the university directly, and I am here for every doubt before and after admission.',
+  'You told me what you want this {course} to do for you, and I picked with that in mind. Compare them, sleep on it, and call me whenever you are ready.',
+  '{first}, there is no perfect university, only the right fit for you. These come closest to your goal and your budget. Ask me anything, even the small questions.',
+  'My job is to help you choose well, not fast. These options match your goal, and {pick} is the one I would choose in your place. Let us talk it through whenever you like.',
+  'I compared these on what matters to you: the fee, the EMI, the specialisation and how the classes and exams run. Go through them, and tell me which one feels right.'
 ];
-const U_FIELDS = [['n','University',50],['p','Programme and specialisation',50],['t','Total fee',20],['s','Per semester or year',30],['a','Approvals',60],['e','EMI from (per month)',20],['f','Why it fits them',90],['o','Fee offer (scholarship, discount, cashback)',90]];
+const DOCS_UG = '10th and 12th marksheets\nA photo ID (Aadhaar or PAN)\nA passport-size photo';
+const DOCS_PG = '10th and 12th marksheets\nGraduation marksheets or degree\nA photo ID (Aadhaar or PAN)\nA passport-size photo';
 
+const ckey = c => String(c||'').replace(/^online\s+/i,'').trim();
+const normC = t => String(t||'').toLowerCase().replace(/online/g,'').replace(/[^a-z0-9+]/g,'');
+function goalGroup(course, spec){
+  const k = ckey(course), s = String(spec||'').toLowerCase();
+  if(/mba/i.test(k)){
+    if(/hospital|health|pharma/.test(s)) return 'health';
+    if(/analytic|data/.test(s)) return 'analytics';
+    if(/human|\bhr\b/.test(s)) return 'hr';
+    if(/market|sales|retail/.test(s)) return 'marketing';
+    if(/financ|bank|fintech|account|acca|insurance/.test(s)) return 'finance';
+    if(/operation|supply|logistic|production|project/.test(s)) return 'operations';
+    if(/\bit\b|information|technology/.test(s)) return 'it';
+    if(/international|global/.test(s)) return 'intl';
+    return 'general';
+  }
+  return {MCA:'mca',BBA:'bba',BCA:'bca',BCom:'bcom',MCom:'mcom',BA:'ba',MA:'ma',MSc:'msc'}[k] || 'general';
+}
+const isUG = course => /^(BBA|BCA|BCom|BA)$/.test(ckey(course)) || /\+/.test(ckey(course));
+const budgetMax = () => (BUDGETS.find(b=>b[0]===$('budget').value)||['',0])[1];
+const wantsEmi = () => $('emi').value !== 'No';
+
+/* ---------- select helpers ---------- */
+const OTHER = '__other';
+function fillSelect(sel, items, placeholder, other){
+  const cur = sel.value;
+  sel.innerHTML = (placeholder?`<option value="">${esc(placeholder)}</option>`:'') + items.map(x=>`<option>${esc(x)}</option>`).join('') + (other?`<option value="${OTHER}">${esc(other)}</option>`:'');
+  if([...sel.options].some(o=>o.value===cur)) sel.value = cur;
+}
+/* a select with an "Other" choice that shows a text box; the text box holds the real value */
+function linkOther(selId, boxId, inputId){
+  const sel = $(selId), box = $(boxId), inp = $(inputId);
+  const sync = () => {
+    if(sel.value === OTHER){ box.hidden = false; }
+    else { box.hidden = true; inp.value = sel.value; }
+  };
+  sel.addEventListener('change', ()=>{ sync(); if(sel.value===OTHER){ inp.value=''; inp.focus(); } });
+  return { set(val){ if(!val){ sel.value=''; inp.value=''; box.hidden=true; return; } if([...sel.options].some(o=>o.value===val)){ sel.value = val; box.hidden = true; inp.value = val; } else { sel.value = OTHER; box.hidden = false; inp.value = val; } }, sync };
+}
+fillSelect($('course'), COURSES.map(c=>'Online '+c));
+$('course').value = 'Online MBA';
+fillSelect($('budget'), BUDGETS.map(b=>b[0]), 'Choose a budget');
+$('budget').value = 'Up to ₹2 lakh';
+const specLink = linkOther('specSel','specBox','spec');
+const goalLink = linkOther('goalSel','goalBox','goal');
+function drawSpecs(){ fillSelect($('specSel'), SPECS[ckey($('course').value)] || [], 'Choose a specialisation', 'Other (type it)'); specLink.set(v('spec')); }
+function drawGoals(){ fillSelect($('goalSel'), GOALS[goalGroup($('course').value, v('spec'))] || GOALS.general, 'Choose their goal', 'Other (type it)'); goalLink.set(v('goal')); }
+drawSpecs(); drawGoals();
+
+/* fields that fill themselves until the counsellor edits them */
+const auto = (el, val) => { if(el.value === (el.dataset.auto ?? el.value) || !el.value){ el.value = val; } el.dataset.auto = val; };
+const isAuto = el => el.value === (el.dataset.auto ?? '');
+
+/* ---------- universities ---------- */
+const UNI_SAMPLE = [
+  {n:'Sample University A', p:'Online MBA, Marketing', t:'₹1,80,000', s:'₹45,000 per semester', a:'UGC-DEB, NAAC A+', e:'₹7,500', m:'24', f:'Strong marketing electives and weekend live classes', o:'10% scholarship on the full fee'},
+  {n:'Sample University B', p:'Online MBA, Marketing', t:'₹1,50,000', s:'₹37,500 per semester', a:'UGC-DEB, NAAC A', e:'₹6,250', m:'24', f:'Lowest fee on your shortlist', o:''},
+  {n:'', p:'', t:'', s:'', a:'', e:'', m:'', f:'', o:''}
+];
+const U_FIELDS = [['n','University',60],['p','Programme and specialisation',80],['t','Total fee',20],['s','Per semester or year',30],['a','Approvals',60],['e','EMI per month',20],['m','EMI months',3],['f','Why it fits them',140],['o','Fee offer (one-time payment, scholarship, cashback)',90]];
+const UKEYS = U_FIELDS.map(([k])=>k);
 $('uniForm').innerHTML = UNI_SAMPLE.map((u,i)=>`
   <div class="uni">
     <h3>University ${i+1}</h3>
     <div class="grid">
       <label>University<select id="u${i}uni" class="fromU" data-i="${i}"><option value="">Choose a university</option></select></label>
       <label>Programme<select id="u${i}from" class="from" data-i="${i}"><option value="">Choose the university first</option></select></label>
-      ${U_FIELDS.map(([k,l,m])=>`<label class="${'npfo'.includes(k)?'full':''}">${l}<input id="u${i}${k}" maxlength="${m}" value="${esc(u[k])}"></label>`).join('')}
+      <p class="hint full uinfo" id="u${i}info"></p>
       <label class="chk"><input type="radio" name="pick" id="u${i}pick" ${i===0?'checked':''}>My pick</label>
-      <button class="btn2 saveU" type="button" data-i="${i}">Save to list</button>
+      <button class="btn2 clrU" type="button" data-i="${i}">Clear</button>
     </div>
+    <details class="hand"><summary>Edit by hand</summary>
+      <div class="grid">${U_FIELDS.map(([k,l,m])=>`<label class="${'npfo'.includes(k)?'full':''}">${l}<input id="u${i}${k}" maxlength="${m}" value="${esc(u[k])}"${k==='m'?' inputmode="numeric"':''}></label>`).join('')}</div>
+    </details>
   </div>`).join('');
+const ROW = [null,null,null];
 
-const LEARNER_IDS = ['name','course','spec','qual','budget','goal','note','docs', ...[0,1,2].flatMap(i=>U_FIELDS.map(([k])=>`u${i}${k}`))];
+/* programme data: Google Sheet (data/config.json), else data/programmes.json, plus the older list for universities not in it */
+let PROGS = [], DATA_SRC = '';
+const CSV_COLS = {university:'n',priority:'prio',course:'k',programme_on_pdf:'p',fits_any_specialisation:'g',dropdown_label:'label',total_fee:'t',one_time_fee:'otp',per_semester:'s',per_year:'y',emi_per_month:'e',emi_months:'m',approvals:'a',why_it_fits:'f',counsellor_note:'note',checked_on:'checked'};
+function parseCsv(text){
+  const rows = []; let row = [], cell = '', q = false;
+  for(let i=0;i<text.length;i++){
+    const ch = text[i];
+    if(q){ if(ch==='"'){ if(text[i+1]==='"'){ cell+='"'; i++; } else q = false; } else cell += ch; }
+    else if(ch==='"') q = true;
+    else if(ch===','){ row.push(cell); cell=''; }
+    else if(ch==='\n' || ch==='\r'){ if(ch==='\r' && text[i+1]==='\n') i++; row.push(cell); rows.push(row); row=[]; cell=''; }
+    else cell += ch;
+  }
+  if(cell || row.length){ row.push(cell); rows.push(row); }
+  return rows.filter(r=>r.some(c=>c.trim()));
+}
+function fromCsv(text){
+  const rows = parseCsv(text); if(rows.length < 2) return [];
+  const head = rows[0].map(h=>CSV_COLS[h.trim().toLowerCase().replace(/[^a-z_]/g,'')] || '');
+  if(!head.includes('n') || !head.includes('p')) return [];
+  return rows.slice(1).map(r=>{ const o = {}; head.forEach((k,i)=>{ if(k) o[k] = (r[i]||'').trim(); }); return o; });
+}
+const NUMS = ['t','otp','s','y','e','m'];
+const norm = o => { const r = {...o}; NUMS.forEach(k=>r[k] = num(r[k])); r.prio = /^(1|yes|true|y)$/i.test(String(r.prio??'')) ? 1 : 0; r.g = /^(1|yes|true|y)$/i.test(String(r.g??'')) ? 1 : 0; r.k = ckey(r.k || r.c || ''); r.label = r.label || r.p; r.n = String(r.n||'').trim(); r.id = r.id || (r.n+'|'+r.label); return r; };
+const ALIAS = {'dy patil pune':'dy patil university (pune)','op jindal global university':'o.p. jindal global university','jaypee institute of information technology':'jaypee institute of information technology (jiit)','vit':'vit vellore','vivekananda global university':'vivekananda global university (vgu)'};
+async function loadProgs(){
+  const state = $('dataState');
+  let cfg = {}; try { const r = await fetch('../data/config.json', {cache:'no-store'}); if(r.ok) cfg = await r.json(); } catch(e) {}
+  let rows = [];
+  if(cfg.sheet_csv){ try { const r = await fetch(cfg.sheet_csv, {cache:'no-store'}); if(r.ok) rows = fromCsv(await r.text()).map(norm).filter(x=>x.n && x.p); if(rows.length) DATA_SRC = 'sheet'; } catch(e) {} }
+  if(!rows.length){ try { const r = await fetch('../data/programmes.json'); if(r.ok) rows = (await r.json()).map(norm); if(rows.length) DATA_SRC = cfg.sheet_csv ? 'file-fallback' : 'file'; } catch(e) {} }
+  try {
+    const r = await fetch('../data/universities.json'); const old = r.ok ? await r.json() : [];
+    const have = new Set(rows.map(x=>x.n.toLowerCase()));
+    old.filter(u=>u && u.n && !have.has(String(u.n).toLowerCase()) && !have.has(ALIAS[String(u.n).toLowerCase()])).forEach(u=>rows.push(norm({n:u.n, k:String(u.c||'').replace('B.COM','BCom').replace('M.COM','MCom').replace('M.SC','MSc'), p:u.p, label:u.p, t:u.t, a:u.a, old:1, note:'From the older university list. Check the fee before you send.'})));
+  } catch(e) {}
+  PROGS = rows;
+  const n = new Set(rows.filter(x=>!x.old).map(x=>x.n)).size;
+  state.textContent = !rows.length ? 'The fee list could not load. Type the details under "Edit by hand".'
+    : DATA_SRC === 'sheet' ? `Fees come from your Google Sheet: ${rows.filter(x=>!x.old).length} programmes at ${n} universities.`
+    : DATA_SRC === 'file-fallback' ? 'Your Google Sheet could not be read just now, so these are the saved fees. Check them before you send.'
+    : `Fees from the universities' own sites, checked ${fmtDate(rows.find(x=>x.checked)?.checked)||'recently'}: ${rows.filter(x=>!x.old).length} programmes at ${n} universities.`;
+  drawUnis();
+}
+function rowsForCourse(){
+  const want = normC($('course').value), mine = PROGS.filter(x=>normC(x.k)===want);
+  return mine.length ? mine : PROGS;
+}
+function setOpts(sel, html){ if(sel.dataset.h === html) return; const prev = sel.value; sel.innerHTML = html; sel.dataset.h = html; if(prev && [...sel.options].some(o=>o.value===prev)) sel.value = prev; }
+function drawUnis(){
+  const pool = rowsForCourse(), names = n => [...new Set(pool.filter(n).map(x=>x.n))].sort();
+  const pri = names(x=>x.prio), rest = names(x=>!x.prio && !pri.includes(x.n));
+  const opt = a => a.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');
+  const html = '<option value="">Choose a university</option>' + (pri.length ? `<optgroup label="Priority universities">${opt(pri)}</optgroup><optgroup label="Other universities">${opt(rest)}</optgroup>` : opt(rest));
+  document.querySelectorAll('select.fromU').forEach(sel=>{ setOpts(sel, html); fillProg(+sel.dataset.i); });
+}
+function fillProg(i){
+  const uni = $(`u${i}uni`).value, sel = $(`u${i}from`);
+  if(!uni){ setOpts(sel, '<option value="">Choose the university first</option>'); return; }
+  let list = rowsForCourse().filter(x=>x.n===uni); if(!list.length) list = PROGS.filter(x=>x.n===uni);
+  setOpts(sel, `<option value="">Choose a programme (${list.length})</option>` + list.map(x=>`<option value="${esc(x.id)}">${esc(x.label)}${x.t?` · ${esc(inr(x.t))}`:''}${x.old?' · older list':''}</option>`).join(''));
+}
+const progLine = r => { const sp = v('spec'); return r.g && sp && !/^(general|general management)$/i.test(sp) && normC(r.k)===normC($('course').value) ? `${r.p}, ${sp}` : r.p; };
+function whyFits(r){
+  if(!r) return '';
+  const fee = r.otp || r.t, max = budgetMax();
+  let s = r.f || '';
+  if(max && fee && fee <= max) s += (s?'. ':'') + 'It stays inside your budget';
+  else if(r.e && wantsEmi()) s += (s?'. ':'') + `EMI of ${inr(r.e)} a month spreads the cost`;
+  return s ? s.replace(/\.?$/,'.') : '';
+}
+function infoLine(r){
+  if(!r) return '';
+  const bits = [];
+  if(r.otp) bits.push(`One-time ${inr(r.otp)}`);
+  if(r.y) bits.push(`${inr(r.y)} a year`);
+  if(r.note) bits.push(r.note);
+  bits.push(r.old ? 'Older list: check the fee.' : r.checked ? `Checked ${fmtDate(r.checked)}.` : '');
+  return `For you, not printed: ${bits.filter(Boolean).join(' · ')}`;
+}
+function fillFrom(i, r){
+  ROW[i] = r;
+  const set = (k,val) => { const el = $(`u${i}${k}`); el.value = val; el.dataset.auto = val; };
+  set('n', r.n); set('p', progLine(r)); set('t', inr(r.t)); set('s', r.s ? `${inr(r.s)} per semester` : r.y ? `${inr(r.y)} per year` : '');
+  set('a', r.a||''); set('e', inr(r.e)); set('m', r.m ? String(r.m) : ''); set('o', r.otp ? `One-time payment ${inr(r.otp)}` : ''); set('f', whyFits(r));
+  $(`u${i}info`).textContent = infoLine(r);
+}
+function clearUni(i){ ROW[i] = null; UKEYS.forEach(k=>{ const el = $(`u${i}${k}`); el.value=''; delete el.dataset.auto; }); $(`u${i}uni`).value=''; fillProg(i); $(`u${i}info`).textContent=''; }
+/* refresh what depends on the learner, unless the counsellor has edited it */
+function refreshAuto(){
+  [0,1,2].forEach(i=>{ const r = ROW[i]; if(!r) return; ['p','f'].forEach(k=>{ const el = $(`u${i}${k}`); if(isAuto(el)){ const val = k==='p' ? progLine(r) : whyFits(r); el.value = val; el.dataset.auto = val; } }); });
+  auto($('docs'), isUG($('course').value) ? DOCS_UG : DOCS_PG);
+  if(isAuto($('note'))) setNote(NOTE_I);
+}
+document.addEventListener('change', e=>{
+  const u = e.target.closest?.('select.fromU'); if(u){ fillProg(+u.dataset.i); $(`u${u.dataset.i}from`).value=''; }
+  const p = e.target.closest?.('select.from');
+  if(p && p.value){ const r = PROGS.find(x=>x.id===p.value), i = +p.dataset.i; if(r){ fillFrom(i, r); say(`${r.n} filled in as university ${i+1}.${r.old?' It is from the older list, so check the fee before you send.':''}${r.t?'':' There is no fee for it, so type one under Edit by hand.'}`); } }
+});
+document.addEventListener('click', e=>{ const b = e.target.closest?.('button.clrU'); if(b){ clearUni(+b.dataset.i); render(); } });
+
+/* ---------- rotating note ---------- */
+let NOTE_I = Math.floor(Math.random()*NOTES.length);
+function noteText(t){
+  const D = data(), pick = D.unis.find(u=>u.pick)?.n || D.unis[0]?.n || '';
+  return t.replace(/\{first\}/g, D.first).replace(/\{course\}/g, ckey(D.course) || 'degree').replace(/\{pick\}/g, pick);
+}
+function setNote(i){
+  const hasPick = data().unis.length > 0;
+  let k = i % NOTES.length; if(!hasPick){ let tries = 0; while(NOTES[k].includes('{pick}') && tries++ < NOTES.length) k = (k+1) % NOTES.length; }
+  NOTE_I = k; const t = noteText(NOTES[k]); $('note').value = t; $('note').dataset.auto = t;
+}
+$('nextNote').addEventListener('click', ()=>{ setNote(NOTE_I+1); render(); say('Picked another note. Change any word you like.'); });
+
+/* ---------- advisor ---------- */
 const ADV_IDS = ['adv','role','phone','help','wa'];
-
-// today, local
+fillSelect($('adv'), TEAM);
 const d = new Date(), pad = n => String(n).padStart(2,'0');
 $('date').value = `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+try { const saved = JSON.parse(localStorage.getItem('cvAdvisor')||'{}');
+  if(typeof saved.adv==='string' && saved.adv && !TEAM.includes(saved.adv)){ const first = TEAM.find(t=>saved.adv.toLowerCase().startsWith(t.toLowerCase())); if(first) saved.adv = first; else $('adv').insertAdjacentHTML('beforeend', `<option>${esc(saved.adv)}</option>`); }
+  ADV_IDS.forEach(k=>{ if(typeof saved[k]==='string' && saved[k]) $(k).value = saved[k]; }); } catch(e) {}
+/* merge, so the report and cadence pages keep their own saved fields */
+const saveAdv = () => { try { const o = JSON.parse(localStorage.getItem('cvAdvisor')||'{}') || {}; ADV_IDS.forEach(k=>o[k] = $(k).value); localStorage.setItem('cvAdvisor', JSON.stringify(o)); } catch(e) {} };
 
-// advisor details only are remembered on this device
-try { const saved = JSON.parse(localStorage.getItem('cvAdvisor')||'{}'); ADV_IDS.forEach(k=>{ if(typeof saved[k]==='string') $(k).value = saved[k]; }); } catch(e) {}
-const saveAdv = () => { try { localStorage.setItem('cvAdvisor', JSON.stringify(Object.fromEntries(ADV_IDS.map(k=>[k,$(k).value])))); } catch(e) {} };
-
-const v = id => $(id).value.trim();
-const fmtDate = s => { if(!s) return ''; const [y,m,dd] = s.split('-').map(Number); return new Date(y,m-1,dd).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'}); };
-const num = s => { const x = parseFloat(String(s).replace(/[^\d.]/g,'')); return isFinite(x) ? x : 0; };
+const fmtDate = s => { if(!s) return ''; const [y,m,dd] = String(s).split('-').map(Number); if(!y||!m||!dd) return ''; return new Date(y,m-1,dd).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'}); };
+/* EMIs usually start on the 5th of the month after admission; shown with an asterisk because it isn't confirmed */
+const firstEmi = () => { const s = $('date').value; const [y,m] = s ? s.split('-').map(Number) : [d.getFullYear(), d.getMonth()+1]; return new Date(y, m, 5).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}); };
 
 const brand = `<div class="brand">College <b>Vidya</b><small>Chuno Apna Sahi</small></div>`;
 const foot = n => `<div class="foot"><span>www.collegevidya.com</span><span>${n ? String(n).padStart(2,'0') : ''}</span></div>`;
 
 function data(){
   const unis = [0,1,2].map(i=>{ const o={}; U_FIELDS.forEach(([k])=>o[k]=v(`u${i}${k}`)); o.pick=$(`u${i}pick`).checked; return o; }).filter(u=>u.n);
-  return {name:v('name')||'Learner', first:(v('name')||'there').split(' ')[0], course:v('course'), spec:v('spec'), qual:v('qual'), status:$('status').value, budget:v('budget'), emi:$('emi').value, goal:v('goal'), note:v('note'), docs:v('docs'), adv:v('adv'), role:v('role'), phone:v('phone'), help:v('help'), date:fmtDate($('date').value), unis};
+  const bud = $('budget').value;
+  return {name:v('name')||'Learner', first:(v('name')||'there').split(' ')[0], course:$('course').value, spec:v('spec'), qual:v('qual'), status:$('status').value, budget:bud==='Not clear yet'?'':bud, emi:$('emi').value, goal:v('goal'), note:v('note'), docs:v('docs'), adv:$('adv').value, role:v('role'), phone:v('phone'), help:v('help'), date:fmtDate($('date').value), unis};
 }
 
 function pages(D){
@@ -361,7 +592,7 @@ function pages(D){
       <div class="hd"><div><div class="nm">${esc(u.n)}</div><div class="pg">${esc(u.p)}</div></div>
       <div class="fee">${esc(u.t||'')}<small>${esc(u.s)}</small></div></div>
       ${num(u.t)?`<div class="meter"><i style="width:${Math.round(num(u.t)/max*100)}%"></i></div>`:''}
-      <div class="row">${u.a?`<span><b>Approvals:</b> ${esc(u.a)}</span>`:''}${u.e?`<span><b>EMI from:</b> ${esc(u.e)} a month</span>`:''}${u.o?`<span class="of">Offer: ${esc(u.o)}</span>`:''}</div>
+      <div class="row">${u.a?`<span><b>Approvals:</b> ${esc(u.a)}</span>`:''}${u.e?`<span><b>EMI:</b> ${esc(u.e)} a month${u.m?` for ${esc(u.m)} months`:''}${D.emi!=='No'?`, first around ${esc(firstEmi())}*`:''}</span>`:''}${u.o?`<span class="of">Offer: ${esc(u.o)}</span>`:''}</div>
       ${u.f?`<div class="fit">${esc(u.f)}</div>`:''}
     </div>`).join('');
   out.push(`<div class="page" id="p1">${brand}${foot(1)}<div class="pno">01</div>
@@ -376,6 +607,7 @@ function pages(D){
       ${D.goal?`<div class="wide"><span>YOUR GOAL</span><strong>${esc(D.goal)}</strong></div>`:''}
     </div>
     <div class="unis">${uniHtml || '<p class="lead">Add at least one university in the form.</p>'}</div>
+    ${D.unis.some(u=>u.e) && D.emi!=='No' ? '<p class="fn">*Not confirmed. EMIs usually start on the 5th of the month after admission, and the finance partner confirms the exact date.</p>' : ''}
     ${D.note && !(D.unis.length>=3 && $('pNext').checked)?`<div class="note"><div class="q">“${esc(D.note)}”</div><div class="by">${esc(D.adv)}${D.role?`, ${esc(D.role)}`:''}</div></div>`:''}
   </div>`);
 
@@ -522,17 +754,33 @@ const ro = new ResizeObserver(()=>{ clearTimeout(fitTimer); fitTimer = setTimeou
 ro.observe($('preview'));
 
 let rt;
-$('f').addEventListener('input', e=>{ if(['paste','libSearch'].includes(e.target.id)) return; if(e.target.id==='wa'){ saveAdv(); return; } if(ADV_IDS.includes(e.target.id)) saveAdv(); clearTimeout(rt); rt = setTimeout(render, 120); });
-$('f').addEventListener('change', ()=>{ clearTimeout(rt); rt = setTimeout(render, 50); });
+const LEARNER_EVT = ['course','specSel','spec','budget','emi','name','date','goalSel','goal'];
+$('f').addEventListener('input', e=>{
+  const id = e.target.id;
+  if(id==='wa'){ saveAdv(); return; }
+  if(ADV_IDS.includes(id)) saveAdv();
+  if(['spec','name','budget','emi','date'].includes(id)) refreshAuto();
+  if(id==='spec') drawGoals();
+  clearTimeout(rt); rt = setTimeout(render, 120);
+});
+$('f').addEventListener('change', e=>{
+  const id = e.target.id;
+  if(id==='adv') saveAdv();
+  if(id==='course'){ drawSpecs(); drawGoals(); drawUnis(); }
+  if(id==='specSel'){ drawGoals(); }
+  if(LEARNER_EVT.includes(id) || e.target.name==='pick') refreshAuto();
+  if(id==='budget' && $('budget').value==='Monthly EMI only') $('emi').value = 'Yes';
+  clearTimeout(rt); rt = setTimeout(render, 50);
+});
 $('f').addEventListener('submit', e=>e.preventDefault());
 
-const say = t => { $('msg').textContent = t; };
-
 $('newBtn').addEventListener('click', ()=>{
-  LEARNER_IDS.forEach(id=>{ $(id).value=''; });
-  $('docs').value = '10th and 12th marksheets\nGraduation marksheets or degree\nA photo ID and a passport-size photo';
-  $('u0pick').checked = true; $('status').selectedIndex = 0; $('emi').selectedIndex = 0;
-  render(); $('name').focus(); say('Cleared. Type the new learner\'s details.');
+  ['name','qual'].forEach(id=>{ $(id).value=''; });
+  specLink.set(''); goalLink.set(''); $('budget').value=''; $('status').selectedIndex = 0; $('emi').selectedIndex = 0;
+  [0,1,2].forEach(clearUni); $('u0pick').checked = true;
+  delete $('docs').dataset.auto; $('docs').value = '';
+  drawGoals(); refreshAuto(); setNote(Math.floor(Math.random()*NOTES.length));
+  render(); $('name').focus(); say('Cleared. Type the new learner\'s name, then pick the course, budget, goal and universities.');
 });
 
 $('copyBtn').addEventListener('click', ()=>{
@@ -592,118 +840,33 @@ $('pdfBtn').addEventListener('click', async ()=>{
   finally{ btn.disabled = false; }
 });
 
-/* ---------- saved universities, notes, document lists and messages ---------- */
-const KINDS = {
-  notes:{ta:'note', sel:'noteFrom', save:'saveNote', del:'delNote', max:260, empty:'Choose a saved note', what:'note'},
-  docs:{ta:'docs', sel:'docsFrom', save:'saveDocs', del:'delDocs', max:240, empty:'Choose a saved list', what:'document list'},
-  wa:{ta:'wa', sel:'waFrom', save:'saveWa', del:'delWa', max:600, empty:'Choose a saved message', what:'message'}
-};
-const LIB = {guide:[], unis:[], snips:{notes:[], docs:[], wa:[]}, mode:'local', base:null, db:null};
+/* ---------- saved WhatsApp messages and links ---------- */
+const KINDS = { wa:{ta:'wa', sel:'waFrom', save:'saveWa', del:'delWa', max:600, empty:'Choose a saved message', what:'message'} };
+const LIB = {snips:{wa:[]}, res:[], mode:'local', base:null, db:null};
 const LKEY = 'cvLib';
 const slug = t => String(t).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,80) || 'x';
-const UKEYS = U_FIELDS.map(([k])=>k);
-function localLoad(){ try{ const o = JSON.parse(localStorage.getItem(LKEY)||'{}'); LIB.unis = Array.isArray(o.unis)?o.unis:[]; LIB.res = Array.isArray(o.res)?o.res:[]; Object.keys(KINDS).forEach(k=>{ LIB.snips[k] = Array.isArray(o[k])?o[k]:[]; }); }catch(e){} }
-function localSave(){ try{ localStorage.setItem(LKEY, JSON.stringify({unis:LIB.unis, res:LIB.res, ...LIB.snips})); }catch(e){} }
-const clean = o => { const u = {}; UKEYS.forEach(k=>u[k] = String(o[k]??'').trim().slice(0,120)); u.x = String(o.x??'').slice(0,2000); u.c = String(o.c??'').slice(0,30); u.v = o.v ? 1 : 0; return u; };
-const normC = t => String(t||'').toLowerCase().replace(/online/g,'').replace(/[^a-z0-9+]/g,'');
-const sortU = a => a.slice().sort((x,y)=>(x.n+' '+x.p).localeCompare(y.n+' '+y.p));
 const label = t => { const one = t.replace(/\s+/g,' ').trim(); return one.length>60 ? one.slice(0,60)+'…' : one; };
-
-const allUnis = () => { const mine = new Set(LIB.unis.map(u=>u.id)); return LIB.unis.concat(LIB.guide.filter(g=>!mine.has(g.id))); };
-const setOpts = (sel, html, keep) => { if(sel.dataset.h === html) return; if(document.activeElement === sel){ sel.dataset.wait = '1'; return; } const prev = sel.value; sel.innerHTML = html; sel.dataset.h = html; sel.value = ''; if(keep && prev && [...sel.options].some(o=>o.value===prev)) sel.value = prev; };
-document.addEventListener('focusout', e=>{ if(e.target.dataset?.wait){ delete e.target.dataset.wait; setTimeout(drawLib, 0); } });
-function poolFor(unis){
-  const want = normC(v('course')), forCourse = unis.filter(u=>u.c && normC(u.c)===want);
-  return want && forCourse.length ? forCourse.concat(unis.filter(u=>!u.c)) : unis;
-}
-function fillProg(i){
-  const uni = $(`u${i}uni`).value, sel = $(`u${i}from`);
-  if(!uni){ setOpts(sel, '<option value="">Choose the university first</option>'); return; }
-  const list = poolFor(sortU(allUnis())).filter(u=>u.n===uni);
-  setOpts(sel, `<option value="">Choose a programme (${list.length})</option>` + list.map(u=>`<option value="${esc(u.id)}">${esc(u.p||u.n)}${u.t?` · ${esc(u.t)}`:''}</option>`).join(''));
-}
-document.addEventListener('change', e=>{ const s = e.target.closest?.('select.fromU'); if(s) fillProg(s.dataset.i); });
-function drawLib(){
-  const unis = sortU(allUnis()), q = v('libSearch').toLowerCase();
-  $('libCount').textContent = unis.length ? `(${unis.length})` : '';
-  const shown = unis.filter(u=>!q || (u.n+' '+u.p).toLowerCase().includes(q));
-  $('libList').innerHTML = shown.length ? shown.slice(0,150).map(u=>`<li><div><b>${esc(u.n)}</b><span>${esc([u.p,u.t||'No fee',u.o].filter(Boolean).join(' · '))}${u.v?' · <em class="chk2">check fee</em>':''}</span>${u.x?`<details class="more"><summary>More</summary><div>${esc(u.x)}</div></details>`:''}</div>${u.g?'':`<button type="button" data-del="${esc(u.id)}" aria-label="Remove ${esc(u.n)}">Remove</button>`}</li>`).join('') + (shown.length>150?`<li><span>Showing 150 of ${shown.length}. Search to narrow it down.</span></li>`:'')
-    : `<li><span>${unis.length ? 'No match.' : 'Nothing saved yet. Paste rows above, or tap Save to list under a university.'}</span></li>`;
-  const pool = poolFor(unis), names = [...new Set(pool.map(u=>u.n))].sort();
-  const uopts = '<option value="">Choose a university</option>' + names.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');
-  document.querySelectorAll('select.fromU').forEach(sel=>{ setOpts(sel, uopts, true); fillProg(sel.dataset.i); });
-  drawRes();
+function localLoad(){ try{ const o = JSON.parse(localStorage.getItem(LKEY)||'{}'); LIB.res = Array.isArray(o.res)?o.res:[]; LIB.snips.wa = Array.isArray(o.wa)?o.wa:[]; }catch(e){} }
+/* keeps anything else an older version saved in the same place */
+function localSave(){ try{ const o = JSON.parse(localStorage.getItem(LKEY)||'{}') || {}; o.res = LIB.res; o.wa = LIB.snips.wa; localStorage.setItem(LKEY, JSON.stringify(o)); }catch(e){} }
+function drawSnips(){
   Object.entries(KINDS).forEach(([k,K])=>{
-    setOpts($(K.sel), `<option value="">${K.empty}</option>` + LIB.snips[k].slice().sort((a,b)=>(b.at||0)-(a.at||0)).map(n=>`<option value="${esc(n.id)}">${esc(label(n.text))}</option>`).join(''));
+    const sel = $(K.sel), html = `<option value="">${K.empty}</option>` + LIB.snips[k].slice().sort((a,b)=>(b.at||0)-(a.at||0)).map(n=>`<option value="${esc(n.id)}">${esc(label(n.text))}</option>`).join('');
+    if(sel.dataset.h !== html){ const prev = sel.value; sel.innerHTML = html; sel.dataset.h = html; if(prev && [...sel.options].some(o=>o.value===prev)) sel.value = prev; }
   });
 }
-
-const uniPath = id => `${LIB.base}/lists/unis/${id}`, snipPath = (k,id) => `${LIB.base}/lists/${k}/${id}`;
-async function putUni(o){
-  const u = clean(o); if(!u.n) return false;
-  const id = slug(u.n+' '+u.p), row = {...u, at:Date.now()};
-  if(LIB.mode==='db'){ await LIB.db.doc(uniPath(id)).set(row); }
-  else { LIB.unis = LIB.unis.filter(x=>x.id!==id).concat([{id, ...row}]); localSave(); drawLib(); }
-  return true;
-}
-async function bulkPut(list, done){
-  const rows = list.map(clean).filter(u=>u.n); let ok = 0;
-  if(LIB.mode!=='db'){
-    rows.forEach(u=>{ const id = slug(u.n+' '+u.p); LIB.unis = LIB.unis.filter(x=>x.id!==id).concat([{id, ...u, at:Date.now()}]); ok++; });
-    localSave(); drawLib(); return ok;
-  }
-  for(const u of rows){ await LIB.db.doc(uniPath(slug(u.n+' '+u.p))).set({...u, at:Date.now()}); ok++; if(done && ok%10===0) done(ok, rows.length); }
-  return ok;
-}
-async function delUni(id){
-  if(LIB.mode==='db') await LIB.db.doc(uniPath(id)).delete();
-  else { LIB.unis = LIB.unis.filter(x=>x.id!==id); localSave(); drawLib(); }
-}
+const snipPath = (k,id) => `${LIB.base}/lists/${k}/${id}`;
 async function putSnip(k, text){
   const t = text.trim().slice(0, KINDS[k].max); if(!t) return false;
   const id = slug(t.slice(0,60)), row = {text:t, at:Date.now()};
   if(LIB.mode==='db') await LIB.db.doc(snipPath(k,id)).set(row);
-  else { LIB.snips[k] = LIB.snips[k].filter(x=>x.id!==id).concat([{id, ...row}]); localSave(); drawLib(); }
+  else { LIB.snips[k] = LIB.snips[k].filter(x=>x.id!==id).concat([{id, ...row}]); localSave(); drawSnips(); }
   return true;
 }
 async function delSnip(k, id){
   if(LIB.mode==='db') await LIB.db.doc(snipPath(k,id)).delete();
-  else { LIB.snips[k] = LIB.snips[k].filter(x=>x.id!==id); localSave(); drawLib(); }
+  else { LIB.snips[k] = LIB.snips[k].filter(x=>x.id!==id); localSave(); drawSnips(); }
 }
-
-function parseRows(text){
-  return text.split(/\r?\n/).map(l=>l.trim()).filter(Boolean).map(l=>{
-    const cells = (l.includes('\t') ? l.split('\t') : l.split('|')).map(c=>c.trim().replace(/^"|"$/g,''));
-    const o = {}; UKEYS.forEach((k,i)=>o[k] = cells[i]||''); return o;
-  }).filter(o=>o.n && !/^universit(y|ies)$/i.test(o.n));
-}
-
-$('addRows').addEventListener('click', async ()=>{
-  const rows = parseRows($('paste').value);
-  if(!rows.length){ say('Paste at least one row first, starting with the university name.'); return; }
-  $('addRows').disabled = true; let ok = 0;
-  try{ ok = await bulkPut(rows, (n,t)=>say(`Saving ${n} of ${t}…`)); $('paste').value=''; say(`Saved ${ok} universit${ok===1?'y':'ies'} to your list.`); }
-  catch(e){ say(`Saved ${ok} of ${rows.length}. The rest could not be saved just now, so please try again.`); }
-  finally{ $('addRows').disabled = false; }
-});
-$('libSearch').addEventListener('input', drawLib);
-$('course').addEventListener('input', ()=>{ clearTimeout(window.__dc); window.__dc = setTimeout(drawLib, 300); });
-$('libList').addEventListener('click', async e=>{
-  const id = e.target.closest('button[data-del]')?.dataset.del; if(!id) return;
-  try{ await delUni(id); say('Removed from your saved list.'); }catch(err){ say('That could not be removed just now.'); }
-});
-document.addEventListener('change', e=>{
-  const sel = e.target.closest?.('select.from'); if(!sel || !sel.value) return;
-  const u = allUnis().find(x=>x.id===sel.value), i = sel.dataset.i;
-  if(u){ UKEYS.forEach(k=>{ $(`u${i}${k}`).value = u[k]||''; }); say(`${u.n} filled in as university ${+i+1}.${u.v?' The guide marks its fee as historical, so check it before you send.':''}${u.t?'':' The guide has no fee for it, so type one in.'}`); }
-  sel.value = ''; clearTimeout(rt); rt = setTimeout(render, 30);
-});
-document.addEventListener('click', async e=>{
-  const b = e.target.closest?.('button.saveU'); if(!b) return;
-  const i = b.dataset.i, o = {}; UKEYS.forEach(k=>o[k] = v(`u${i}${k}`));
-  if(!o.n){ say('Type the university name first.'); return; }
-  try{ await putUni(o); say(`${o.n} saved to your list.`); }catch(err){ say('That could not be saved just now.'); }
-});
 Object.entries(KINDS).forEach(([k,K])=>{
   $(K.sel).addEventListener('change', ()=>{
     const n = LIB.snips[k].find(x=>x.id===$(K.sel).value); if(!n) return;
@@ -719,7 +882,6 @@ Object.entries(KINDS).forEach(([k,K])=>{
 });
 
 /* resources (links) */
-LIB.res = [];
 const RES_OFF = new Set();
 const fixUrl = u => { u = String(u||'').trim(); if(!u) return ''; if(!/^https?:\/\//i.test(u)) u = 'https://' + u; try{ const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.href : ''; }catch(e){ return ''; } };
 const shortUrl = u => { try{ const x = new URL(u); return (x.host + x.pathname).replace(/\/$/,'').slice(0,60); }catch(e){ return u; } };
@@ -750,33 +912,34 @@ $('saveRes').addEventListener('click', async ()=>{
 $('resList').addEventListener('change', e=>{ const id = e.target.dataset?.res; if(!id) return; if(e.target.checked) RES_OFF.delete(id); else RES_OFF.add(id); drawRes(); render(); });
 $('resList').addEventListener('click', async e=>{ const id = e.target.closest('button[data-resdel]')?.dataset.resdel; if(!id) return; try{ await delRes(id); say('Link removed.'); }catch(err){ say('That link could not be removed just now.'); } });
 
-localLoad(); drawLib();
-fetch(document.querySelector('meta[name="guide-data"]')?.content || 'catalogue.json').then(r=>r.ok?r.json():[]).then(all=>{ LIB.guide = (Array.isArray(all)?all:[]).map(u=>({...clean(u), id:slug(String(u.n)+' '+String(u.p)), g:1})); drawLib(); }).catch(()=>{});
+localLoad(); drawSnips(); drawRes();
 (async()=>{
   const state = t => { $('libState').textContent = t; };
   let db = null, user = null, id = null;
   try{ [db, user] = await Promise.all([window.claude?.use?.('db'), window.claude?.use?.('user')]); id = user ? await user.id() : null; }catch(e){}
-  if(!db || !id){ state('Your list is saved on this device only.'); return; }
+  if(!db || !id){ state('Your links and messages are saved on this device.'); return; }
   LIB.base = 'data/users/' + id; LIB.db = db;
-  const timer = setTimeout(()=>{ if(LIB.mode!=='db') state('Your saved list is slow to load. What you save now stays on this device.'); }, 10000);
-  const cols = ['unis', 'res', ...Object.keys(KINDS)], seen = new Set();
-  const pending = {unis: LIB.unis.slice(), res: LIB.res.slice()}; Object.keys(KINDS).forEach(k=>pending[k] = LIB.snips[k].slice());
-  const live = () => { if(seen.size < cols.length || LIB.mode==='db') return; clearTimeout(timer); LIB.mode = 'db'; state('Your list is saved to your account, so it shows on your phone and your Mac.'); drawLib(); };
+  const cols = ['res', ...Object.keys(KINDS)], seen = new Set();
+  const pending = {res: LIB.res.slice()}; Object.keys(KINDS).forEach(k=>pending[k] = LIB.snips[k].slice());
   cols.forEach(c=>{
     db.collection(`${LIB.base}/lists/${c}`).onSnapshot(snap=>{
       const rows = snap.docs.map(d=>({id:d.id, ...d.data()}));
-      if(c==='unis') LIB.unis = rows; else if(c==='res'){ LIB.res = rows.filter(r=>typeof r.url==='string' && fixUrl(r.url)); if(LIB.mode==='db') render(); } else LIB.snips[c] = rows.filter(n=>typeof n.text==='string');
+      if(c==='res') LIB.res = rows.filter(r=>typeof r.url==='string' && fixUrl(r.url)); else LIB.snips[c] = rows.filter(n=>typeof n.text==='string');
       if(!snap.metadata?.fromCache && pending[c].length){
         const have = new Set(rows.map(r=>r.id)), up = pending[c].filter(r=>!have.has(r.id)); pending[c] = [];
-        up.reduce((p,r)=>p.then(()=>db.doc(`${LIB.base}/lists/${c}/${r.id}`).set(c==='unis' ? {...clean(r), at:r.at||Date.now()} : c==='res' ? {title:r.title, note:r.note||'', url:r.url, at:r.at||Date.now()} : {text:r.text, at:r.at||Date.now()})), Promise.resolve()).catch(()=>{});
+        up.reduce((p,r)=>p.then(()=>db.doc(`${LIB.base}/lists/${c}/${r.id}`).set(c==='res' ? {title:r.title, note:r.note||'', url:r.url, at:r.at||Date.now()} : {text:r.text, at:r.at||Date.now()})), Promise.resolve()).catch(()=>{});
       }
-      seen.add(c); live(); if(LIB.mode==='db') drawLib();
-    }, ()=>{ if(c==='unis'){ clearTimeout(timer); state('Your saved list could not load. What you save now stays on this device.'); } });
+      seen.add(c); if(seen.size === cols.length && LIB.mode!=='db'){ LIB.mode = 'db'; state('Your links and messages are saved to your account.'); }
+      drawSnips(); drawRes(); render();
+    }, ()=>{});
   });
 })();
 
+refreshAuto(); setNote(NOTE_I);
 render();
+loadProgs();
 document.fonts?.ready?.then(()=>{fit();checkFull();});
+
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>

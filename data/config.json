@@ -1,0 +1,4 @@
+{
+  "sheet_csv": "",
+  "note": "Paste the CSV link from File > Share > Publish to web (one sheet, CSV) into sheet_csv. The handout then reads fees from the sheet; empty means it reads data/programmes.json."
+}

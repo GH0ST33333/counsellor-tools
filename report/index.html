@@ -55,6 +55,10 @@ textarea{min-height:90px;resize:vertical}
 .sheet.over{outline:4px solid #f2b705}
 #stage{position:absolute;left:-10000px;top:0;width:794px}
 .empty{background:var(--panel);border:1px dashed var(--line);border-radius:14px;padding:30px;text-align:center;color:var(--mute)}
+.btn2.mainb{background:var(--blue);color:#fff}
+.pv{margin-top:10px;border:0;padding:0;background:transparent}.pv>summary{font-size:13.5px;font-weight:600;color:light-dark(var(--blue),#9db4ff);padding:6px 0}
+#pvText{min-height:220px;font:12.5px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+#reply{min-height:150px}
 </style>
 </head>
 <body>
@@ -71,11 +75,29 @@ textarea{min-height:90px;resize:vertical}
 <form class="form" id="f" autocomplete="off" onsubmit="return false">
 
   <details open>
-    <summary>1 · Paste the learner's intake</summary>
+    <summary>1 · Paste the learner's details</summary>
+    <label>Their WhatsApp reply, form answers, call notes or call transcript<textarea id="reply" spellcheck="false" placeholder="1. Full name: ...&#10;2. City and state: ...&#10;...&#10;13. When do you want to start? ...&#10;&#10;Or your call notes, or the call transcript"></textarea></label>
+    <div class="row2">
+      <button class="btn2 mainb" type="button" id="cpDetails">Copy prompt with these details</button>
+      <button class="btn2" type="button" id="fillReply">Fill [LEARNER] from a WhatsApp reply</button>
+    </div>
+    <p class="hint"><b>Copy prompt with these details</b> copies the transcript prompt with everything above already pasted in. Paste it in Gemini or ChatGPT, and paste the [LEARNER] block it returns into the intake below. <b>Fill [LEARNER]</b> skips the AI step for the 13-question reply.</p>
+    <label style="margin-top:12px">Universities to research (first one is your pick)
+      <input id="r0" list="progList" maxlength="120" placeholder="University, programme and specialisation">
+    </label>
+    <input id="r1" list="progList" maxlength="120" placeholder="Second university" style="margin-top:6px" aria-label="Second university">
+    <input id="r2" list="progList" maxlength="120" placeholder="Third university" style="margin-top:6px" aria-label="Third university">
+    <datalist id="progList"></datalist>
+    <div class="row2"><button class="btn2" type="button" id="cpResearch">Copy research prompt with these details</button></div>
+    <p class="hint">Copies the shortlist research prompt with the universities and the learner's must-haves filled in. Must-haves come from the [LEARNER] block in the intake; until there is one, the prompt carries the details above and asks the AI to work them out.</p>
+    <details class="pv"><summary>See the prompt before you copy</summary><textarea id="pvText" readonly spellcheck="false"></textarea></details>
+  </details>
+  <details open>
+    <summary>2 · Paste the intake</summary>
     <ol class="steps1">
-      <li>On the call, ask the questions in section 2.</li>
-      <li>Give the transcript or your notes to Gemini or NotebookLM with the <b>transcript prompt</b>. It returns a [LEARNER] block.</li>
-      <li>Run the <b>shortlist research prompt</b> for the universities. It returns [UNIVERSITY] and [OTHERS] blocks.</li>
+      <li>On the call, ask the questions in section 3.</li>
+      <li>Paste the transcript, your notes or their reply in section 1 and tap <b>Copy prompt with these details</b>. Gemini or ChatGPT returns a [LEARNER] block.</li>
+      <li>Add the universities in section 1 and tap <b>Copy research prompt with these details</b>. It returns [UNIVERSITY] and [OTHERS] blocks.</li>
       <li>Paste both here, add a [WHY] block if you like, and check the preview.</li>
     </ol>
     <label style="margin-top:10px">Intake<textarea id="intake" spellcheck="false" placeholder="[LEARNER]&#10;Name: ...&#10;Programme: MBA&#10;...&#10;&#10;[UNIVERSITY]&#10;Name: ...&#10;Pick: yes"></textarea></label>
@@ -85,13 +107,10 @@ textarea{min-height:90px;resize:vertical}
       <button class="btn2" type="button" id="tpl">Insert blank template</button>
     </div>
     <ul class="checks" id="checks"></ul>
-    <label style="margin-top:14px">Or paste the learner's WhatsApp reply<textarea id="reply" spellcheck="false" placeholder="1. Full name: ...&#10;2. City and state: ...&#10;...&#10;13. When do you want to start? ..."></textarea></label>
-    <div class="row2"><button class="btn2" type="button" id="fillReply">Fill [LEARNER] from reply</button></div>
-    <p class="hint">Reads the 13-question reply (numbered, or in order) or the AI prompt's output, and writes the [LEARNER] block in the intake above. An existing [LEARNER] block is replaced. Answers the reply doesn't give are left blank.</p>
   </details>
 
   <details>
-    <summary>2 · Call questions and AI prompts</summary>
+    <summary>3 · Call questions and AI prompts</summary>
     <p class="hint">Each button copies the text, ready to paste.</p>
     <div class="row2">
       <button class="btn2 cp" type="button" data-k="QUESTIONS">Copy call questions</button>
@@ -103,7 +122,7 @@ textarea{min-height:90px;resize:vertical}
   </details>
 
   <details>
-    <summary>3 · Career pathway library <span class="count" id="pathCount"></span></summary>
+    <summary>4 · Career pathway library <span class="count" id="pathCount"></span></summary>
     <p class="hint">The career page matches the learner's programme and specialisation to a pathway here. Pathways come from the site's data file and from what you save on this device. A pathway in the intake itself wins over both.</p>
     <label style="margin-top:8px">Paste a PATHWAY PACK<textarea id="paths" spellcheck="false" placeholder="[PATHWAY]&#10;Programme: MBA&#10;Specialisation: Finance&#10;..."></textarea></label>
     <div class="row2"><button class="btn2" type="button" id="savePaths">Save to this device</button></div>
@@ -111,13 +130,13 @@ textarea{min-height:90px;resize:vertical}
   </details>
 
   <details>
-    <summary>4 · Pages to include</summary>
+    <summary>5 · Pages to include</summary>
     <div id="pageToggles"></div>
     <p class="hint">Pages with nothing to show are left out by themselves, for example the full picture when there is no [OTHERS] block.</p>
   </details>
 
   <details>
-    <summary>5 · Your details</summary>
+    <summary>6 · Your details</summary>
     <p class="hint">Remembered on this device and shared with the handout builder. Learner details are never saved.</p>
     <div class="grid">
       <label>Your name<input id="adv" maxlength="40"></label>
@@ -225,6 +244,49 @@ document.querySelectorAll('.cp').forEach(b => b.addEventListener('click', () => 
   });
 }));
 
+
+/* copy the prompts with the learner's details already in them */
+function copyText(txt, done){
+  navigator.clipboard.writeText(txt).then(() => say(done), () => {
+    const t = document.createElement('textarea'); t.value = txt; document.body.appendChild(t); t.select();
+    try { document.execCommand('copy'); say(done); } catch(e) { say('Copy was blocked. Open "See the prompt before you copy" and copy it by hand.'); }
+    t.remove();
+  });
+}
+function detailsPrompt(){
+  const det = $('reply').value.trim();
+  return CVPrompts.TRANSCRIPT_PROMPT.replace('(paste here)', det);
+}
+function mustHaves(){
+  const m = $('intake').value.replace(/\r/g,'').match(/^[ \t]*Must-haves:[^\n]*\n((?:[ \t]*-[^\n]*\n?)*)/im);
+  if(!m) return [];
+  return m[1].split('\n').map(l => l.replace(/^\s*-\s*/,'').trim()).filter(Boolean);
+}
+function researchPrompt(){
+  const unis = ['r0','r1','r2'].map(id => $(id).value.trim());
+  const mh = mustHaves(), det = $('reply').value.trim();
+  let p = CVPrompts.SHORTLIST_PROMPT;
+  p = p.replace('(paste the Must-haves lines from the [LEARNER] block)', mh.length ? mh.map(x => '- ' + x).join('\n')
+    : det ? 'Work out 3 to 5 short must-haves (2 to 4 words each) from the learner details at the end of this prompt, list them here first, then use them.' : '(paste the Must-haves lines from the [LEARNER] block)');
+  p = p.replace('1. (University, Online programme and specialisation)\n2.\n3.', unis.map((u,i) => `${i+1}. ${u || (i ? '' : '(University, Online programme and specialisation)')}`).join('\n'));
+  if(!mh.length && det) p += '\n\nLEARNER DETAILS\n' + det;
+  return p;
+}
+const showPv = which => { $('pvText').value = which === 'r' ? researchPrompt() : detailsPrompt(); };
+$('cpDetails').addEventListener('click', () => {
+  if(!$('reply').value.trim()){ say('Paste the learner\'s details in section 1 first.'); $('reply').focus(); return; }
+  showPv('d'); copyText(detailsPrompt(), 'Copied the prompt with the learner\'s details. Paste it in Gemini or ChatGPT.');
+});
+$('cpResearch').addEventListener('click', () => {
+  if(!$('r0').value.trim()){ say('Add at least the first university to research.'); $('r0').focus(); return; }
+  showPv('r'); copyText(researchPrompt(), `Copied the research prompt${mustHaves().length ? ' with the learner\'s must-haves' : ''}. Paste it in Perplexity or Gemini Deep Research.`);
+});
+$('reply').addEventListener('input', () => { if($('pvText').value) showPv($('pvText').value.startsWith('I am an admissions') ? 'r' : 'd'); });
+fetch('../data/programmes.json').then(r => r.ok ? r.json() : []).then(rows => {
+  const seen = new Set(), opts = [];
+  (Array.isArray(rows) ? rows : []).forEach(x => { const t = `${x.n}, ${x.p}`; if(!seen.has(t)){ seen.add(t); opts.push(t); } });
+  $('progList').innerHTML = opts.map(t => `<option value="${esc(t)}"></option>`).join('');
+}).catch(() => {});
 /* render */
 function current(){
   const D = CVReport.build($('intake').value, {guide:GUIDE, paths:allPaths()});
@@ -257,7 +319,7 @@ function render(){
 }
 new ResizeObserver(() => { clearTimeout(window._ft); window._ft = setTimeout(() => { fit(); }, 60); }).observe($('preview'));
 let rt;
-$('f').addEventListener('input', ev => { if(ev.target.id === 'paths' || ev.target.id === 'reply') return; if(ADV.includes(ev.target.id)) saveAdv(); clearTimeout(rt); rt = setTimeout(render, 200); });
+$('f').addEventListener('input', ev => { if(['paths','reply','r0','r1','r2','pvText'].includes(ev.target.id)) return; if(ADV.includes(ev.target.id)) saveAdv(); clearTimeout(rt); rt = setTimeout(render, 200); });
 document.fonts && document.fonts.ready.then(render);
 
 /* PDF */
