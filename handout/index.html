@@ -56,6 +56,12 @@ textarea{min-height:76px;resize:vertical}
 .lib li button{min-height:40px;padding:0 10px;border:0;background:transparent;color:var(--mute);font-weight:600;cursor:pointer;flex:none}
 .count{font-weight:500;color:var(--mute);font-size:13px}
 .chk2{font-style:normal;color:light-dark(#9a5b00,#ffc46b);font-weight:600}
+.need{border-color:light-dark(#d98a00,#ffc46b)!important;box-shadow:0 0 0 2px light-dark(rgba(217,138,0,.25),rgba(255,196,107,.25))}
+.got{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:4px;font-size:13.5px}
+.got li{display:grid;grid-template-columns:minmax(0,130px) minmax(0,1fr);gap:8px;padding:4px 0;border-bottom:1px dashed var(--line)}
+.got li span{color:var(--mute);font-weight:600}
+.got li.miss b{color:light-dark(#9a5b00,#ffc46b);font-weight:600}
+.got li.note{display:block;color:var(--mute)}
 .lib .more{margin-top:4px}.lib .more summary{font-size:13px;padding:2px 0;color:var(--mute)}.lib .more div{white-space:pre-line;font-size:12.5px;color:var(--ink);padding:4px 0 2px}
 
 /* ---------- handout pages: fixed A4, plain colours only ---------- */
@@ -198,6 +204,14 @@ textarea{min-height:76px;resize:vertical}
 
 <main class="wrap">
   <form class="form" id="f" autocomplete="off">
+    <details open id="replyBox">
+      <summary>Paste the learner's reply</summary>
+      <label>Their WhatsApp reply, or the AI's filled-in fields<textarea id="reply" rows="6" spellcheck="false" placeholder="1. Full name: ...&#10;2. City and state: ...&#10;3. Highest qualification: ...&#10;...&#10;13. When do you want to start? ..."></textarea></label>
+      <div class="row2"><button class="btn2" id="fillReply" type="button">Fill from reply</button><button class="btn2" id="clearReply" type="button">Clear box</button></div>
+      <p class="hint">Works with the numbered 13-question reply, a reply without numbers (read in order), or the AI prompt's output. Fields the reply doesn't answer are left empty and marked. Universities and your note are not changed.</p>
+      <ul class="got" id="replyOut" aria-live="polite"></ul>
+    </details>
+
     <details open>
       <summary>Learner</summary>
       <div class="grid">
@@ -205,9 +219,9 @@ textarea{min-height:76px;resize:vertical}
         <label>Course<input id="course" maxlength="30" value="Online MBA"></label>
         <label>Specialisation<input id="spec" maxlength="40" value="Marketing"></label>
         <label>Highest qualification<input id="qual" maxlength="40" value="Graduate (B.Com)"></label>
-        <label>Right now they are<select id="status"><option>Working professional</option><option>Fresher</option><option>Looking for a job</option><option>Running a business</option><option>Student</option></select></label>
+        <label>Right now they are<select id="status"><option>Working professional</option><option>Fresher</option><option>Looking for a job</option><option>Running a business</option><option>Student</option><option value="">Not clear yet</option></select></label>
         <label>Budget<input id="budget" maxlength="30" value="₹1.5 to 2 lakh"></label>
-        <label>Wants EMI<select id="emi"><option>Yes</option><option>No</option><option>Maybe</option></select></label>
+        <label>Wants EMI<select id="emi"><option>Yes</option><option>No</option><option>Maybe</option><option value="">Not clear yet</option></select></label>
         <label class="full">Their goal<input id="goal" maxlength="90" value="Move from sales executive to a marketing manager role"></label>
       </div>
       <p class="hint">Sample details are filled in. Tap New learner to clear them.</p>
@@ -291,6 +305,7 @@ A photo ID and a passport-size photo</textarea></label>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="../shared/reply.js"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -370,9 +385,9 @@ function pages(D){
     ${D.unis.length>=3 ? '' : `<p class="lead">Your ${esc(crs)||'programme'} shortlist, matched to your goals, budget and background. You pay fees directly to the university, so this advice stays about what is right for you.</p>`}
     <div class="ov">
       <div><span>QUALIFICATION</span><strong>${esc(D.qual)||'–'}</strong></div>
-      <div><span>RIGHT NOW</span><strong>${esc(D.status)}</strong></div>
+      <div><span>RIGHT NOW</span><strong>${esc(D.status)||'–'}</strong></div>
       <div><span>BUDGET</span><strong>${esc(D.budget)||'–'}</strong></div>
-      <div><span>EMI WANTED</span><strong>${esc(D.emi)}</strong></div>
+      <div><span>EMI WANTED</span><strong>${esc(D.emi)||'–'}</strong></div>
       ${D.goal?`<div class="wide"><span>YOUR GOAL</span><strong>${esc(D.goal)}</strong></div>`:''}
     </div>
     <div class="unis">${uniHtml || '<p class="lead">Add at least one university in the form.</p>'}</div>
@@ -522,16 +537,49 @@ const ro = new ResizeObserver(()=>{ clearTimeout(fitTimer); fitTimer = setTimeou
 ro.observe($('preview'));
 
 let rt;
-$('f').addEventListener('input', e=>{ if(['paste','libSearch'].includes(e.target.id)) return; if(e.target.id==='wa'){ saveAdv(); return; } if(ADV_IDS.includes(e.target.id)) saveAdv(); clearTimeout(rt); rt = setTimeout(render, 120); });
+$('f').addEventListener('input', e=>{ if(['paste','libSearch','reply'].includes(e.target.id)) return; if(e.target.classList?.contains('need') && e.target.value) e.target.classList.remove('need'); if(e.target.id==='wa'){ saveAdv(); return; } if(ADV_IDS.includes(e.target.id)) saveAdv(); clearTimeout(rt); rt = setTimeout(render, 120); });
 $('f').addEventListener('change', ()=>{ clearTimeout(rt); rt = setTimeout(render, 50); });
 $('f').addEventListener('submit', e=>e.preventDefault());
 
 const say = t => { $('msg').textContent = t; };
 
+/* paste a learner's reply: fill the Learner fields */
+const REPLY_FIELDS = [['name',"Learner's name"],['course','Course'],['spec','Specialisation'],['qual','Highest qualification'],['status','Right now they are'],['budget','Budget'],['emi','Wants EMI'],['goal','Their goal']];
+const EXTRA = ['city','work','unis','priority','device','start','interests','missing','watch'];
+$('fillReply').addEventListener('click', ()=>{
+  const txt = $('reply').value;
+  if(!window.CVReply){ say('The reply reader did not load. Refresh the page and try again.'); return; }
+  if(!txt.trim()){ say('Paste the learner\'s reply in the box first.'); $('reply').focus(); return; }
+  const P = CVReply.parse(txt), H = CVReply.toHandout(P);
+  if(!P.found.length){ say('I couldn\'t find any answers in that text. Check it is the learner\'s reply.'); return; }
+  const miss = [];
+  REPLY_FIELDS.forEach(([id])=>{
+    const el = $(id), val = H[id] || '';
+    el.value = val;
+    if(el.tagName==='SELECT' && el.value !== val) el.value = '';
+    el.classList.toggle('need', !val);
+    if(!val) miss.push(id);
+  });
+  const rows = [];
+  P.warn.forEach(w=>rows.push(`<li class="note">${esc(w)}</li>`));
+  REPLY_FIELDS.forEach(([id,l])=>rows.push(miss.includes(id) ? `<li class="miss"><span>${esc(l)}</span><b>Not in the reply</b></li>` : `<li><span>${esc(l)}</span>${esc($(id).value)}</li>`));
+  const ex = EXTRA.filter(k=>P.fields[k]);
+  if(ex.length){
+    rows.push('<li class="note">Also in the reply, not on the handout form:</li>');
+    ex.forEach(k=>rows.push(`<li><span>${esc(CVReply.NAMES[k])}</span>${esc(P.fields[k]).replace(/\n/g,'<br>')}</li>`));
+  }
+  $('replyOut').innerHTML = rows.join('');
+  render();
+  const filled = REPLY_FIELDS.length - miss.length;
+  say(miss.length ? `Filled ${filled} of ${REPLY_FIELDS.length} learner fields. ${miss.length===1?'The marked one wasn\'t':`The ${miss.length} marked ones weren't`} in the reply.` : `Filled all ${REPLY_FIELDS.length} learner fields. Check them, then pick the universities.`);
+});
+$('clearReply').addEventListener('click', ()=>{ $('reply').value=''; $('replyOut').innerHTML=''; document.querySelectorAll('.need').forEach(el=>el.classList.remove('need')); $('reply').focus(); });
+
 $('newBtn').addEventListener('click', ()=>{
   LEARNER_IDS.forEach(id=>{ $(id).value=''; });
   $('docs').value = '10th and 12th marksheets\nGraduation marksheets or degree\nA photo ID and a passport-size photo';
   $('u0pick').checked = true; $('status').selectedIndex = 0; $('emi').selectedIndex = 0;
+  document.querySelectorAll('.need').forEach(el=>el.classList.remove('need')); $('replyOut').innerHTML = '';
   render(); $('name').focus(); say('Cleared. Type the new learner\'s details.');
 });
 

@@ -85,6 +85,9 @@ textarea{min-height:90px;resize:vertical}
       <button class="btn2" type="button" id="tpl">Insert blank template</button>
     </div>
     <ul class="checks" id="checks"></ul>
+    <label style="margin-top:14px">Or paste the learner's WhatsApp reply<textarea id="reply" spellcheck="false" placeholder="1. Full name: ...&#10;2. City and state: ...&#10;...&#10;13. When do you want to start? ..."></textarea></label>
+    <div class="row2"><button class="btn2" type="button" id="fillReply">Fill [LEARNER] from reply</button></div>
+    <p class="hint">Reads the 13-question reply (numbered, or in order) or the AI prompt's output, and writes the [LEARNER] block in the intake above. An existing [LEARNER] block is replaced. Answers the reply doesn't give are left blank.</p>
   </details>
 
   <details>
@@ -135,6 +138,7 @@ textarea{min-height:90px;resize:vertical}
 <script src="engine.js"></script>
 <script src="samples.js"></script>
 <script src="prompts.js"></script>
+<script src="../shared/reply.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
@@ -197,6 +201,20 @@ $('savePaths').addEventListener('click', () => {
 $('dMba').addEventListener('click', () => { $('intake').value = CVSamples.DUMMY_MBA; render(); say('Loaded the MBA test profile. Everything in it is made up.'); });
 $('dBba').addEventListener('click', () => { $('intake').value = CVSamples.DUMMY_BBA; render(); say('Loaded the BBA test profile. Everything in it is made up.'); });
 $('tpl').addEventListener('click', () => { $('intake').value = CVSamples.TEMPLATE; render(); $('intake').focus(); say('Blank template inserted.'); });
+$('fillReply').addEventListener('click', () => {
+  const txt = $('reply').value;
+  if(!window.CVReply){ say('The reply reader did not load. Refresh the page and try again.'); return; }
+  if(!txt.trim()){ say('Paste the learner\'s reply in the box first.'); $('reply').focus(); return; }
+  const P = CVReply.parse(txt);
+  if(!P.found.length){ say('I couldn\'t find any answers in that text. Check it is the learner\'s reply.'); return; }
+  const block = CVReply.toLearnerBlock(P);
+  const cur = $('intake').value.replace(/\r/g, '');
+  const re = /^[ \t]*#*[ \t]*\[\s*learner\s*\][^\n]*\n[\s\S]*?(?=^[ \t]*#*[ \t]*\[\s*[A-Za-z][A-Za-z _-]*\s*\d*\s*\][ \t]*$|(?![\s\S]))/im;
+  $('intake').value = re.test(cur) ? cur.replace(re, block + '\n\n') : (cur.trim() ? block + '\n\n' + cur : block + '\n');
+  render();
+  const left = ['name','prog','qual','why','budget','pay'].filter(k => !P.fields[k]).map(k => CVReply.NAMES[k]);
+  say([P.warn[0], left.length ? `Filled the [LEARNER] block. Not in the reply: ${left.join(', ')}.` : 'Filled the [LEARNER] block. Add the [UNIVERSITY] blocks next.'].filter(Boolean).join(' '));
+});
 $('newBtn').addEventListener('click', () => { $('intake').value = ''; render(); $('intake').focus(); say('Cleared. Paste the new learner\'s intake.'); });
 document.querySelectorAll('.cp').forEach(b => b.addEventListener('click', () => {
   const txt = CVPrompts[b.dataset.k];
@@ -239,7 +257,7 @@ function render(){
 }
 new ResizeObserver(() => { clearTimeout(window._ft); window._ft = setTimeout(() => { fit(); }, 60); }).observe($('preview'));
 let rt;
-$('f').addEventListener('input', ev => { if(ev.target.id === 'paths') return; if(ADV.includes(ev.target.id)) saveAdv(); clearTimeout(rt); rt = setTimeout(render, 200); });
+$('f').addEventListener('input', ev => { if(ev.target.id === 'paths' || ev.target.id === 'reply') return; if(ADV.includes(ev.target.id)) saveAdv(); clearTimeout(rt); rt = setTimeout(render, 200); });
 document.fonts && document.fonts.ready.then(render);
 
 /* PDF */
