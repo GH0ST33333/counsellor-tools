@@ -229,7 +229,7 @@ function draw(){
   var h = '<section class="slide seen" data-k="cover"><div class="brand rise"><img src="../hub/logo_white.png" alt="College Vidya"><span>'+(adv?'Prepared by '+esc(adv):'Personal counselling session')+'</span></div>'+
     '<p class="kicker rise">'+esc('Online '+prog+(spec?' \u00b7 '+spec:''))+'</p>'+
     '<h1 class="rise">'+who+' <em>shortlist</em>,<br>side by side.</h1>'+
-    '<p class="lede rise">'+list.length+' universities picked for '+(b?esc(b.label.toLowerCase()):'your budget')+'. Fees, EMI, how you study and how exams work, all on one screen.</p>'+
+    '<p class="lede rise">'+list.length+(list.length===1?' university':' universities')+' picked for '+(b&&b.max?'a budget '+esc(b.label.replace(/^Up to/,'up to').replace(/^Under/,'under').replace(/^Around/,'around')):b&&b.emi?'easy monthly payments':'you')+'. Fees, EMI, how you study and how exams work, all on one screen.</p>'+
     '<div class="cover-meta rise">'+list.map(function(x){return '<span class="chip"><i></i>'+esc(shortName(x.rec))+'</span>'}).join('')+'</div></section>';
   if (!list.length) h += '<section class="slide"><p class="empty">Pick at least one university above.</p></section>';
   list.forEach(function(x,i){ h += uniSlide(x,i,b); });
