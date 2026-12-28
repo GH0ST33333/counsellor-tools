@@ -1,0 +1,60 @@
+name: Fee check
+
+# Reads the official fee pages in fee-watch/watch.json every morning and
+# records new or missing amounts in fee-watch/status.json (shown on
+# fee-watch/index.html). It never changes the hub.
+#
+# To confirm a change: Actions > Fee check > Run workflow, and type the
+# university id (for example amity-university), several ids with commas,
+# or "all". That marks today's amounts as the right ones.
+
+on:
+  schedule:
+    - cron: '30 3 * * *'   # 09:00 India time, every day
+  workflow_dispatch:
+    inputs:
+      accept:
+        description: 'Confirm today''s fees for these universities (ids with commas, or all). Leave empty to just check.'
+        required: false
+        default: ''
+  push:
+    branches: [main]
+    paths:
+      - 'fee-watch/watch.json'
+      - 'fee-watch/check.mjs'
+      - '.github/workflows/fee-watch.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fee-watch
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Test the amount reader
+        run: node fee-watch/check.test.mjs
+      - name: Check the official pages
+        env:
+          ACCEPT: ${{ github.event.inputs.accept }}
+        run: node fee-watch/check.mjs --accept "$ACCEPT"
+      - name: Save the result
+        run: |
+          git config user.name "fee-check bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add fee-watch/status.json fee-watch/baseline.json
+          if git diff --cached --quiet; then echo "Nothing to save"; exit 0; fi
+          git commit -m "Fee check $(date -u +%Y-%m-%d)"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1

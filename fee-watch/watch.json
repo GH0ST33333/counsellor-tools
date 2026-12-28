@@ -1,0 +1,1288 @@
+{
+ "note": "Pages the fee check reads, and the hub fee figures for each university (from hub/data/universities.json). Add a page by adding {label, url}.",
+ "universities": [
+  {
+   "id": "amity-university",
+   "name": "Amity University",
+   "pages": [
+    {
+     "label": "Online MBA",
+     "url": "https://amityonline.com/master-of-business-administration-online"
+    },
+    {
+     "label": "MBA Dual Specialisation",
+     "url": "https://amityonline.com/mba-dual-specialization"
+    },
+    {
+     "label": "Online BBA",
+     "url": "https://amityonline.com/bachelor-of-business-administration-online"
+    },
+    {
+     "label": "Online BCA",
+     "url": "https://amityonline.com/bachelor-of-computer-applications-online"
+    },
+    {
+     "label": "Online MCA",
+     "url": "https://amityonline.com/master-of-computer-applications-online"
+    }
+   ],
+   "hub_fees": {
+    "225000": [
+     "MBA (all single specs, incl. General Mgmt, Business Analytics, Data Science): full fee"
+    ],
+    "207000": [
+     "MBA (all single specs, incl. General Mgmt, Business Analytics, Data Science): one-time fee"
+    ],
+    "56300": [
+     "MBA (all single specs, incl. General Mgmt, Business Analytics, Data Science): per semester",
+     "MBA with PMI Certification Pathway: per semester"
+    ],
+    "106880": [
+     "MBA (all single specs, incl. General Mgmt, Business Analytics, Data Science): per year"
+    ],
+    "8906": [
+     "MBA (all single specs, incl. General Mgmt, Business Analytics, Data Science): EMI (24 months)"
+    ],
+    "329000": [
+     "MBA Dual Specialisation: full fee",
+     "MBA International Finance (ACCA): full fee",
+     "MBA Hospital & Healthcare (Apollo): full fee"
+    ],
+    "302680": [
+     "MBA Dual Specialisation: one-time fee",
+     "MBA International Finance (ACCA): one-time fee",
+     "MBA Hospital & Healthcare (Apollo): one-time fee"
+    ],
+    "82300": [
+     "MBA Dual Specialisation: per semester",
+     "MBA International Finance (ACCA): per semester",
+     "MBA Hospital & Healthcare (Apollo): per semester"
+    ],
+    "156280": [
+     "MBA Dual Specialisation: per year",
+     "MBA International Finance (ACCA): per year",
+     "MBA Hospital & Healthcare (Apollo): per year"
+    ],
+    "13023": [
+     "MBA Dual Specialisation: EMI (24 months)",
+     "MBA Hospital & Healthcare (Apollo): EMI (24 months)"
+    ],
+    "13022": [
+     "MBA International Finance (ACCA): EMI (24 months)"
+    ],
+    "255000": [
+     "MBA with PMI Certification Pathway: full fee"
+    ],
+    "237000": [
+     "MBA with PMI Certification Pathway: one-time fee"
+    ],
+    "136880": [
+     "MBA with PMI Certification Pathway: per year"
+    ],
+    "350000": [
+     "MBA Career Restart Pathway: full fee"
+    ],
+    "322000": [
+     "MBA Career Restart Pathway: one-time fee"
+    ],
+    "87500": [
+     "MBA Career Restart Pathway: per semester"
+    ],
+    "166250": [
+     "MBA Career Restart Pathway: per year"
+    ],
+    "449000": [
+     "MBA Construction Project Mgmt (RICS SBE): full fee"
+    ],
+    "413000": [
+     "MBA Construction Project Mgmt (RICS SBE): one-time fee"
+    ],
+    "112300": [
+     "MBA Construction Project Mgmt (RICS SBE): per semester"
+    ],
+    "213000": [
+     "MBA Construction Project Mgmt (RICS SBE): per year"
+    ],
+    "17750": [
+     "MBA Construction Project Mgmt (RICS SBE): EMI (24 months)"
+    ],
+    "199000": [
+     "MCA (standard, Blockchain, ML & AI): full fee",
+     "BBA (standard, Travel & Tourism): full fee"
+    ],
+    "183080": [
+     "MCA (standard, Blockchain, ML & AI): one-time fee"
+    ],
+    "49800": [
+     "MCA (standard, Blockchain, ML & AI): per semester"
+    ],
+    "94530": [
+     "MCA (standard, Blockchain, ML & AI): per year"
+    ],
+    "7877": [
+     "MCA (standard, Blockchain, ML & AI): EMI (24 months)",
+     "BBA (standard, Travel & Tourism): EMI (24 months)"
+    ],
+    "275000": [
+     "MCA FinTech & AI (Paytm), Cyber Security (HCLTech), ML & AI (collab): full fee",
+     "MSc Data Science: full fee",
+     "BCA FinTech & AI (Paytm): full fee",
+     "BCom International Finance & Accounting (ACCA): full fee"
+    ],
+    "253000": [
+     "MCA FinTech & AI (Paytm), Cyber Security (HCLTech), ML & AI (collab): one-time fee",
+     "MSc Data Science: one-time fee"
+    ],
+    "68800": [
+     "MCA FinTech & AI (Paytm), Cyber Security (HCLTech), ML & AI (collab): per semester",
+     "MSc Data Science: per semester"
+    ],
+    "130630": [
+     "MCA FinTech & AI (Paytm), Cyber Security (HCLTech), ML & AI (collab): per year",
+     "MSc Data Science: per year"
+    ],
+    "10885": [
+     "MCA FinTech & AI (Paytm), Cyber Security (HCLTech), ML & AI (collab): EMI (24 months)",
+     "MSc Data Science: EMI (24 months)",
+     "BCA FinTech & AI (Paytm): EMI (24 months)",
+     "BCom International Finance & Accounting (ACCA): EMI (24 months)"
+    ],
+    "150000": [
+     "MCom Financial Management / MCom FinTech: full fee",
+     "MA Public Policy & Governance: full fee"
+    ],
+    "138000": [
+     "MCom Financial Management / MCom FinTech: one-time fee",
+     "MA Public Policy & Governance: one-time fee"
+    ],
+    "37500": [
+     "MCom Financial Management / MCom FinTech: per semester",
+     "MA Public Policy & Governance: per semester"
+    ],
+    "71250": [
+     "MCom Financial Management / MCom FinTech: per year",
+     "MA Public Policy & Governance: per year"
+    ],
+    "5938": [
+     "MCom Financial Management / MCom FinTech: EMI (24 months)",
+     "MA Public Policy & Governance: EMI (24 months)"
+    ],
+    "190000": [
+     "MA Journalism & Mass Comm: full fee",
+     "BA Journalism & Mass Comm: full fee"
+    ],
+    "174800": [
+     "MA Journalism & Mass Comm: one-time fee"
+    ],
+    "47500": [
+     "MA Journalism & Mass Comm: per semester"
+    ],
+    "90250": [
+     "MA Journalism & Mass Comm: per year"
+    ],
+    "7521": [
+     "MA Journalism & Mass Comm: EMI (24 months)",
+     "BA Journalism & Mass Comm: EMI (24 months)"
+    ],
+    "175120": [
+     "BBA (standard, Travel & Tourism): one-time fee"
+    ],
+    "33200": [
+     "BBA (standard, Travel & Tourism): per semester"
+    ],
+    "63020": [
+     "BBA (standard, Travel & Tourism): per year"
+    ],
+    "250000": [
+     "BBA Data Analytics (HCLTech): full fee",
+     "BCA Cloud & Security, Data Analytics (TCS iON), Software Engg (HCLTech): full fee"
+    ],
+    "220000": [
+     "BBA Data Analytics (HCLTech): one-time fee",
+     "BCA Cloud & Security, Data Analytics (TCS iON), Software Engg (HCLTech): one-time fee"
+    ],
+    "41700": [
+     "BBA Data Analytics (HCLTech): per semester",
+     "BCA Cloud & Security, Data Analytics (TCS iON), Software Engg (HCLTech): per semester"
+    ],
+    "79170": [
+     "BBA Data Analytics (HCLTech): per year",
+     "BCA Cloud & Security, Data Analytics (TCS iON), Software Engg (HCLTech): per year"
+    ],
+    "230000": [
+     "BBA Business Analytics Professional (KPMG): full fee"
+    ],
+    "202400": [
+     "BBA Business Analytics Professional (KPMG): one-time fee"
+    ],
+    "38400": [
+     "BBA Business Analytics Professional (KPMG): per semester"
+    ],
+    "72840": [
+     "BBA Business Analytics Professional (KPMG): per year"
+    ],
+    "9104": [
+     "BBA Business Analytics Professional (KPMG): EMI (24 months)"
+    ],
+    "175000": [
+     "BCA (standard, Data Science with TCS iON): full fee",
+     "BCom Honours (ACCA track): full fee"
+    ],
+    "154000": [
+     "BCA (standard, Data Science with TCS iON): one-time fee",
+     "BCom Honours (ACCA track): one-time fee"
+    ],
+    "29200": [
+     "BCA (standard, Data Science with TCS iON): per semester",
+     "BCom Honours (ACCA track): per semester"
+    ],
+    "55420": [
+     "BCA (standard, Data Science with TCS iON): per year",
+     "BCom Honours (ACCA track): per year"
+    ],
+    "6927": [
+     "BCA (standard, Data Science with TCS iON): EMI (24 months)"
+    ],
+    "9896": [
+     "BCA Cloud & Security, Data Analytics (TCS iON), Software Engg (HCLTech): EMI (24 months)"
+    ],
+    "242000": [
+     "BCA FinTech & AI (Paytm): one-time fee",
+     "BCom International Finance & Accounting (ACCA): one-time fee"
+    ],
+    "45900": [
+     "BCA FinTech & AI (Paytm): per semester",
+     "BCom International Finance & Accounting (ACCA): per semester"
+    ],
+    "87090": [
+     "BCA FinTech & AI (Paytm): per year",
+     "BCom International Finance & Accounting (ACCA): per year"
+    ],
+    "115000": [
+     "BCom: full fee",
+     "BA (Economics, English, Pol Sci, Sociology): full fee"
+    ],
+    "101200": [
+     "BCom: one-time fee",
+     "BA (Economics, English, Pol Sci, Sociology): one-time fee"
+    ],
+    "19200": [
+     "BCom: per semester",
+     "BA (Economics, English, Pol Sci, Sociology): per semester"
+    ],
+    "36420": [
+     "BCom: per year",
+     "BA (Economics, English, Pol Sci, Sociology): per year"
+    ],
+    "4552": [
+     "BCom: EMI (24 months)",
+     "BA (Economics, English, Pol Sci, Sociology): EMI (24 months)"
+    ],
+    "167200": [
+     "BA Journalism & Mass Comm: one-time fee"
+    ],
+    "31700": [
+     "BA Journalism & Mass Comm: per semester"
+    ],
+    "60170": [
+     "BA Journalism & Mass Comm: per year"
+    ],
+    "90000": [
+     "BA in Hindi, Tamil, Telugu, Kannada or Malayalam medium: full fee",
+     "BA in Hindi, Tamil, Telugu, Kannada or Malayalam medium: one-time fee"
+    ],
+    "402800": [
+     "BBA + MBA (4.5 years): full fee"
+    ],
+    "370570": [
+     "BBA + MBA (4.5 years): one-time fee"
+    ],
+    "67200": [
+     "BBA + MBA (4.5 years): per semester"
+    ],
+    "127560": [
+     "BBA + MBA (4.5 years): per year"
+    ],
+    "323000": [
+     "BCom + MBA (4.5 years): full fee"
+    ],
+    "297160": [
+     "BCom + MBA (4.5 years): one-time fee"
+    ],
+    "53900": [
+     "BCom + MBA (4.5 years): per semester"
+    ],
+    "102290": [
+     "BCom + MBA (4.5 years): per year"
+    ],
+    "355300": [
+     "BCA + MCA (4.5 years): full fee"
+    ],
+    "326870": [
+     "BCA + MCA (4.5 years): one-time fee"
+    ],
+    "59300": [
+     "BCA + MCA (4.5 years): per semester"
+    ],
+    "112510": [
+     "BCA + MCA (4.5 years): per year"
+    ],
+    "14064": [
+     "BCA + MCA (4.5 years): EMI (24 months)"
+    ]
+   }
+  },
+  {
+   "id": "lovely-professional-university",
+   "name": "Lovely Professional University",
+   "pages": [
+    {
+     "label": "Online MBA",
+     "url": "https://www.lpuonline.com/online-mba-course"
+    },
+    {
+     "label": "Online MCA",
+     "url": "https://www.lpuonline.com/master-of-computer-application"
+    },
+    {
+     "label": "Online MCA AR/VR Game Development",
+     "url": "https://www.lpuonline.com/online-mca-ar-vr"
+    },
+    {
+     "label": "Online BBA",
+     "url": "https://www.lpuonline.com/bachelor-of-business-administration-course-online"
+    },
+    {
+     "label": "Online BCA",
+     "url": "https://www.lpuonline.com/bachelor-of-computer-application-course-online"
+    }
+   ],
+   "hub_fees": {
+    "200000": [
+     "MBA (all 12 specs, single or dual): full fee"
+    ],
+    "161600": [
+     "MBA (all 12 specs, single or dual): one-time fee"
+    ],
+    "40400": [
+     "MBA (all 12 specs, single or dual): per semester"
+    ],
+    "80800": [
+     "MBA (all 12 specs, single or dual): per year"
+    ],
+    "160000": [
+     "MCA (all 5 specs incl. AR/VR Game Development): full fee",
+     "MSc Data Science: full fee"
+    ],
+    "129600": [
+     "MCA (all 5 specs incl. AR/VR Game Development): one-time fee",
+     "MSc Data Science: one-time fee"
+    ],
+    "32400": [
+     "MCA (all 5 specs incl. AR/VR Game Development): per semester",
+     "MSc Data Science: per semester"
+    ],
+    "64800": [
+     "MCA (all 5 specs incl. AR/VR Game Development): per year",
+     "MSc Data Science: per year"
+    ],
+    "150000": [
+     "BBA: full fee",
+     "BCA: full fee"
+    ],
+    "122400": [
+     "BBA: one-time fee",
+     "BCA: one-time fee"
+    ],
+    "20400": [
+     "BBA: per semester",
+     "BCA: per semester",
+     "MCom: per semester",
+     "MSc Mathematics: per semester",
+     "MSc Economics: per semester",
+     "Diploma in Business Administration (1 year): per semester"
+    ],
+    "40800": [
+     "BBA: per year",
+     "BCA: per year",
+     "MCom: per year",
+     "MSc Mathematics: per year",
+     "MSc Economics: per year",
+     "Diploma in Business Administration (1 year): one-time fee",
+     "Diploma in Business Administration (1 year): per year"
+    ],
+    "120000": [
+     "BA: full fee"
+    ],
+    "98400": [
+     "BA: one-time fee"
+    ],
+    "16400": [
+     "BA: per semester",
+     "MA English / History / Sociology / Political Science: per semester"
+    ],
+    "32800": [
+     "BA: per year",
+     "MA English / History / Sociology / Political Science: per year"
+    ],
+    "100000": [
+     "MCom: full fee",
+     "MSc Mathematics: full fee",
+     "MSc Economics: full fee"
+    ],
+    "81600": [
+     "MCom: one-time fee",
+     "MSc Mathematics: one-time fee",
+     "MSc Economics: one-time fee"
+    ],
+    "80000": [
+     "MA English / History / Sociology / Political Science: full fee"
+    ],
+    "65600": [
+     "MA English / History / Sociology / Political Science: one-time fee"
+    ],
+    "50000": [
+     "Diploma in Business Administration (1 year): full fee",
+     "Diploma in Computer Applications (1 year): full fee"
+    ]
+   }
+  },
+  {
+   "id": "chandigarh-university",
+   "name": "Chandigarh University",
+   "pages": [
+    {
+     "label": "Online MBA",
+     "url": "https://www.onlinecu.in/online-mba.php"
+    },
+    {
+     "label": "Online BBA",
+     "url": "https://www.onlinecu.in/online-bba.php"
+    },
+    {
+     "label": "Online BCA",
+     "url": "https://www.onlinecu.in/online-bca.php"
+    },
+    {
+     "label": "Online MCA",
+     "url": "https://www.onlinecu.in/online-mca.php"
+    }
+   ],
+   "hub_fees": {
+    "233500": [
+     "MBA (all specs incl. Business Analytics): full fee"
+    ],
+    "175125": [
+     "MBA (all specs incl. Business Analytics): one-time fee"
+    ],
+    "43781": [
+     "MBA (all specs incl. Business Analytics): per semester"
+    ],
+    "87563": [
+     "MBA (all specs incl. Business Analytics): per year"
+    ],
+    "232000": [
+     "MBA FinTech (Grant Thornton): full fee"
+    ],
+    "185600": [
+     "MBA FinTech (Grant Thornton): one-time fee"
+    ],
+    "46400": [
+     "MBA FinTech (Grant Thornton): per semester"
+    ],
+    "92800": [
+     "MBA FinTech (Grant Thornton): per year"
+    ],
+    "175000": [
+     "MCA: full fee",
+     "MCA Microsoft: full fee",
+     "BA: full fee"
+    ],
+    "131250": [
+     "MCA: one-time fee",
+     "BA: one-time fee"
+    ],
+    "32813": [
+     "MCA: per semester"
+    ],
+    "65625": [
+     "MCA: per year"
+    ],
+    "157500": [
+     "MCA Microsoft: one-time fee"
+    ],
+    "39375": [
+     "MCA Microsoft: per semester",
+     "MA English: per year",
+     "MA Economics: per year"
+    ],
+    "78750": [
+     "MCA Microsoft: per year",
+     "MA English: one-time fee",
+     "MA Economics: one-time fee"
+    ],
+    "170000": [
+     "MSc Data Science: full fee"
+    ],
+    "127500": [
+     "MSc Data Science: one-time fee"
+    ],
+    "31875": [
+     "MSc Data Science: per semester"
+    ],
+    "63750": [
+     "MSc Data Science: per year"
+    ],
+    "153000": [
+     "MA Journalism & Mass Comm: full fee"
+    ],
+    "114750": [
+     "MA Journalism & Mass Comm: one-time fee"
+    ],
+    "28688": [
+     "MA Journalism & Mass Comm: per semester"
+    ],
+    "57375": [
+     "MA Journalism & Mass Comm: per year"
+    ],
+    "105000": [
+     "MA English: full fee",
+     "MA Economics: full fee"
+    ],
+    "19688": [
+     "MA English: per semester",
+     "MA Economics: per semester"
+    ],
+    "106000": [
+     "MSc Mathematics: full fee"
+    ],
+    "79500": [
+     "MSc Mathematics: one-time fee"
+    ],
+    "19875": [
+     "MSc Mathematics: per semester"
+    ],
+    "39750": [
+     "MSc Mathematics: per year"
+    ],
+    "184998": [
+     "BBA (all specs): full fee"
+    ],
+    "138749": [
+     "BBA (all specs): one-time fee"
+    ],
+    "23125": [
+     "BBA (all specs): per semester"
+    ],
+    "46250": [
+     "BBA (all specs): per year"
+    ],
+    "215000": [
+     "BBA FinTech (Grant Thornton): full fee"
+    ],
+    "172000": [
+     "BBA FinTech (Grant Thornton): one-time fee"
+    ],
+    "28667": [
+     "BBA FinTech (Grant Thornton): per semester"
+    ],
+    "57334": [
+     "BBA FinTech (Grant Thornton): per year"
+    ],
+    "190000": [
+     "BBA Business Analytics: full fee"
+    ],
+    "165300": [
+     "BBA Business Analytics: one-time fee"
+    ],
+    "27550": [
+     "BBA Business Analytics: per semester"
+    ],
+    "55100": [
+     "BBA Business Analytics: per year"
+    ],
+    "186000": [
+     "BCA (all specs): full fee"
+    ],
+    "139500": [
+     "BCA (all specs): one-time fee"
+    ],
+    "23250": [
+     "BCA (all specs): per semester"
+    ],
+    "46500": [
+     "BCA (all specs): per year"
+    ],
+    "184002": [
+     "BA Journalism & Mass Comm: full fee"
+    ],
+    "138002": [
+     "BA Journalism & Mass Comm: one-time fee"
+    ],
+    "23000": [
+     "BA Journalism & Mass Comm: per semester"
+    ],
+    "46001": [
+     "BA Journalism & Mass Comm: per year"
+    ],
+    "21875": [
+     "BA: per semester"
+    ],
+    "43750": [
+     "BA: per year"
+    ]
+   }
+  },
+  {
+   "id": "uttaranchal-university",
+   "name": "Uttaranchal University",
+   "pages": [
+    {
+     "label": "Online MBA",
+     "url": "https://www.onlineuu.in/mba.php"
+    },
+    {
+     "label": "Online MCA",
+     "url": "https://www.onlineuu.in/mca.php"
+    },
+    {
+     "label": "Online BBA",
+     "url": "https://www.onlineuu.in/bba.php"
+    },
+    {
+     "label": "Online BCA",
+     "url": "https://www.onlineuu.in/bca.php"
+    },
+    {
+     "label": "Online BA",
+     "url": "https://www.onlineuu.in/ba.php"
+    }
+   ],
+   "hub_fees": {
+    "148000": [
+     "MBA (all 8 specs, single or dual): full fee"
+    ],
+    "103600": [
+     "MBA (all 8 specs, single or dual): one-time fee"
+    ],
+    "25900": [
+     "MBA (all 8 specs, single or dual): per semester"
+    ],
+    "49800": [
+     "MBA (all 8 specs, single or dual): per year"
+    ],
+    "120000": [
+     "MCA: full fee",
+     "BBA (Marketing, Finance, HR): full fee",
+     "BCA: full fee"
+    ],
+    "102000": [
+     "MCA: one-time fee"
+    ],
+    "25500": [
+     "MCA: per semester"
+    ],
+    "49000": [
+     "MCA: per year"
+    ],
+    "108000": [
+     "BBA (Marketing, Finance, HR): one-time fee",
+     "BCA: one-time fee"
+    ],
+    "18000": [
+     "BBA (Marketing, Finance, HR): per semester",
+     "BCA: per semester"
+    ],
+    "34000": [
+     "BBA (Marketing, Finance, HR): per year",
+     "BCA: per year"
+    ],
+    "75000": [
+     "BA: full fee"
+    ],
+    "67500": [
+     "BA: one-time fee"
+    ],
+    "11250": [
+     "BA: per semester"
+    ],
+    "20500": [
+     "BA: per year"
+    ]
+   }
+  },
+  {
+   "id": "alliance-university",
+   "name": "Alliance University",
+   "pages": [
+    {
+     "label": "Online MBA",
+     "url": "https://allianceonline.edu.in/mba/"
+    },
+    {
+     "label": "Online BBA",
+     "url": "https://allianceonline.edu.in/bba/"
+    },
+    {
+     "label": "Online BCom (Hons)",
+     "url": "https://allianceonline.edu.in/bcom/"
+    }
+   ],
+   "hub_fees": {
+    "174000": [
+     "MBA (all 5 specs): full fee",
+     "MBA (all 5 specs): one-time fee"
+    ],
+    "43500": [
+     "MBA (all 5 specs): per semester"
+    ],
+    "87000": [
+     "MBA (all 5 specs): per year"
+    ],
+    "139000": [
+     "BBA (all 4 specs): full fee",
+     "BBA (all 4 specs): one-time fee"
+    ],
+    "23167": [
+     "BBA (all 4 specs): per semester"
+    ],
+    "46333": [
+     "BBA (all 4 specs): per year"
+    ],
+    "89000": [
+     "BCom (3-year exit): full fee",
+     "BCom (3-year exit): one-time fee"
+    ],
+    "14833": [
+     "BCom (3-year exit): per semester",
+     "BCom (Hons) 4-year: per semester"
+    ],
+    "29667": [
+     "BCom (3-year exit): per year",
+     "BCom (Hons) 4-year: per year"
+    ],
+    "118666": [
+     "BCom (Hons) 4-year: full fee",
+     "BCom (Hons) 4-year: one-time fee"
+    ]
+   }
+  },
+  {
+   "id": "dy-patil-university-pune",
+   "name": "DY Patil University (Pune)",
+   "pages": [
+    {
+     "label": "Fee structure",
+     "url": "https://www.dypatilonline.com/fee-structure.aspx"
+    },
+    {
+     "label": "Online MBA",
+     "url": "https://www.dypatilonline.com/mba.aspx"
+    },
+    {
+     "label": "MBA for Working Professionals",
+     "url": "https://www.dypatilonline.com/mba-for-working-professional.aspx"
+    },
+    {
+     "label": "Online MCA",
+     "url": "https://www.dypatilonline.com/onlinemca.aspx"
+    },
+    {
+     "label": "Online BBA",
+     "url": "https://www.dypatilonline.com/onlinebba.aspx"
+    },
+    {
+     "label": "Online BCA",
+     "url": "https://www.dypatilonline.com/onlinebca.aspx"
+    },
+    {
+     "label": "Online BCom",
+     "url": "https://www.dypatilonline.com/online-bcom.aspx"
+    }
+   ],
+   "hub_fees": {
+    "189400": [
+     "MBA (all 18 specs): full fee"
+    ],
+    "179400": [
+     "MBA (all 18 specs): one-time fee"
+    ],
+    "50000": [
+     "MBA (all 18 specs): per semester"
+    ],
+    "100000": [
+     "MBA (all 18 specs): per year"
+    ],
+    "219400": [
+     "MBA with edX certification: full fee"
+    ],
+    "65000": [
+     "MBA with edX certification: per semester"
+    ],
+    "130000": [
+     "MBA with edX certification: per year",
+     "MCA (all specs): one-time fee"
+    ],
+    "250000": [
+     "MBA for Working Professionals: full fee"
+    ],
+    "240000": [
+     "MBA for Working Professionals: one-time fee"
+    ],
+    "75000": [
+     "MBA for Working Professionals: per semester",
+     "BCom: full fee"
+    ],
+    "150000": [
+     "MBA for Working Professionals: per year"
+    ],
+    "140000": [
+     "MCA (all specs): full fee"
+    ],
+    "40000": [
+     "MCA (all specs): per semester"
+    ],
+    "80000": [
+     "MCA (all specs): per year"
+    ],
+    "170000": [
+     "MCA with certification: full fee"
+    ],
+    "145400": [
+     "BBA 3-year (all specs): full fee"
+    ],
+    "140400": [
+     "BBA 3-year (all specs): one-time fee"
+    ],
+    "35000": [
+     "BBA 3-year (all specs): per semester",
+     "BBA Honours 4-year: per semester",
+     "BA: per year"
+    ],
+    "70000": [
+     "BBA 3-year (all specs): per year",
+     "BBA Honours 4-year: per year",
+     "BCom: one-time fee",
+     "BA: full fee",
+     "BA: one-time fee"
+    ],
+    "192400": [
+     "BBA Honours 4-year: full fee"
+    ],
+    "187400": [
+     "BBA Honours 4-year: one-time fee"
+    ],
+    "175400": [
+     "BBA with certification: full fee"
+    ],
+    "125000": [
+     "BCA 3-year (all specs): full fee"
+    ],
+    "120000": [
+     "BCA 3-year (all specs): one-time fee"
+    ],
+    "30000": [
+     "BCA 3-year (all specs): per semester",
+     "BCA Honours 4-year: per semester"
+    ],
+    "60000": [
+     "BCA 3-year (all specs): per year",
+     "BCA Honours 4-year: per year"
+    ],
+    "165400": [
+     "BCA Honours 4-year: full fee"
+    ],
+    "160400": [
+     "BCA Honours 4-year: one-time fee"
+    ],
+    "18750": [
+     "BCom: per semester"
+    ],
+    "37500": [
+     "BCom: per year"
+    ],
+    "17500": [
+     "BA: per semester"
+    ],
+    "28000": [
+     "Certificate: Digital Marketing (6 months): full fee",
+     "Certificate: Digital Marketing (6 months): one-time fee",
+     "Certificate: Hospital & Healthcare Mgmt (6 months): full fee",
+     "Certificate: Hospital & Healthcare Mgmt (6 months): one-time fee"
+    ]
+   }
+  },
+  {
+   "id": "manipal-university-jaipur",
+   "name": "Manipal University Jaipur",
+   "pages": [
+    {
+     "label": "Online MBA (MUJ)",
+     "url": "https://www.onlinemanipal.com/online-mba-manipal-university-jaipur"
+    },
+    {
+     "label": "Online MCA (MUJ)",
+     "url": "https://www.onlinemanipal.com/online-mca-degree-muj"
+    },
+    {
+     "label": "Online BCA (MUJ)",
+     "url": "https://www.onlinemanipal.com/online-bca-degree-muj"
+    },
+    {
+     "label": "Online BCom (MUJ)",
+     "url": "https://www.onlinemanipal.com/online-bcom-degree-muj"
+    }
+   ],
+   "hub_fees": {
+    "184000": [
+     "MBA (all 14 electives): full fee"
+    ],
+    "156400": [
+     "MBA (all 14 electives): one-time fee"
+    ],
+    "39100": [
+     "MBA (all 14 electives): per semester"
+    ],
+    "78200": [
+     "MBA (all 14 electives): per year"
+    ],
+    "164000": [
+     "MCA (all 7 electives, incl. AI pages): full fee"
+    ],
+    "147600": [
+     "MCA (all 7 electives, incl. AI pages): one-time fee"
+    ],
+    "36900": [
+     "MCA (all 7 electives, incl. AI pages): per semester"
+    ],
+    "73800": [
+     "MCA (all 7 electives, incl. AI pages): per year"
+    ],
+    "144000": [
+     "BBA (7 electives): full fee",
+     "BCA (6 electives): full fee"
+    ],
+    "129600": [
+     "BBA (7 electives): one-time fee",
+     "BCA (6 electives): one-time fee"
+    ],
+    "24000": [
+     "BBA (7 electives): per semester",
+     "BCA (6 electives): per semester"
+    ],
+    "45600": [
+     "BBA (7 electives): per year",
+     "BCA (6 electives): per year"
+    ],
+    "105000": [
+     "BCom (8 electives): full fee"
+    ],
+    "94500": [
+     "BCom (8 electives): one-time fee"
+    ],
+    "17500": [
+     "BCom (8 electives): per semester"
+    ],
+    "33250": [
+     "BCom (8 electives): per year"
+    ],
+    "108000": [
+     "MCom (3 electives): full fee"
+    ],
+    "97200": [
+     "MCom (3 electives): one-time fee"
+    ],
+    "27000": [
+     "MCom (3 electives): per semester"
+    ],
+    "51300": [
+     "MCom (3 electives): per year"
+    ],
+    "84000": [
+     "MSc Mathematics: full fee"
+    ],
+    "75600": [
+     "MSc Mathematics: one-time fee"
+    ],
+    "21000": [
+     "MSc Mathematics: per semester"
+    ],
+    "39900": [
+     "MSc Mathematics: per year"
+    ],
+    "80000": [
+     "MA Economics: full fee",
+     "MA Journalism & Mass Comm: full fee",
+     "MA International Relations: full fee"
+    ],
+    "72000": [
+     "MA Economics: one-time fee",
+     "MA Journalism & Mass Comm: one-time fee",
+     "MA International Relations: one-time fee"
+    ],
+    "20000": [
+     "MA Economics: per semester",
+     "MA Journalism & Mass Comm: per semester",
+     "MA International Relations: per semester"
+    ],
+    "38000": [
+     "MA Economics: per year",
+     "MA Journalism & Mass Comm: per year",
+     "MA International Relations: per year"
+    ]
+   }
+  },
+  {
+   "id": "shoolini-university",
+   "name": "Shoolini University",
+   "pages": [
+    {
+     "label": "Online MBA",
+     "url": "https://shoolini.online/mba.php"
+    },
+    {
+     "label": "MBA Premium",
+     "url": "https://shoolini.online/mbapower.php"
+    },
+    {
+     "label": "Online BBA",
+     "url": "https://shoolini.online/bba.php"
+    },
+    {
+     "label": "Online BCA",
+     "url": "https://shoolini.online/bca.php"
+    },
+    {
+     "label": "Online BCom (Hons)",
+     "url": "https://shoolini.online/bcom.php"
+    },
+    {
+     "label": "Online MCA",
+     "url": "https://shoolini.online/mca.php"
+    },
+    {
+     "label": "Online MSc Data Science",
+     "url": "https://shoolini.online/msc.php"
+    }
+   ],
+   "hub_fees": {
+    "200000": [
+     "MBA (standard, no PAP): full fee",
+     "MBA with PAP: full fee",
+     "MBA Premium: full fee",
+     "MCA (standard, no PAP): full fee",
+     "MCA with PAP: full fee"
+    ],
+    "130000": [
+     "MBA (standard, no PAP): one-time fee"
+    ],
+    "32500": [
+     "MBA (standard, no PAP): per semester"
+    ],
+    "65000": [
+     "MBA (standard, no PAP): per year"
+    ],
+    "158000": [
+     "MBA with PAP: one-time fee"
+    ],
+    "33575": [
+     "MBA with PAP: per semester"
+    ],
+    "67150": [
+     "MBA with PAP: per year"
+    ],
+    "180000": [
+     "MBA Premium: one-time fee"
+    ],
+    "45000": [
+     "MBA Premium: per semester"
+    ],
+    "90000": [
+     "MBA Premium: per year",
+     "BCom (Hons): one-time fee"
+    ],
+    "135000": [
+     "BBA (standard, no PAP): full fee",
+     "BBA with PAP: full fee",
+     "BCA (standard, no PAP): full fee",
+     "BCA with PAP: full fee"
+    ],
+    "96000": [
+     "BBA (standard, no PAP): one-time fee",
+     "BCA (standard, no PAP): one-time fee"
+    ],
+    "16000": [
+     "BBA (standard, no PAP): per semester",
+     "BCA (standard, no PAP): per semester"
+    ],
+    "32000": [
+     "BBA (standard, no PAP): per year",
+     "BCA (standard, no PAP): per year"
+    ],
+    "115000": [
+     "BBA with PAP: one-time fee",
+     "BCA with PAP: one-time fee"
+    ],
+    "16292": [
+     "BBA with PAP: per semester",
+     "BCA with PAP: per semester"
+    ],
+    "32584": [
+     "BBA with PAP: per year",
+     "BCA with PAP: per year"
+    ],
+    "120000": [
+     "BCom (Hons): full fee",
+     "MSc Data Science: one-time fee"
+    ],
+    "15000": [
+     "BCom (Hons): per semester",
+     "MA English Literature: per semester"
+    ],
+    "30000": [
+     "BCom (Hons): per year",
+     "MSc Data Science: per semester",
+     "MA English Literature: per year"
+    ],
+    "125000": [
+     "MCA (standard, no PAP): one-time fee"
+    ],
+    "31250": [
+     "MCA (standard, no PAP): per semester"
+    ],
+    "62500": [
+     "MCA (standard, no PAP): per year"
+    ],
+    "150000": [
+     "MCA with PAP: one-time fee"
+    ],
+    "31875": [
+     "MCA with PAP: per semester"
+    ],
+    "63750": [
+     "MCA with PAP: per year"
+    ],
+    "160000": [
+     "MSc Data Science: full fee"
+    ],
+    "60000": [
+     "MSc Data Science: per year",
+     "MA English Literature: one-time fee"
+    ],
+    "133333": [
+     "MA Journalism & Mass Comm (MAJMC): full fee"
+    ],
+    "80000": [
+     "MA Journalism & Mass Comm (MAJMC): one-time fee"
+    ],
+    "20000": [
+     "MA Journalism & Mass Comm (MAJMC): per semester"
+    ],
+    "40000": [
+     "MA Journalism & Mass Comm (MAJMC): per year"
+    ],
+    "84000": [
+     "MA English Literature: full fee"
+    ]
+   }
+  },
+  {
+   "id": "sikkim-manipal-university",
+   "name": "Sikkim Manipal University",
+   "pages": [
+    {
+     "label": "Online MBA",
+     "url": "https://smu.onlinemanipal.com/master-of-business-administration"
+    },
+    {
+     "label": "MBA fee table",
+     "url": "https://www.onlinemanipal.com/online-mba-courses/admission-fee-eligibility-details?course=SMU"
+    },
+    {
+     "label": "Online BBA",
+     "url": "https://www.onlinemanipal.com/online-bba-degree-smu"
+    },
+    {
+     "label": "Online MCA",
+     "url": "https://smu.onlinemanipal.com/master-of-computer-applications"
+    },
+    {
+     "label": "Online BCom",
+     "url": "https://smu.onlinemanipal.com/bachelor-of-commerce"
+    }
+   ],
+   "hub_fees": {
+    "120000": [
+     "MBA (dual specialisation): full fee"
+    ],
+    "108000": [
+     "MBA (dual specialisation): one-time fee"
+    ],
+    "27000": [
+     "MBA (dual specialisation): per semester",
+     "BBA: per year"
+    ],
+    "54000": [
+     "MBA (dual specialisation): per year"
+    ],
+    "110000": [
+     "MCA: full fee"
+    ],
+    "99000": [
+     "MCA: one-time fee"
+    ],
+    "24750": [
+     "MCA: per semester"
+    ],
+    "49500": [
+     "MCA: per year"
+    ],
+    "90000": [
+     "BBA: full fee"
+    ],
+    "81000": [
+     "BBA: one-time fee"
+    ],
+    "13500": [
+     "BBA: per semester"
+    ],
+    "75000": [
+     "BCom: full fee",
+     "BA: full fee",
+     "MCom: full fee",
+     "MA English: full fee",
+     "MA Sociology: full fee",
+     "MA Political Science: full fee"
+    ],
+    "67500": [
+     "BCom: one-time fee",
+     "BA: one-time fee",
+     "MCom: one-time fee",
+     "MA English: one-time fee",
+     "MA Sociology: one-time fee",
+     "MA Political Science: one-time fee"
+    ],
+    "11250": [
+     "BCom: per semester",
+     "BA: per semester"
+    ],
+    "22500": [
+     "BCom: per year",
+     "BA: per year"
+    ],
+    "16875": [
+     "MCom: per semester",
+     "MA English: per semester",
+     "MA Sociology: per semester",
+     "MA Political Science: per semester"
+    ],
+    "33750": [
+     "MCom: per year",
+     "MA English: per year",
+     "MA Sociology: per year",
+     "MA Political Science: per year"
+    ]
+   }
+  }
+ ]
+}
