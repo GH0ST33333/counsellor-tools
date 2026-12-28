@@ -189,7 +189,7 @@ details.hand{border:0;padding:0;background:transparent;margin-top:8px}
 details.hand>summary{font-size:13.5px;font-weight:600;color:light-dark(var(--blue),#9db4ff);padding:6px 0}
 .uinfo:empty{display:none}
 .uinfo{font-size:12.5px;line-height:1.45}
-.u .fn{font-size:12px;color:#55607d;margin:8px 0 0}
+.page .fn{font-size:11.5px;line-height:1.35;color:#55607d;margin:6px 0 0}
 </style>
 </head>
 <body>
@@ -592,7 +592,7 @@ function pages(D){
       <div class="hd"><div><div class="nm">${esc(u.n)}</div><div class="pg">${esc(u.p)}</div></div>
       <div class="fee">${esc(u.t||'')}<small>${esc(u.s)}</small></div></div>
       ${num(u.t)?`<div class="meter"><i style="width:${Math.round(num(u.t)/max*100)}%"></i></div>`:''}
-      <div class="row">${u.a?`<span><b>Approvals:</b> ${esc(u.a)}</span>`:''}${u.e?`<span><b>EMI:</b> ${esc(u.e)} a month${u.m?` for ${esc(u.m)} months`:''}${D.emi!=='No'?`, first around ${esc(firstEmi())}*`:''}</span>`:''}${u.o?`<span class="of">Offer: ${esc(u.o)}</span>`:''}</div>
+      <div class="row">${u.a?`<span><b>Approvals:</b> ${esc(u.a)}</span>`:''}${u.e?`<span><b>EMI:</b> ${esc(u.e)}/month${u.m?` × ${esc(u.m)}`:''}${D.emi!=='No'?`, from about ${esc(firstEmi())}*`:''}</span>`:''}${u.o?`<span class="of">Offer: ${esc(u.o)}</span>`:''}</div>
       ${u.f?`<div class="fit">${esc(u.f)}</div>`:''}
     </div>`).join('');
   out.push(`<div class="page" id="p1">${brand}${foot(1)}<div class="pno">01</div>
