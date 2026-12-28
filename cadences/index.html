@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Follow-up cadences</title>
+<meta name="claude:search" content="WhatsApp and email follow-up cadences for College Vidya admissions counsellors. Pick a learner situation (new lead, call back, session booked, after the session, fee concern, comparing, trust doubts, family, gone quiet, ready to enrol, after admission, old leads, not interested), fill the learner's details once, and copy or open each day's message in WhatsApp or email.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef2fb,#0b1430);--panel:light-dark(#fff,#13204a);--soft:light-dark(#f3f6ff,#18275a);--ink:light-dark(#0e1a3a,#e9eeff);--mut:light-dark(#55607d,#a9b4d6);--line:light-dark(#d6ddef,#2a3970);--blue:#1044E9;--mint:#16DDB6;--wa:light-dark(#0f7a4a,#5fe0a4);--wabg:light-dark(#e3f7ec,#123a2a);--em:light-dark(#1044E9,#8fb0ff);--embg:light-dark(#e6edff,#1a2b66);--call:light-dark(#8a4b00,#ffc979);--callbg:light-dark(#fff2dc,#3a2a0a);--ph:light-dark(#fff1c7,#4a3a08);--phink:light-dark(#6a4b00,#ffe08a)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--em)}
+h1,h2{font-family:"Playfair Display",Georgia,serif;font-style:italic;margin:0;line-height:1.1}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+header{background:var(--blue);color:#fff;padding:22px max(5vw,16px) 54px}
+.wrap{max-width:1180px;margin:0 auto}
+.toprow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.toprow img{height:40px;width:auto;display:block}
+.toprow a{color:#fff;font-weight:600;font-size:14px;text-decoration:none;border:1.5px solid rgba(255,255,255,.5);border-radius:999px;padding:8px 14px}
+header h1{font-size:clamp(32px,5vw,50px);margin:22px 0 8px}
+header h1 span{color:var(--mint)}
+header p{margin:0;color:#dbe4ff;max-width:640px}
+.search{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
+.search input{flex:1 1 280px;min-height:46px;border:0;border-radius:12px;padding:10px 14px;background:#fff;color:#0e1a3a;font-size:16px}
+main{max-width:1180px;margin:-30px auto 0;padding:0 max(5vw,16px) 48px;display:grid;grid-template-columns:290px 1fr;gap:18px;align-items:start}
+@media (max-width:860px){main{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px}
+nav.panel{padding:10px;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+@media (max-width:860px){nav.panel{position:static;max-height:none;display:flex;gap:8px;overflow-x:auto;padding:10px}}
+.sit{display:block;width:100%;text-align:left;background:transparent;border:0;border-radius:12px;padding:10px 12px;min-height:44px}
+.sit b{display:block;font-size:15px;font-weight:600}
+.sit small{color:var(--mut);font-size:12px}
+.sit em{font-style:normal;font-size:11px;font-weight:700;background:var(--mint);color:#06322c;border-radius:999px;padding:1px 8px;margin-left:6px}
+.sit:hover{background:var(--soft)}
+.sit[aria-current=true]{background:var(--blue);color:#fff}
+.sit[aria-current=true] small{color:#dbe4ff}
+@media (max-width:860px){.sit{flex:0 0 auto;width:auto;max-width:230px;border:1px solid var(--line)}}
+.none{color:var(--mut);padding:12px;font-size:14px}
+section.content{display:grid;gap:14px}
+.box{padding:18px 20px}
+.box h2{font-size:clamp(26px,3.5vw,34px)}
+.when{margin:8px 0 0;color:var(--mut)}
+.aim{margin:6px 0 0;font-weight:600}
+details.rules summary,details.me summary{cursor:pointer;font-weight:700;min-height:28px}
+details.rules ul{margin:10px 0 0;padding-left:20px;color:var(--mut);font-size:14px}
+details.rules li{margin:4px 0}
+.fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:10px;margin-top:12px}
+.fields label{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--mut)}
+.fields input{min-height:42px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--panel);font-size:15px;font-weight:500;color:var(--ink)}
+.fields input:focus{border-color:var(--blue)}
+.fhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.fhead h3{margin:0;font-size:16px}
+.btn{border:1.5px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 14px;min-height:40px;font-weight:600;font-size:14px}
+.btn:hover{border-color:var(--blue)}
+.btn{display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)}
+.btn.main{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.wa{background:var(--wa);border-color:var(--wa);color:light-dark(#fff,#06261a)}
+.hint{margin:10px 0 0;font-size:13px;color:var(--mut)}
+details.me{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.filter{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--line);background:var(--panel);border-radius:999px;padding:7px 14px;min-height:40px;font-weight:600;font-size:14px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.step{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:16px 18px}
+@media (max-width:620px){.step{grid-template-columns:1fr;gap:8px}}
+.day{font-weight:700;font-size:14px}
+.badge{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px}
+.badge.wa{background:var(--wabg);color:var(--wa)}
+.badge.email{background:var(--embg);color:var(--em)}
+.badge.call{background:var(--callbg);color:var(--call)}
+.goal{margin:0 0 8px;font-weight:600}
+.msg{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--soft);border-radius:12px;padding:12px 14px;font-size:15px;margin:0}
+.step.wa .msg{border-left:4px solid var(--wa)}
+.step.email .msg{border-left:4px solid var(--em)}
+.step.call .msg{border-left:4px solid var(--call);background:transparent;padding-left:12px}
+.subj{font-size:14px;margin:0 0 6px}
+.subj b{color:var(--mut);font-weight:600}
+.ph{background:var(--ph);color:var(--phink);border-radius:4px;padding:0 3px;font-weight:600}
+.fill{background:light-dark(#dff8f2,#0f3a33);border-radius:4px;padding:0 2px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.blanks{font-size:13px;color:var(--phink);margin:8px 0 0}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--panel);padding:10px 16px;border-radius:12px;font-size:14px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center}
+#toast.on{opacity:1}
+@media print{header .search,nav,.acts,.box.fbox,.filter,#toast{display:none!important}main{display:block;margin:0}body{background:#fff}.panel{border:0}.step{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="toprow"><img src="../hub/logo_white.png" alt="College Vidya"><a href="../">All counsellor tools</a></div>
+  <h1>Follow-up <span>cadences</span></h1>
+  <p>Pick the learner's situation, fill their details once, and send each day's WhatsApp or email in one tap. Every message is a starting point, so make the first line personal.</p>
+  <div class="search"><input id="q" type="search" placeholder="Search situations and messages, e.g. EMI, no-show, review" aria-label="Search situations and messages"></div>
+</div></header>
+
+<main>
+  <nav class="panel" id="nav" aria-label="Learner situations"></nav>
+  <section class="content" id="content" aria-live="polite"></section>
+</main>
+<div id="toast" role="status"></div>
+
+<script src="cadences.js"></script>
+<script>
+{
+const FIELDS = window.CV_FIELDS, CAD = window.CV_CADENCES;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CH = {wa:'WhatsApp', email:'Email', call:'Call'};
+
+// values: advisor ones remembered on this device, learner ones for this tab only
+const V = {};
+try { const a = JSON.parse(localStorage.getItem('cvAdvisor')||'{}'); if (a.adv) V.advisor = a.adv; if (a.phone) V.phone = a.phone; } catch(e) {}
+try { const c = JSON.parse(localStorage.getItem('cvCadence')||'{}'); ['profile','form','feedback'].forEach(k => { if (typeof c[k]==='string') V[k] = c[k]; }); } catch(e) {}
+const LEAD = {num:'', email:''};
+function saveMe(){
+  try { const a = JSON.parse(localStorage.getItem('cvAdvisor')||'{}'); a.adv = V.advisor||''; a.phone = V.phone||''; localStorage.setItem('cvAdvisor', JSON.stringify(a)); } catch(e) {}
+  try { localStorage.setItem('cvCadence', JSON.stringify({profile:V.profile||'', form:V.form||'', feedback:V.feedback||''})); } catch(e) {}
+}
+
+let cur = (location.hash.slice(1) && CAD.find(c => c.id === location.hash.slice(1))) ? location.hash.slice(1) : CAD[0].id;
+let chan = 'all', query = '', meOpen = null;
+document.addEventListener('toggle', e => { if (e.target.id === 'me') meOpen = e.target.open; }, true);
+
+const used = c => { const s = new Set(); c.steps.forEach(st => (st.text+' '+(st.subject||'')).replace(/\{(\w+)\}/g, (_,k) => s.add(k))); return [...s]; };
+const fillText = t => t.replace(/\{(\w+)\}/g, (m,k) => (V[k]||'').trim() ? V[k].trim() : m);
+const blanks = t => [...new Set([...t.matchAll(/\{(\w+)\}/g)].map(m => m[1]).filter(k => !(V[k]||'').trim()))];
+const show = (t, wa) => esc(t).replace(/\{(\w+)\}/g, (m,k) => (V[k]||'').trim() ? `<span class="fill">${esc(V[k].trim())}</span>` : `<span class="ph" title="${esc(FIELDS[k]?.label||k)}">${esc(FIELDS[k]?.label||k)}</span>`)
+  .replace(wa ? /\*([^*\n]+)\*/g : /$^/, '<b>$1</b>');
+
+function matches(c){
+  if (!query) return true;
+  const hay = [c.title,c.when,c.aim,...c.steps.flatMap(s => [s.day,s.goal,s.text,s.subject||''])].join(' ').toLowerCase();
+  return query.split(/\s+/).every(w => hay.includes(w));
+}
+
+function renderNav(){
+  const list = CAD.filter(matches);
+  $('nav').innerHTML = list.length ? list.map(c => `<button class="sit" data-id="${c.id}" aria-current="${c.id===cur}"><b>${esc(c.title)}${c.tag?`<em>${esc(c.tag)}</em>`:''}</b><small>${c.steps.length} steps · ${[...new Set(c.steps.map(s=>CH[s.ch]))].join(', ')}</small></button>`).join('')
+    : `<p class="none">No situation matches "${esc(query)}".</p>`;
+}
+
+function fieldInput(k){
+  return `<label>${esc(FIELDS[k].label)}<input data-k="${k}" value="${esc(V[k]||'')}" autocomplete="off"></label>`;
+}
+
+var renderContent = function(){
+  const c = CAD.find(x => x.id === cur);
+  const keys = used(c);
+  const lead = keys.filter(k => FIELDS[k].who === 'lead');
+  const me = Object.keys(FIELDS).filter(k => FIELDS[k].who === 'me');
+  const hasWa = c.steps.some(s => s.ch==='wa'), hasEm = c.steps.some(s => s.ch==='email');
+  const steps = c.steps.map((s,i) => ({s,i})).filter(({s}) => chan==='all' || s.ch===chan);
+  $('content').innerHTML = `
+  <div class="panel box">
+    <h2>${esc(c.title)}</h2>
+    <p class="when">${esc(c.when)}</p>
+    <p class="aim">Aim: ${esc(c.aim)}</p>
+  </div>
+  <div class="panel box">
+    <details class="rules"><summary>How the team uses these</summary><ul>
+      <li>Call first, then WhatsApp, then email. Each touch adds something new, never the same text again.</li>
+      <li>Stop the cadence the moment they reply, and switch to the situation that fits their reply.</li>
+      <li>Message between 9 AM and 8 PM, and no more than two messages a day.</li>
+      <li>Only use a deadline or offer when it's real. Check fees in the <a href="../hub/">University hub</a> before you send a number.</li>
+      <li>Change the first line to something from your call, like their job or city. It's what shows in their notification.</li>
+      <li>Log every touch in LeadSquared, and set the next task's date from the Day column.</li>
+    </ul></details>
+  </div>
+  <div class="panel box fbox">
+    <div class="fhead"><h3>This learner</h3><button class="btn" id="newLead">New learner</button></div>
+    <div class="fields">
+      <label>Learner WhatsApp number<input data-lead="num" inputmode="tel" placeholder="10 digits" value="${esc(LEAD.num)}" autocomplete="off"></label>
+      ${hasEm?`<label>Learner email<input data-lead="email" type="email" value="${esc(LEAD.email)}" autocomplete="off"></label>`:''}
+      ${lead.map(fieldInput).join('')}
+    </div>
+    <p class="hint">Yellow words are still blank. Learner details stay in this tab only and clear with New learner.</p>
+    <details class="me" id="me"${(meOpen ?? me.some(k => keys.includes(k) && !(V[k]||'').trim())) ? ' open' : ''}><summary>Your details (saved on this device)</summary>
+      <div class="fields">${me.map(fieldInput).join('')}</div>
+      <p class="hint">Your name and number are shared with the Learner handout builder.</p>
+    </details>
+  </div>
+  <div class="filter" role="group" aria-label="Show channel">${['all','wa','email','call'].map(k => `<button class="chip" data-ch="${k}" aria-pressed="${chan===k}">${k==='all'?'All steps':CH[k]}</button>`).join('')}<button class="chip" id="print">Print plan</button></div>
+  <ol class="steps">${steps.map(({s,i}) => {
+    const full = (s.subject?s.subject+' ':'')+s.text, b = blanks(full);
+    return `<li class="panel step ${s.ch}">
+      <div><div class="day">${esc(s.day)}</div><span class="badge ${s.ch}">${CH[s.ch]}</span></div>
+      <div>
+        <p class="goal">${esc(s.goal)}</p>
+        ${s.subject?`<p class="subj"><b>Subject:</b> ${show(s.subject)}</p>`:''}
+        <p class="msg">${show(s.text, s.ch==='wa')}</p>
+        ${s.ch!=='call'?`${b.length?`<p class="blanks">${b.length} blank${b.length>1?'s':''} left: ${b.map(k=>esc(FIELDS[k].label)).join(', ')}</p>`:''}
+        <div class="acts">
+          <button class="btn main" data-copy="${i}">Copy${s.subject?' message':''}</button>
+          ${s.subject?`<button class="btn" data-copysub="${i}">Copy subject</button>`:''}
+          ${s.ch==='wa'?`<a class="btn wa" data-wa="${i}" target="_blank" rel="noopener" href="#">Open in WhatsApp</a>`:''}
+          ${s.ch==='email'?`<a class="btn" data-mail="${i}" href="#">Open in email</a>`:''}
+        </div>`:''}
+      </div></li>`;}).join('') || '<li class="panel box">No steps on this channel in this situation.</li>'}</ol>`;
+};
+
+function links(){
+  const c = CAD.find(x => x.id === cur);
+  document.querySelectorAll('a[data-wa]').forEach(a => { a.href = `https://wa.me/${digits()}?text=${encodeURIComponent(fillText(c.steps[+a.dataset.wa].text))}`; });
+  document.querySelectorAll('a[data-mail]').forEach(a => { const s = c.steps[+a.dataset.mail]; a.href = `mailto:${encodeURIComponent(LEAD.email.trim())}?subject=${encodeURIComponent(fillText(s.subject))}&body=${encodeURIComponent(fillText(s.text))}`; });
+}
+const _rc = renderContent;
+renderContent = function(){ _rc(); links(); };
+function render(){ renderNav(); renderContent(); }
+
+let tt;
+function toast(msg){ const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2600); }
+async function copy(text, what){
+  const b = blanks(text);
+  const out = fillText(text);
+  try { await navigator.clipboard.writeText(out); }
+  catch(e) { const ta = document.createElement('textarea'); ta.value = out; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+  toast(b.length ? `${what} copied, with ${b.length} blank${b.length>1?'s':''} still to fill` : `${what} copied`);
+}
+const digits = () => { const d = LEAD.num.replace(/\D/g,''); return d.length===10 ? '91'+d : d; };
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return;
+  const c = CAD.find(x => x.id === cur);
+  if (t.dataset.id){ cur = t.dataset.id; chan = 'all'; history.replaceState(null,'','#'+cur); render(); window.scrollTo({top:document.querySelector('main').offsetTop-10,behavior:'smooth'}); return; }
+  if (t.dataset.ch){ chan = t.dataset.ch; renderContent(); return; }
+  if (t.id==='print'){ window.print(); return; }
+  if (t.id==='newLead'){ Object.keys(FIELDS).forEach(k => { if (FIELDS[k].who==='lead') delete V[k]; }); LEAD.num = ''; LEAD.email = ''; renderContent(); toast('Cleared for a new learner'); return; }
+  if (t.dataset.copy) return copy(c.steps[+t.dataset.copy].text, 'Message');
+  if (t.dataset.copysub) return copy(c.steps[+t.dataset.copysub].subject, 'Subject');
+});
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[data-wa],a[data-mail]'); if (!a) return;
+  const c = CAD.find(x => x.id === cur), s = c.steps[+(a.dataset.wa ?? a.dataset.mail)];
+  const b = blanks((s.subject||'')+' '+s.text);
+  if (b.length) toast(`Opening with ${b.length} blank${b.length>1?'s':''} still to fill`);
+});
+
+let it;
+document.addEventListener('input', e => {
+  const el = e.target;
+  if (el.id === 'q'){ query = el.value.trim().toLowerCase(); renderNav(); const first = CAD.find(matches); if (first && !matches(CAD.find(x=>x.id===cur))){ cur = first.id; renderContent(); } return; }
+  if (el.dataset.lead){ LEAD[el.dataset.lead] = el.value; links(); return; }
+  const k = el.dataset.k; if (!k) return;
+  V[k] = el.value;
+  if (FIELDS[k].who === 'me') saveMe();
+  // refresh the messages without losing the cursor in this box
+  clearTimeout(it); it = setTimeout(() => {
+    const pos = el.selectionStart, focusK = k;
+    renderContent();
+    const back = document.querySelector(`input[data-k="${focusK}"]`);
+    if (back){ back.focus(); try { back.setSelectionRange(pos,pos); } catch(_) {} }
+  }, 250);
+});
+
+const hot = window.claude && window.claude.hot;
+if (hot) { try { hot.snapshot(() => ({V, LEAD, cur, chan})); } catch(e) {} }
+window.addEventListener('hashchange', () => { const id = location.hash.slice(1); if (CAD.some(c => c.id===id)){ cur = id; render(); } });
+if (hot && hot.ready) hot.ready(d => { if (d && d.V) { Object.assign(V, d.V); Object.assign(LEAD, d.LEAD||{}); if (CAD.some(c => c.id === d.cur)) cur = d.cur; chan = d.chan || 'all'; } render(); });
+else render();
+}
+</script>
+</body>
+</html>
