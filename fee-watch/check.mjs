@@ -181,6 +181,8 @@ export async function run() {
             // Flag only when the same difference shows on two checks in a row,
             // so a one-off glitch on the site doesn't reach you.
             page.state = page.first_seen !== now ? 'changed' : 'maybe_changed';
+            // Remember that this difference was emailed, so it goes out once.
+            if (old && old.diff_key === key && old.alerted_at) page.alerted_at = old.alerted_at;
           } else {
             page.state = amounts.length ? 'same' : 'no_fees_found';
           }
@@ -212,9 +214,47 @@ export async function run() {
     result.universities.push(uni);
   }
 
+  // Changes that turned red today and haven't been emailed yet
+  result.new_alerts = [];
+  for (const u of result.universities) {
+    if (u.checked_at !== now) continue;
+    for (const p of u.pages) {
+      if (p.state === 'changed' && !p.alerted_at) {
+        p.alerted_at = now;
+        result.new_alerts.push({ uni: u, page: p });
+      }
+    }
+  }
+  result.open_changes = result.universities.reduce((n, u) => n + u.pages.filter((p) => p.state === 'changed').length, 0);
+  const alerts = result.new_alerts;
+  delete result.new_alerts;
+
   await writeFile(FILES.baseline, JSON.stringify(baseline, null, 1) + '\n');
   await writeFile(FILES.status, JSON.stringify(result, null, 1) + '\n');
+  result.new_alerts = alerts;
   return result;
+}
+
+// The text of the alert, posted as a GitHub issue or comment so GitHub emails
+// it. Only our own words and the hub's labels go in: nothing copied from the
+// university pages except the amounts.
+export function alertText(result, repo = '', owner = '') {
+  const inr = (n) => '₹' + Number(n).toLocaleString('en-IN');
+  const [o, r] = String(repo).split('/');
+  const site = o && r ? `https://${o.toLowerCase()}.github.io/${r}/fee-watch/` : 'fee-watch/index.html';
+  const actions = o && r ? `https://github.com/${o}/${r}/actions/workflows/fee-watch.yml` : 'the Actions tab';
+  const lines = [];
+  if (owner) lines.push('@' + owner, '');
+  lines.push(`The fee check found ${result.new_alerts.length} official page(s) whose amounts changed on two checks in a row (${result.checked_at.slice(0, 10)}).`, '');
+  const hubLabel = (u, a) => (u.hub_fees && u.hub_fees[String(a)]) ? ' (hub: ' + u.hub_fees[String(a)].join('; ') + ')' : '';
+  for (const { uni, page } of result.new_alerts) {
+    lines.push(`**${uni.name}**, [${page.label}](${page.url}) (id: \`${uni.id}\`)`);
+    if (page.added.length) lines.push('- New on the page: ' + page.added.map((a) => inr(a) + hubLabel(uni, a)).join(', '));
+    if (page.removed.length) lines.push('- No longer on the page: ' + page.removed.map((a) => inr(a) + hubLabel(uni, a)).join(', '));
+    lines.push('');
+  }
+  lines.push(`What to do: open the page, check the fee, and update the University hub if it really changed. Then confirm it: [Run the Fee check workflow](${actions}) with the university id, or \`all\`. Every page and the text around each amount: ${site}`);
+  return lines.join('\n');
 }
 
 export function summary(result) {
@@ -237,4 +277,10 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const text = summary(result);
   console.log(text);
   if (process.env.GITHUB_STEP_SUMMARY) await writeFile(process.env.GITHUB_STEP_SUMMARY, text + '\n', { flag: 'a' });
+  if (process.env.ALERT_FILE && result.new_alerts.length) {
+    await writeFile(process.env.ALERT_FILE, alertText(result, process.env.GITHUB_REPOSITORY, process.env.ALERT_OWNER) + '\n');
+  }
+  if (process.env.GITHUB_OUTPUT) {
+    await writeFile(process.env.GITHUB_OUTPUT, `new_alerts=${result.new_alerts.length}\nopen_changes=${result.open_changes}\n`, { flag: 'a' });
+  }
 }

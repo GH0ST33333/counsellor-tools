@@ -64,6 +64,7 @@ main{max-width:1100px;margin:0 auto;padding:22px max(4vw,14px) 60px}
       <li><b>Amber, seen once:</b> a difference showed today only. It turns red tomorrow if it stays, or clears if it was a glitch.</li>
       <li><b>Amber, check by hand:</b> the page couldn't be read, or it showed no fee amounts (often a page that loads its fees later, or a new layout).</li>
       <li><b>Green:</b> the amounts match what you confirmed.</li>
+      <li><b>Email:</b> when a page turns red, GitHub emails you through the issue "Fee changes to confirm" on the repo. Each change is sent once, and the issue closes by itself once you confirm.</li>
       <li><b>To confirm:</b> on GitHub open <a id="runlink" href="https://github.com/GH0ST33333/counsellor-tools/actions/workflows/fee-watch.yml" rel="noopener">Actions, Fee check</a>, press <b>Run workflow</b> and type the university id shown on its card (or <b>all</b>). Today's amounts then become the confirmed ones.</li>
     </ol>
   </details>
@@ -110,6 +111,7 @@ function render(status){
       let meta = 'Read ' + when(p.last_read_at) + ' · confirmed ' + when(p.baseline_confirmed_at);
       if (p.amounts) meta += ' · ' + p.amounts.length + ' amounts on the page';
       if (p.first_seen && (p.state === 'changed' || p.state === 'maybe_changed')) meta += ' · difference first seen ' + when(p.first_seen);
+      if (p.alerted_at) meta += ' · emailed ' + when(p.alerted_at);
       if (p.error) meta += ' · ' + p.error;
       row.append(el('div', 'meta', meta));
       if (p.added || p.removed){

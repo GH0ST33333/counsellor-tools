@@ -7,6 +7,11 @@ name: Fee check
 # To confirm a change: Actions > Fee check > Run workflow, and type the
 # university id (for example amity-university), several ids with commas,
 # or "all". That marks today's amounts as the right ones.
+#
+# Email alert: when a page's amounts change on two checks in a row, the
+# workflow opens (or comments on) the issue "Fee changes to confirm" and
+# mentions the repo owner, so GitHub emails them. Each change is sent once.
+# The issue closes by itself once every change is confirmed.
 
 on:
   schedule:
@@ -26,6 +31,7 @@ on:
 
 permissions:
   contents: write
+  issues: write     # for the email alert (an issue on this repo)
 
 concurrency:
   group: fee-watch
@@ -43,9 +49,31 @@ jobs:
       - name: Test the amount reader
         run: node fee-watch/check.test.mjs
       - name: Check the official pages
+        id: check
         env:
           ACCEPT: ${{ github.event.inputs.accept }}
+          ALERT_FILE: ${{ runner.temp }}/fee-alert.md
+          ALERT_OWNER: ${{ github.repository_owner }}
         run: node fee-watch/check.mjs --accept "$ACCEPT"
+      - name: Email alert through a GitHub issue
+        if: steps.check.outputs.new_alerts != '0' || steps.check.outputs.open_changes == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NEW: ${{ steps.check.outputs.new_alerts }}
+          OPEN: ${{ steps.check.outputs.open_changes }}
+          ALERT_FILE: ${{ runner.temp }}/fee-alert.md
+        run: |
+          TITLE="Fee changes to confirm"
+          NUM=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "\"$TITLE\" in:title" --json number,title --jq "map(select(.title == \"$TITLE\")) | .[0].number // empty")
+          if [ "$NEW" != "0" ] && [ -f "$ALERT_FILE" ]; then
+            if [ -n "$NUM" ]; then
+              gh issue comment "$NUM" --repo "$GITHUB_REPOSITORY" --body-file "$ALERT_FILE"
+            else
+              gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body-file "$ALERT_FILE"
+            fi
+          elif [ "$OPEN" = "0" ] && [ -n "$NUM" ]; then
+            gh issue close "$NUM" --repo "$GITHUB_REPOSITORY" --comment "Every flagged fee is confirmed now, so this alert is closed. A new change opens a new one."
+          fi
       - name: Save the result
         run: |
           git config user.name "fee-check bot"
