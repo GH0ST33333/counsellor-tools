@@ -15,15 +15,15 @@
 (function () {
   'use strict';
   var GATE = {
-    // team: { salt: '...', hash: '...' },
-    // manager: { salt: '...', hash: '...' }
+    team: { salt: '6549f5e8edf0aa92c196f71759152ca6', hash: '6ecaba680f8cf1d4e522159348ed284de1e0082c382a3a50506855496513693c' }
+    // manager: { salt: '...', hash: '...' }   (with none, manager pages ask for the team password)
   };
   var ITER = 250000, DAYS = 30;
   var me = document.currentScript;
   var level = (me && me.getAttribute('data-gate')) || 'team';
-  var cfg = GATE[level];
+  var cfg = GATE[level] || (level === 'manager' ? GATE.team : null);
   if (!cfg || !window.crypto || !crypto.subtle) return;
-  var KEY = 'cvGate_' + level;
+  var KEY = 'cvGate_' + (GATE[level] ? level : 'team');
   try {
     var saved = JSON.parse(localStorage.getItem(KEY) || 'null');
     if (saved && saved.h === cfg.hash && saved.until > Date.now()) return;
