@@ -1,0 +1,95 @@
+/* Scholarship offer pages: fixed A4 at 794 x 1123, plain colours for html2canvas */
+.page{box-sizing:border-box;width:794px;height:1123px;position:relative;overflow:hidden;background:#fff;color:#0e1a3a;font:15px/1.5 Montserrat,Arial,sans-serif;padding:0}
+.page *{box-sizing:border-box}
+.page .lab{display:block;font:600 10.5px/1.3 Montserrat,Arial,sans-serif;letter-spacing:1.4px;color:#55607d}
+.page .kick{font:700 12.5px/1 Montserrat,Arial,sans-serif;letter-spacing:2px;color:#1044E9;margin:0 0 8px}
+.page .kick.sm{font-size:11px;letter-spacing:1.6px;margin:14px 0 7px}
+.page .foot{position:absolute;left:60px;right:60px;bottom:28px;display:flex;justify-content:space-between;font-size:11.5px;color:#8792b0;letter-spacing:1.5px}
+.page img.logo{height:44px;width:auto;display:block}
+/* page 1 */
+.p1 .band{height:118px;background:#1044E9;padding:34px 60px;display:flex;justify-content:space-between;align-items:center}
+.p1 .band img.logo{height:50px}
+.meta{text-align:right;display:grid;gap:2px}
+.meta b{font:800 13px/1.2 Montserrat,Arial,sans-serif;letter-spacing:2.4px;color:#16DDB6}
+.meta span{font-size:12px;color:#dbe4ff;letter-spacing:.6px}
+.p1 .hello{padding:34px 60px 0}
+.p1 .kick{color:#55607d;font-size:11px;letter-spacing:2px;margin:0}
+.p1 .who{font:700 22px/1.25 Montserrat,Arial,sans-serif;color:#0e1a3a;margin:4px 0 14px;overflow-wrap:anywhere}
+.p1 h1{margin:0;font:italic 600 46px/1.08 "Playfair Display",Georgia,serif;color:#0e1a3a}
+.p1 h1 em{color:#1044E9}
+.p1 .lead{margin:12px 0 0;font-size:16.5px;color:#3a4566;max-width:640px}
+.p1 .lead b{color:#0e1a3a}
+.art{margin:22px 60px 0;height:230px;border-radius:20px;overflow:hidden;position:relative;background:#eef3ff}
+.art img{width:100%;height:100%;object-fit:cover;display:block}
+.art.blank{background:linear-gradient(135deg,#eaf0ff 0%,#f5f8ff 55%,#e6fbf6 100%);border:1px solid #dce4fb}
+.art .ring{position:absolute;border-radius:50%;border:2px solid #d3defd}
+.art .r1{width:340px;height:340px;right:-90px;top:-120px}
+.art .r2{width:200px;height:200px;right:60px;bottom:-110px;border-color:#c5f3e8}
+.art .artname{position:absolute;left:34px;bottom:62px;right:200px;font:italic 700 44px/1.05 "Playfair Display",Georgia,serif;color:#1044E9;overflow-wrap:anywhere}
+.art .artprog{position:absolute;left:36px;bottom:30px;font:600 14px/1.3 Montserrat,Arial,sans-serif;color:#3a4566;letter-spacing:.4px}
+.save{margin:22px 60px 0;border:1.5px solid #1044E9;border-radius:20px;overflow:hidden}
+.sv1{background:#1044E9;color:#fff;padding:18px 26px;display:flex;align-items:center;gap:16px}
+.sv1 .lab{color:#b9c9ff;flex:1 1 auto}
+.sv1 strong{font:800 36px/1 Montserrat,Arial,sans-serif;letter-spacing:-.5px}
+.sv1 .pct{background:#16DDB6;color:#06322c;font:800 13px/1 Montserrat,Arial,sans-serif;letter-spacing:1px;padding:8px 12px;border-radius:999px}
+.sv2{display:flex;align-items:flex-end;gap:18px;padding:18px 26px}
+.sv2>div{flex:0 0 auto}
+.sv2 s{font:600 22px/1.2 Montserrat,Arial,sans-serif;color:#8792b0}
+.sv2 b{font:800 30px/1.1 Montserrat,Arial,sans-serif;color:#0e1a3a}
+.sv2 .arrow{font:700 26px/1.2 Montserrat,Arial,sans-serif;color:#16DDB6;padding-bottom:2px}
+.sv2 .ps{margin-left:auto;text-align:right;border-left:2px solid #e4e9fb;padding-left:20px}
+.sv2 .ps b{font-size:22px;color:#1044E9}
+.sv2 .ps small{display:block;font-size:12px;color:#55607d;font-weight:600}
+.low{background:#e6fbf6;color:#06322c;font-size:14.5px;font-weight:600;padding:11px 26px}
+.low b{font-weight:800}
+.valid{margin:18px 60px 0;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.valid span{font:700 11px/1 Montserrat,Arial,sans-serif;letter-spacing:2px;color:#55607d}
+.valid b{font:italic 700 22px/1.2 "Playfair Display",Georgia,serif;color:#1044E9}
+.valid i{font-style:normal;font-size:12.5px;color:#55607d;flex-basis:100%}
+/* page 2 */
+.p2{padding:44px 60px 60px}
+.p2 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.p2 .top .meta span{color:#55607d}
+.p2 .top .meta b{color:#1044E9}
+.p2 h2{font:italic 700 28px/1.15 "Playfair Display",Georgia,serif;color:#0e1a3a;margin:0 0 12px}
+.p2 h2 em{color:#4F74EE;font-weight:600}
+table.fee{width:100%;border-collapse:separate;border-spacing:0;border:1px solid #d6ddef;border-radius:14px;overflow:hidden;font-size:14px}
+table.fee td{padding:6px 16px;border-bottom:1px solid #e9edf8;vertical-align:top}
+table.fee tr:last-child td{border-bottom:0}
+table.fee td:last-child{text-align:right;font-weight:700;white-space:nowrap;width:30%}
+table.fee small{display:block;font-size:11.5px;color:#55607d;font-weight:500;margin-top:1px}
+table.fee tr.minus td:last-child{color:#0b8f73}
+table.fee tr.tot td{background:#f3f6ff;font-weight:800;color:#0e1a3a;font-size:15px}
+table.fee tr.tot td:last-child{color:#1044E9;font-size:17px}
+table.fee tr.low2 td{background:#e6fbf6}
+table.fee tr.low2 td:last-child{color:#06604f}
+.p2 .fn{font-size:11.5px;color:#55607d;margin:6px 0 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.plans{display:grid;gap:8px}
+.plans>div{border:1px solid #d6ddef;border-radius:12px;padding:7px 12px;display:flex;justify-content:space-between;gap:10px;font-size:13.5px}
+.plans>div span{color:#3a4566;text-align:right}
+.plans>div.hi{border-color:#16DDB6;background:#f0fcf9}
+.admin{display:grid;gap:6px}
+.admin>div{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:#3a4566;border-bottom:1px dashed #d6ddef;padding-bottom:5px}
+.admin b{color:#0e1a3a}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.steps li{position:relative;padding-left:38px;font-size:13px;color:#3a4566;line-height:1.4}
+.steps li i{position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:#1044E9;color:#fff;font:normal 700 13px/26px Montserrat,Arial,sans-serif;text-align:center}
+.steps b{display:block;color:#0e1a3a;font-size:13.5px}
+.ticks{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.ticks li{position:relative;padding-left:22px;font-size:13px;color:#3a4566;line-height:1.4}
+.ticks li i{position:absolute;left:3px;top:6px;width:8px;height:8px;border-radius:50%;background:#16DDB6}
+.advisor{margin-top:16px;background:#1044E9;color:#fff;border-radius:16px;padding:16px 22px;display:flex;flex-wrap:wrap;gap:12px 26px;align-items:flex-end}
+.advisor .lab{color:#b9c9ff}
+.advisor b{display:block;font-size:16px}
+.advisor small{display:block;font-size:12px;color:#dbe4ff}
+.advisor .sig{margin-left:auto;font:italic 600 18px/1.2 "Playfair Display",Georgia,serif;color:#16DDB6}
+.fine{font-size:10px;line-height:1.4;color:#8792b0;margin:10px 0 0}
+
+.chips{margin:14px 60px 0;display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border:1px solid #d6ddef;border-radius:999px;padding:5px 12px;font-size:12.5px;color:#3a4566;background:#f6f8fe}
+.chips b{color:#0e1a3a}
+.cvrow{position:absolute;left:60px;right:60px;bottom:64px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.cvrow>div{border-top:3px solid #16DDB6;padding-top:9px}
+.cvrow b{display:block;font-size:13.5px;color:#0e1a3a}
+.cvrow span{display:block;font-size:12px;color:#55607d;line-height:1.4}

@@ -1,0 +1,1543 @@
+{
+ "updated": "2026-12-29",
+ "universities": [
+  {
+   "n": "Amity University",
+   "short": "Amity Online",
+   "checked": "2026-12-29",
+   "verified": true,
+   "perks": [
+    "Live and recorded classes, with exams online from home",
+    "Zero-cost EMI over 24 months",
+    "Career support with mock interviews and hiring partners"
+   ],
+   "site": "https://amityonline.com/",
+   "src": "amityonline.com programme and scholarship pages, checked 29 Dec 2026. Amity allows only one scholarship or offer at a time. The 30% early bird is on the first semester fee only and ends 31 Dec 2026.",
+   "offerOnly": true,
+   "admin": [
+    {
+     "l": "Registration fee",
+     "v": 1100,
+     "check": true
+    },
+    {
+     "l": "Seat booking amount (optional)",
+     "v": 5000,
+     "check": true
+    }
+   ],
+   "schemes": [
+    {
+     "id": "eb",
+     "l": "Early Bird Scholarship",
+     "pct": 30,
+     "sem1": true,
+     "on": true,
+     "till": "2026-12-31",
+     "who": "On the first semester fee"
+    },
+    {
+     "id": "mt",
+     "l": "Merit Scholarship",
+     "pct": 20,
+     "who": "85% or more in the last qualification"
+    },
+    {
+     "id": "df",
+     "l": "Defence Scholarship",
+     "pct": 20,
+     "who": "At least 2 years of service, with ID"
+    },
+    {
+     "id": "al",
+     "l": "Alumni Scholarship",
+     "pct": 20,
+     "who": "Amity University graduates"
+    },
+    {
+     "id": "dv",
+     "l": "Divyaang Scholarship",
+     "pct": 20,
+     "who": "Disability of 40% or more, with certificate"
+    },
+    {
+     "id": "fm",
+     "l": "Family Benefit",
+     "pct": 20,
+     "sem1": true,
+     "who": "Family of Amity Online learners or alumni, up to 20% of the first semester fee"
+    },
+    {
+     "id": "sp",
+     "l": "CHAMPS Sports Scholarship",
+     "pct": 30,
+     "who": "State, national or international level, 30% to 100%"
+    }
+   ],
+   "pay": [
+    {
+     "l": "One-time full payment",
+     "pct": 8
+    },
+    {
+     "l": "Annual payment",
+     "pct": 5
+    }
+   ],
+   "progs": [
+    {
+     "p": "Online MBA (all single specialisations)",
+     "sems": 4,
+     "list": 225000,
+     "semFee": 56300,
+     "pay": [
+      {
+       "l": "One-time full payment",
+       "pct": 8
+      },
+      {
+       "l": "Annual payment",
+       "pct": 5
+      }
+     ]
+    },
+    {
+     "p": "Online MBA Dual Specialisation",
+     "sems": 4,
+     "list": 329000,
+     "semFee": 82300,
+     "pay": [
+      {
+       "l": "One-time full payment",
+       "pct": 8
+      },
+      {
+       "l": "Annual payment",
+       "pct": 5
+      }
+     ]
+    },
+    {
+     "p": "Online MBA International Finance (ACCA)",
+     "sems": 4,
+     "list": 329000,
+     "semFee": 82300,
+     "pay": [
+      {
+       "l": "One-time full payment",
+       "pct": 8
+      },
+      {
+       "l": "Annual payment",
+       "pct": 5
+      }
+     ]
+    },
+    {
+     "p": "Online MBA Hospital & Healthcare (Apollo)",
+     "sems": 4,
+     "list": 329000,
+     "semFee": 82300,
+     "pay": [
+      {
+       "l": "One-time full payment",
+       "pct": 8
+      },
+      {
+       "l": "Annual payment",
+       "pct": 5
+      }
+     ]
+    },
+    {
+     "p": "Online MCA",
+     "sems": 4,
+     "list": 199000,
+     "semFee": 49800,
+     "pay": [
+      {
+       "l": "One-time full payment",
+       "pct": 8
+      },
+      {
+       "l": "Annual payment",
+       "pct": 5
+      }
+     ]
+    },
+    {
+     "p": "Online MCA FinTech & AI (Paytm)",
+     "sems": 4,
+     "list": 275000,
+     "semFee": 68800,
+     "pay": [
+      {
+       "l": "One-time full payment",
+       "pct": 8
+      },
+      {
+       "l": "Annual payment",
+       "pct": 5
+      }
+     ]
+    },
+    {
+     "p": "Online MCA Cyber Security",
+     "sems": 4,
+     "list": 275000,
+     "semFee": 68800,
+     "pay": [
+      {
+       "l": "One-time full payment",
+       "pct": 8
+      },
+      {
+       "l": "Annual payment",
+       "pct": 5
+      }
+     ]
+    },
+    {
+     "p": "Online M.Sc Data Science",
+     "sems": 4,
+     "list": 275000,
+     "semFee": 68800,
+     "pay": [
+      {
+       "l": "One-time full payment",
+       "pct": 8
+      },
+      {
+       "l": "Annual payment",
+       "pct": 5
+      }
+     ]
+    },
+    {
+     "p": "Online M.Com",
+     "sems": 4,
+     "list": 150000,
+     "semFee": 37500,
+     "pay": [
+      {
+       "l": "One-time full payment",
+       "pct": 8
+      },
+      {
+       "l": "Annual payment",
+       "pct": 5
+      }
+     ]
+    },
+    {
+     "p": "Online MA Journalism & Mass Communication",
+     "sems": 4,
+     "list": 190000,
+     "semFee": 47500,
+     "pay": [
+      {
+       "l": "One-time full payment",
+       "pct": 8
+      },
+      {
+       "l": "Annual payment",
+       "pct": 5
+      }
+     ]
+    },
+    {
+     "p": "Online MA Public Policy & Governance",
+     "sems": 4,
+     "list": 150000,
+     "semFee": 37500,
+     "pay": [
+      {
+       "l": "One-time full payment",
+       "pct": 8
+      },
+      {
+       "l": "Annual payment",
+       "pct": 5
+      }
+     ]
+    },
+    {
+     "p": "Online BBA",
+     "sems": 6,
+     "list": 199000,
+     "semFee": 33200,
+     "pay": [
+      {
+       "l": "One-time full payment",
+       "pct": 12
+      },
+      {
+       "l": "Annual payment",
+       "pct": 5
+      }
+     ]
+    },
+    {
+     "p": "Online BBA Data Analytics",
+     "sems": 6,
+     "list": 250000,
+     "semFee": 41700,
+     "pay": [
+      {
+       "l": "One-time full payment",
+       "pct": 12
+      },
+      {
+       "l": "Annual payment",
+       "pct": 5
+      }
+     ]
+    },
+    {
+     "p": "Online BCA",
+     "sems": 6,
+     "list": 175000,
+     "semFee": 29200,
+     "pay": [
+      {
+       "l": "One-time full payment",
+       "pct": 12
+      },
+      {
+       "l": "Annual payment",
+       "pct": 5
+      }
+     ]
+    },
+    {
+     "p": "Online BCA FinTech & AI (Paytm)",
+     "sems": 6,
+     "list": 275000,
+     "semFee": 45900,
+     "pay": [
+      {
+       "l": "One-time full payment",
+       "pct": 12
+      },
+      {
+       "l": "Annual payment",
+       "pct": 5
+      }
+     ]
+    },
+    {
+     "p": "Online B.Com",
+     "sems": 6,
+     "list": 115000,
+     "semFee": 19200,
+     "pay": [
+      {
+       "l": "One-time full payment",
+       "pct": 12
+      },
+      {
+       "l": "Annual payment",
+       "pct": 5
+      }
+     ]
+    },
+    {
+     "p": "Online B.Com Honours",
+     "sems": 6,
+     "list": 175000,
+     "semFee": 29200,
+     "pay": [
+      {
+       "l": "One-time full payment",
+       "pct": 12
+      },
+      {
+       "l": "Annual payment",
+       "pct": 5
+      }
+     ]
+    },
+    {
+     "p": "Online BA",
+     "sems": 6,
+     "list": 115000,
+     "semFee": 19200,
+     "pay": [
+      {
+       "l": "One-time full payment",
+       "pct": 12
+      },
+      {
+       "l": "Annual payment",
+       "pct": 5
+      }
+     ]
+    },
+    {
+     "p": "Online BA Journalism & Mass Communication",
+     "sems": 6,
+     "list": 190000,
+     "semFee": 31700,
+     "pay": [
+      {
+       "l": "One-time full payment",
+       "pct": 12
+      },
+      {
+       "l": "Annual payment",
+       "pct": 5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": "Lovely Professional University",
+   "short": "LPU Online",
+   "site": "https://www.lpuonline.com/",
+   "checked": "2026-12-28",
+   "verified": true,
+   "src": "lpuonline.com programme pages, checked 28 Dec 2026. Per-semester fee includes a Rs 2,000 exam fee, which the grant does not cover.",
+   "admin": [
+    {
+     "l": "Registration fee, one time, non-refundable",
+     "v": 1000
+    }
+   ],
+   "schemes": [
+    {
+     "id": "sg",
+     "l": "LPU Student Grant",
+     "pct": 20,
+     "on": true,
+     "main": true,
+     "who": "All learners from India and SAARC countries"
+    },
+    {
+     "id": "al",
+     "l": "LPU Alumni fee waiver",
+     "pct": 10,
+     "who": "LPU alumni, after document check. Not with No-Cost EMI",
+     "noEmi": true,
+     "check": true
+    },
+    {
+     "id": "jj",
+     "l": "Jai Jawan Scholarship",
+     "pct": 100,
+     "who": "Serving armed forces, paramilitary and SPG personnel",
+     "excl": true
+    }
+   ],
+   "pay": [
+    {
+     "l": "No-Cost EMI",
+     "pct": 0
+    }
+   ],
+   "progs": [
+    {
+     "p": "Online MBA",
+     "sems": 4,
+     "list": 200000,
+     "pct": 20,
+     "exam": 2000
+    },
+    {
+     "p": "Online MCA",
+     "sems": 4,
+     "list": 160000,
+     "pct": 20,
+     "exam": 2000
+    },
+    {
+     "p": "Online M.Sc Data Science",
+     "sems": 4,
+     "list": 160000,
+     "pct": 20,
+     "exam": 2000
+    },
+    {
+     "p": "Online M.Com",
+     "sems": 4,
+     "list": 100000,
+     "pct": 20,
+     "exam": 2000
+    },
+    {
+     "p": "Online M.Sc Mathematics",
+     "sems": 4,
+     "list": 100000,
+     "pct": 20,
+     "exam": 2000
+    },
+    {
+     "p": "Online MA English",
+     "sems": 4,
+     "list": 80000,
+     "pct": 20,
+     "exam": 2000
+    },
+    {
+     "p": "Online BBA",
+     "sems": 6,
+     "list": 150000,
+     "pct": 20,
+     "exam": 2000
+    },
+    {
+     "p": "Online BCA",
+     "sems": 6,
+     "list": 150000,
+     "pct": 20,
+     "exam": 2000
+    },
+    {
+     "p": "Online BA",
+     "sems": 6,
+     "list": 120000,
+     "pct": 20,
+     "exam": 2000
+    }
+   ],
+   "perks": [
+    "Study on the LPU Online app, on phone or laptop",
+    "No-Cost EMI on the semester fee",
+    "Up to 3 interview attempts, then a free Professional Enhancement Programme"
+   ]
+  },
+  {
+   "n": "Chandigarh University",
+   "short": "CU Online",
+   "site": "https://www.onlinecu.in/",
+   "checked": "2026-12-28",
+   "verified": true,
+   "src": "onlinecu.in programme pages, checked 28 Dec 2026. cuonlineedu.in shows different figures.",
+   "admin": [
+    {
+     "l": "Seat booking amount, adjusted in your first fee",
+     "v": 10000
+    },
+    {
+     "l": "Registration fee, one time, non-refundable",
+     "v": 1000
+    }
+   ],
+   "schemes": [
+    {
+     "id": "eb",
+     "l": "Early Bird Scholarship",
+     "pct": 25,
+     "on": true,
+     "main": true,
+     "who": "New learners in this intake"
+    },
+    {
+     "id": "jj",
+     "l": "Jai Jawan Defence Scholarship",
+     "pct": 10,
+     "who": "Defence personnel and their families",
+     "check": true
+    }
+   ],
+   "pay": [],
+   "progs": [
+    {
+     "p": "Online MBA (all specialisations)",
+     "sems": 4,
+     "list": 233500,
+     "pct": 25
+    },
+    {
+     "p": "Online MBA FinTech (Grant Thornton)",
+     "sems": 4,
+     "list": 232000,
+     "pct": 20
+    },
+    {
+     "p": "Online MCA",
+     "sems": 4,
+     "list": 175000,
+     "pct": 25
+    },
+    {
+     "p": "Online MCA Microsoft",
+     "sems": 4,
+     "list": 175000,
+     "pct": 10
+    },
+    {
+     "p": "Online M.Sc Data Science",
+     "sems": 4,
+     "list": 170000,
+     "pct": 25
+    },
+    {
+     "p": "Online MA JMC",
+     "sems": 4,
+     "list": 153000,
+     "pct": 25
+    },
+    {
+     "p": "Online MA English",
+     "sems": 4,
+     "list": 105000,
+     "pct": 25
+    },
+    {
+     "p": "Online MA Economics",
+     "sems": 4,
+     "list": 105000,
+     "pct": 25
+    },
+    {
+     "p": "Online M.Sc Mathematics",
+     "sems": 4,
+     "list": 106000,
+     "pct": 25
+    },
+    {
+     "p": "Online BBA (all specialisations)",
+     "sems": 6,
+     "list": 184998,
+     "pct": 25
+    },
+    {
+     "p": "Online BBA FinTech (Grant Thornton)",
+     "sems": 6,
+     "list": 215000,
+     "pct": 20
+    },
+    {
+     "p": "Online BBA Business Analytics",
+     "sems": 6,
+     "list": 190000,
+     "pct": 13
+    },
+    {
+     "p": "Online BCA (all specialisations)",
+     "sems": 6,
+     "list": 186000,
+     "pct": 25
+    },
+    {
+     "p": "Online BA JMC",
+     "sems": 6,
+     "list": 184002,
+     "pct": 25
+    },
+    {
+     "p": "Online BA",
+     "sems": 6,
+     "list": 175000,
+     "pct": 25
+    }
+   ],
+   "perks": [
+    "Live and recorded classes on CU-VERSE, CU's own learning app",
+    "Online exams from home, in June and December",
+    "Capstone projects with live industry briefs",
+    "Industry partners in selected programmes: PwC, PMI, Grant Thornton, Microsoft"
+   ]
+  },
+  {
+   "n": "Uttaranchal University",
+   "short": "Uttaranchal University Online",
+   "checked": "2026-12-29",
+   "verified": true,
+   "perks": [
+    "Exam fee of ₹2,500 a semester is already in the fee",
+    "No-Cost EMI available"
+   ],
+   "site": "https://www.onlineuu.in/",
+   "src": "onlineuu.in programme pages, checked 29 Dec 2026. The early bird has no end date on the site, only \"limited time\". Your sheet's Rs 5,000 seat booking amount is not on the site.",
+   "admin": [
+    {
+     "l": "Seat booking amount",
+     "v": 5000,
+     "check": true
+    }
+   ],
+   "schemes": [
+    {
+     "id": "eb",
+     "l": "Early Bird Scholarship",
+     "pct": 30,
+     "on": true,
+     "main": true,
+     "who": "New learners, January 2027 session"
+    }
+   ],
+   "pay": [],
+   "progs": [
+    {
+     "p": "Online MBA (all specialisations)",
+     "sems": 4,
+     "list": 148000,
+     "pct": 30,
+     "pay": [
+      {
+       "l": "One-time full payment",
+       "amt": 4000
+      },
+      {
+       "l": "Annual payment",
+       "amt": 4000
+      }
+     ]
+    },
+    {
+     "p": "Online MCA",
+     "sems": 4,
+     "list": 120000,
+     "pct": 15,
+     "pay": [
+      {
+       "l": "One-time full payment",
+       "amt": 4000
+      },
+      {
+       "l": "Annual payment",
+       "amt": 4000
+      }
+     ]
+    },
+    {
+     "p": "Online BBA",
+     "sems": 6,
+     "list": 120000,
+     "pct": 10,
+     "pay": [
+      {
+       "l": "One-time full payment",
+       "amt": 6000
+      },
+      {
+       "l": "Annual payment",
+       "amt": 6000
+      }
+     ]
+    },
+    {
+     "p": "Online BCA",
+     "sems": 6,
+     "list": 120000,
+     "pct": 10,
+     "pay": [
+      {
+       "l": "One-time full payment",
+       "amt": 6000
+      },
+      {
+       "l": "Annual payment",
+       "amt": 6000
+      }
+     ]
+    },
+    {
+     "p": "Online BA",
+     "sems": 6,
+     "list": 75000,
+     "pct": 10,
+     "pay": [
+      {
+       "l": "One-time full payment",
+       "amt": 6000
+      },
+      {
+       "l": "Annual payment",
+       "amt": 6000
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": "Alliance University",
+   "short": "Alliance Online",
+   "checked": "2026-12-29",
+   "verified": true,
+   "perks": [
+    "Fee includes all taxes",
+    "No-Cost EMI: 20 months for MBA, 24 months for BBA and B.Com"
+   ],
+   "site": "https://allianceonline.edu.in/",
+   "src": "allianceonline.edu.in programme pages, checked 29 Dec 2026. The site lists no scholarship at all, so every one below is from your sheet and needs Alliance's written yes. Registration is Rs 1,000 on the site; your sheet says Rs 5,000.",
+   "admin": [
+    {
+     "l": "Registration fee, one time",
+     "v": 1000
+    }
+   ],
+   "schemes": [
+    {
+     "l": "Merit Scholarship",
+     "pct": 40,
+     "check": true,
+     "who": "95% marks or more. 35% for 93% marks",
+     "id": "s0"
+    },
+    {
+     "l": "Alumni Scholarship",
+     "pct": 10,
+     "check": true,
+     "who": "Alliance alumni",
+     "id": "s1"
+    },
+    {
+     "l": "Sports Scholarship",
+     "pct": 7.5,
+     "check": true,
+     "who": "Sports achievers",
+     "id": "s2"
+    },
+    {
+     "l": "Defence Scholarship",
+     "pct": 5,
+     "check": true,
+     "who": "Defence personnel and families",
+     "id": "s3"
+    },
+    {
+     "l": "Women's Scholarship",
+     "pct": 5,
+     "check": true,
+     "who": "Women learners",
+     "id": "s4"
+    }
+   ],
+   "pay": [],
+   "progs": [
+    {
+     "p": "Online MBA (all specialisations)",
+     "sems": 4,
+     "list": 174000
+    },
+    {
+     "p": "Online BBA (all specialisations)",
+     "sems": 6,
+     "list": 139000
+    },
+    {
+     "p": "Online B.Com",
+     "sems": 6,
+     "list": 89000
+    },
+    {
+     "p": "Online B.Com Honours (4 years)",
+     "sems": 8,
+     "list": 118666
+    }
+   ]
+  },
+  {
+   "n": "DY Patil Pune",
+   "short": "DY Patil Online, Pune",
+   "checked": "2026-12-29",
+   "verified": true,
+   "perks": [
+    "Proctored online term-end exams",
+    "Semester-wise payment and No-Cost EMI available"
+   ],
+   "site": "https://www.dypatilonline.com/",
+   "src": "dypatilonline.com programme pages, checked 29 Dec 2026. The scholarship needs the full fee in one or two payments within 15 days. Your sheet's Rs 5,000 seat booking amount and defence discount are not on the site.",
+   "admin": [
+    {
+     "l": "Seat booking amount",
+     "v": 5000,
+     "check": true
+    }
+   ],
+   "schemes": [
+    {
+     "id": "fp",
+     "l": "Full Fee Scholarship",
+     "kind": "amt",
+     "on": true,
+     "main": true,
+     "full": true,
+     "who": "Full fee paid in one or two payments within 15 days"
+    },
+    {
+     "id": "md",
+     "l": "Merit or Defence discount",
+     "check": true,
+     "who": "Set by the university"
+    }
+   ],
+   "pay": [],
+   "progs": [
+    {
+     "p": "Online MBA (all specialisations)",
+     "sems": 4,
+     "list": 189400,
+     "amt": 10000,
+     "split": [
+      50000,
+      50000,
+      45000,
+      44400
+     ]
+    },
+    {
+     "p": "Online MBA for Working Professionals",
+     "sems": 4,
+     "list": 250000,
+     "amt": 10000,
+     "split": [
+      75000,
+      75000,
+      50000,
+      50000
+     ]
+    },
+    {
+     "p": "Online MCA (all specialisations)",
+     "sems": 4,
+     "list": 140000,
+     "amt": 10000,
+     "split": [
+      40000,
+      40000,
+      30000,
+      30000
+     ]
+    },
+    {
+     "p": "Online BBA (3 years)",
+     "sems": 6,
+     "list": 145400,
+     "amt": 5000,
+     "split": [
+      35000,
+      35000,
+      30000,
+      30000,
+      15400,
+      0
+     ]
+    },
+    {
+     "p": "Online BCA (3 years)",
+     "sems": 6,
+     "list": 125000,
+     "amt": 5000,
+     "split": [
+      30000,
+      30000,
+      25000,
+      25000,
+      15000,
+      0
+     ]
+    },
+    {
+     "p": "Online B.Com",
+     "sems": 6,
+     "list": 75000,
+     "amt": 5000,
+     "split": [
+      18750,
+      18750,
+      18750,
+      18750,
+      0,
+      0
+     ]
+    },
+    {
+     "p": "Online BA",
+     "sems": 6,
+     "list": 70000,
+     "amt": 0,
+     "split": [
+      17500,
+      17500,
+      17500,
+      17500,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "n": "Manipal University Jaipur",
+   "short": "MUJ Online",
+   "checked": "2026-12-29",
+   "verified": true,
+   "perks": [
+    "Study through Online Manipal, 100% online",
+    "No-cost EMI available, on the full fee"
+   ],
+   "site": "https://www.onlinemanipal.com/",
+   "src": "onlinemanipal.com programme pages, checked 29 Dec 2026. MBA is 15% off and MCA 10% off on every payment plan; other courses get 10% on full payment or 5% on annual. One scholarship at a time, and no fee discount with a loan or EMI. The MBA and MCA offers end 31 Dec 2026; some other courses close on 29 Dec.",
+   "oneOnly": true,
+   "admin": [
+    {
+     "l": "Application fee, non-refundable",
+     "v": 500
+    },
+    {
+     "l": "Seat booking amount",
+     "v": 5000,
+     "check": true
+    }
+   ],
+   "schemes": [
+    {
+     "id": "eb",
+     "l": "Early Bird Discount",
+     "pct": 15,
+     "on": true,
+     "main": true,
+     "noEmi": true,
+     "till": "2026-12-31",
+     "who": "Fee paid from own funds, on any payment plan"
+    },
+    {
+     "l": "Divyaang Scholarship",
+     "pct": 20,
+     "cat": true,
+     "who": "Valid disability certificate",
+     "id": "s1"
+    },
+    {
+     "l": "Defence Scholarship",
+     "pct": 20,
+     "cat": true,
+     "who": "Defence personnel and families, with ID",
+     "id": "s2"
+    },
+    {
+     "l": "Alumni Scholarship",
+     "pct": 20,
+     "cat": true,
+     "who": "MUJ graduates",
+     "id": "s3"
+    },
+    {
+     "l": "Merit Scholarship",
+     "pct": 10,
+     "cat": true,
+     "who": "80% or more in Class 12 or graduation",
+     "id": "s4"
+    },
+    {
+     "l": "Government employee Scholarship",
+     "pct": 10,
+     "cat": true,
+     "who": "Central, state or semi-government staff",
+     "id": "s5"
+    }
+   ],
+   "pay": [
+    {
+     "l": "One-time full payment",
+     "pct": 10,
+     "noEmi": true
+    },
+    {
+     "l": "Annual payment",
+     "pct": 5,
+     "noEmi": true
+    }
+   ],
+   "progs": [
+    {
+     "p": "Online MBA (all electives)",
+     "sems": 4,
+     "list": 184000,
+     "pct": 15,
+     "pay": []
+    },
+    {
+     "p": "Online MCA (all electives)",
+     "sems": 4,
+     "list": 164000,
+     "pct": 10,
+     "pay": []
+    },
+    {
+     "p": "Online BBA",
+     "sems": 6,
+     "list": 144000,
+     "pct": 0,
+     "pay": [
+      {
+       "l": "One-time full payment",
+       "pct": 10,
+       "noEmi": true
+      },
+      {
+       "l": "Annual payment",
+       "pct": 5,
+       "noEmi": true
+      }
+     ]
+    },
+    {
+     "p": "Online BCA",
+     "sems": 6,
+     "list": 144000,
+     "pct": 0,
+     "pay": [
+      {
+       "l": "One-time full payment",
+       "pct": 10,
+       "noEmi": true
+      },
+      {
+       "l": "Annual payment",
+       "pct": 5,
+       "noEmi": true
+      }
+     ]
+    },
+    {
+     "p": "Online B.Com",
+     "sems": 6,
+     "list": 105000,
+     "pct": 0,
+     "pay": [
+      {
+       "l": "One-time full payment",
+       "pct": 10,
+       "noEmi": true
+      },
+      {
+       "l": "Annual payment",
+       "pct": 5,
+       "noEmi": true
+      }
+     ]
+    },
+    {
+     "p": "Online M.Com",
+     "sems": 4,
+     "list": 108000,
+     "pct": 0,
+     "pay": [
+      {
+       "l": "One-time full payment",
+       "pct": 10,
+       "noEmi": true
+      },
+      {
+       "l": "Annual payment",
+       "pct": 5,
+       "noEmi": true
+      }
+     ]
+    },
+    {
+     "p": "Online M.Sc Mathematics",
+     "sems": 4,
+     "list": 84000,
+     "pct": 0,
+     "pay": [
+      {
+       "l": "One-time full payment",
+       "pct": 10,
+       "noEmi": true
+      },
+      {
+       "l": "Annual payment",
+       "pct": 5,
+       "noEmi": true
+      }
+     ]
+    },
+    {
+     "p": "Online MA Economics",
+     "sems": 4,
+     "list": 80000,
+     "pct": 0,
+     "pay": [
+      {
+       "l": "One-time full payment",
+       "pct": 10,
+       "noEmi": true
+      },
+      {
+       "l": "Annual payment",
+       "pct": 5,
+       "noEmi": true
+      }
+     ]
+    },
+    {
+     "p": "Online MA Journalism & Mass Communication",
+     "sems": 4,
+     "list": 80000,
+     "pct": 0,
+     "pay": [
+      {
+       "l": "One-time full payment",
+       "pct": 10,
+       "noEmi": true
+      },
+      {
+       "l": "Annual payment",
+       "pct": 5,
+       "noEmi": true
+      }
+     ]
+    },
+    {
+     "p": "Online MA International Relations",
+     "sems": 4,
+     "list": 80000,
+     "pct": 0,
+     "pay": [
+      {
+       "l": "One-time full payment",
+       "pct": 10,
+       "noEmi": true
+      },
+      {
+       "l": "Annual payment",
+       "pct": 5,
+       "noEmi": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": "Shoolini University",
+   "short": "Shoolini Online",
+   "checked": "2026-12-29",
+   "verified": true,
+   "perks": [
+    "No-Interest EMI on semester, annual or full fee"
+   ],
+   "site": "https://shoolini.online/",
+   "src": "shoolini.online programme pages, checked 29 Dec 2026, without Pay After Placement. The pages say the offers run till 31 December 2026 but also tag them EXPIRED, so confirm before sending. Alumni, government and defence scholarships are only on your sheet.",
+   "admin": [
+    {
+     "l": "Application fee, non-refundable",
+     "v": 500
+    }
+   ],
+   "schemes": [
+    {
+     "id": "sp",
+     "l": "Shoolini Online Scholarship",
+     "kind": "amt",
+     "on": true,
+     "main": true,
+     "till": "2026-12-31",
+     "who": "Standard plan, without Pay After Placement"
+    },
+    {
+     "l": "Merit Scholarship",
+     "pct": 10,
+     "who": "Above 90% in Class 12 (UG) or graduation (PG)",
+     "id": "s1"
+    },
+    {
+     "l": "Alumni Scholarship",
+     "pct": 20,
+     "check": true,
+     "who": "Shoolini alumni",
+     "id": "s2"
+    },
+    {
+     "l": "Government employee Scholarship",
+     "pct": 10,
+     "check": true,
+     "who": "Government employees",
+     "id": "s3"
+    },
+    {
+     "l": "Defence or Divyang Scholarship",
+     "check": true,
+     "who": "Set by the university",
+     "id": "s4"
+    }
+   ],
+   "pay": [
+    {
+     "l": "One-time full payment",
+     "pct": 10,
+     "check": true
+    },
+    {
+     "l": "Annual payment",
+     "pct": 5,
+     "check": true
+    }
+   ],
+   "progs": [
+    {
+     "p": "Online MBA",
+     "sems": 4,
+     "list": 200000,
+     "amt": 70000
+    },
+    {
+     "p": "Online MCA",
+     "sems": 4,
+     "list": 200000,
+     "amt": 75000
+    },
+    {
+     "p": "Online M.Sc Data Science",
+     "sems": 4,
+     "list": 160000,
+     "amt": 40000
+    },
+    {
+     "p": "Online MA Journalism & Mass Communication",
+     "sems": 4,
+     "list": 133333,
+     "amt": 53333
+    },
+    {
+     "p": "Online MA English Literature",
+     "sems": 4,
+     "list": 84000,
+     "amt": 24000
+    },
+    {
+     "p": "Online BBA",
+     "sems": 6,
+     "list": 135000,
+     "amt": 39000
+    },
+    {
+     "p": "Online BCA",
+     "sems": 6,
+     "list": 135000,
+     "amt": 39000
+    },
+    {
+     "p": "Online B.Com Honours",
+     "sems": 6,
+     "list": 120000,
+     "amt": 30000
+    }
+   ]
+  },
+  {
+   "n": "Sikkim Manipal University",
+   "short": "SMU Online",
+   "checked": "2026-12-29",
+   "verified": true,
+   "perks": [
+    "Study through Online Manipal, 100% online"
+   ],
+   "site": "https://www.onlinemanipal.com/institution/sikkim-manipal-university",
+   "src": "onlinemanipal.com programme pages for SMU, checked 29 Dec 2026 (the three MA pages are older copies, from Sep and Oct). MBA and MCA are 10% off on every payment plan; other courses get 10% on full payment or 5% on annual. No fee discount with a loan or EMI. The MBA offer ends 29 Dec and the MCA one 31 Dec 2026.",
+   "oneOnly": true,
+   "admin": [
+    {
+     "l": "Application fee, non-refundable",
+     "v": 500
+    },
+    {
+     "l": "Seat booking amount",
+     "v": 5000,
+     "check": true
+    }
+   ],
+   "schemes": [
+    {
+     "id": "eb",
+     "l": "Early Bird Discount",
+     "pct": 10,
+     "on": true,
+     "main": true,
+     "noEmi": true,
+     "till": "2026-12-31",
+     "who": "Fee paid from own funds, on any payment plan"
+    },
+    {
+     "l": "Sikkim and North East Scholarship",
+     "pct": 30,
+     "cat": true,
+     "who": "Learners from Sikkim and the North East, with address proof",
+     "id": "s1"
+    },
+    {
+     "l": "Divyaang Scholarship",
+     "pct": 20,
+     "cat": true,
+     "who": "Valid disability certificate",
+     "id": "s2"
+    },
+    {
+     "l": "Defence Scholarship",
+     "pct": 20,
+     "cat": true,
+     "who": "Defence personnel, with ID",
+     "id": "s3"
+    },
+    {
+     "l": "Alumni Scholarship",
+     "pct": 20,
+     "cat": true,
+     "who": "SMU graduates",
+     "id": "s4"
+    }
+   ],
+   "pay": [
+    {
+     "l": "One-time full payment",
+     "pct": 10,
+     "noEmi": true
+    },
+    {
+     "l": "Annual payment",
+     "pct": 5,
+     "noEmi": true
+    }
+   ],
+   "progs": [
+    {
+     "p": "Online MBA (Dual Specialisation)",
+     "sems": 4,
+     "list": 120000,
+     "pct": 10,
+     "pay": [],
+     "till": "2026-12-29"
+    },
+    {
+     "p": "Online MCA",
+     "sems": 4,
+     "list": 110000,
+     "pct": 10,
+     "pay": []
+    },
+    {
+     "p": "Online BBA",
+     "sems": 6,
+     "list": 90000,
+     "pct": 0,
+     "pay": [
+      {
+       "l": "One-time full payment",
+       "pct": 10,
+       "noEmi": true
+      },
+      {
+       "l": "Annual payment",
+       "pct": 5,
+       "noEmi": true
+      }
+     ]
+    },
+    {
+     "p": "Online B.Com",
+     "sems": 6,
+     "list": 75000,
+     "pct": 0,
+     "pay": [
+      {
+       "l": "One-time full payment",
+       "pct": 10,
+       "noEmi": true
+      },
+      {
+       "l": "Annual payment",
+       "pct": 5,
+       "noEmi": true
+      }
+     ]
+    },
+    {
+     "p": "Online BA",
+     "sems": 6,
+     "list": 75000,
+     "pct": 0,
+     "pay": [
+      {
+       "l": "One-time full payment",
+       "pct": 10,
+       "noEmi": true
+      },
+      {
+       "l": "Annual payment",
+       "pct": 5,
+       "noEmi": true
+      }
+     ]
+    },
+    {
+     "p": "Online M.Com",
+     "sems": 4,
+     "list": 75000,
+     "pct": 0,
+     "pay": [
+      {
+       "l": "One-time full payment",
+       "pct": 10,
+       "noEmi": true
+      },
+      {
+       "l": "Annual payment",
+       "pct": 5,
+       "noEmi": true
+      }
+     ]
+    },
+    {
+     "p": "Online MA English",
+     "sems": 4,
+     "list": 75000,
+     "pct": 0,
+     "pay": [
+      {
+       "l": "One-time full payment",
+       "pct": 10,
+       "noEmi": true
+      },
+      {
+       "l": "Annual payment",
+       "pct": 5,
+       "noEmi": true
+      }
+     ]
+    },
+    {
+     "p": "Online MA Sociology",
+     "sems": 4,
+     "list": 75000,
+     "pct": 0,
+     "pay": [
+      {
+       "l": "One-time full payment",
+       "pct": 10,
+       "noEmi": true
+      },
+      {
+       "l": "Annual payment",
+       "pct": 5,
+       "noEmi": true
+      }
+     ]
+    },
+    {
+     "p": "Online MA Political Science",
+     "sems": 4,
+     "list": 75000,
+     "pct": 0,
+     "pay": [
+      {
+       "l": "One-time full payment",
+       "pct": 10,
+       "noEmi": true
+      },
+      {
+       "l": "Annual payment",
+       "pct": 5,
+       "noEmi": true
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "note": "Priority universities only, for now."
+}

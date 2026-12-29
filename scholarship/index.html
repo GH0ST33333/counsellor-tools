@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="../shared/gate.js" data-gate="team"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scholarship offer maker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=Playfair+Display:ital,wght@1,500;1,600;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="offer.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef2fb,#0b1430);--panel:light-dark(#ffffff,#13204a);--ink:light-dark(#0e1a3a,#e9eeff);--mute:light-dark(#55607d,#a9b4d6);--line:light-dark(#d6ddef,#2a3970);--blue:#1044E9;--mint:#16DDB6;--warn:light-dark(#9a5b00,#ffc46b)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Montserrat,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+.bar{position:sticky;top:0;z-index:5;background:var(--blue);color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.bar h1{margin:0;font:italic 600 22px/1.1 "Playfair Display",Georgia,serif}
+.bar h1 a{color:#fff;text-decoration:none}.bar h1 span{color:var(--mint)}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;font-weight:600;font-size:14px;cursor:pointer}
+.btn.main{background:var(--mint);border-color:var(--mint);color:#062a2a}
+.btn:disabled{opacity:.6}
+.btn:focus-visible,.btn2:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+#msg{width:100%;font-size:14px;margin:0}#msg:empty{display:none}
+.wrap{max-width:1280px;margin:0 auto;padding:16px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:1000px){.wrap{grid-template-columns:minmax(0,440px) minmax(0,1fr);align-items:start}.form{position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto}}
+.form{display:grid;gap:12px;align-content:start}
+details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:4px 14px 14px}
+summary{cursor:pointer;font-weight:700;font-size:15px;padding:12px 0 8px}
+label{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--mute)}
+input,select,textarea{font-size:16px;width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:light-dark(#fbfcff,#0e1838)}
+textarea{min-height:96px;resize:vertical}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.full{grid-column:1/-1}
+.hint{font-size:13px;color:var(--mute);margin:6px 0 0}
+.src{font-size:13px;margin:8px 0 0;padding:8px 10px;border-radius:8px;background:light-dark(#e6fbf6,#0d3a33);color:light-dark(#06604f,#7ff0d6);font-weight:600}
+.src.chk{background:light-dark(#fff6e5,#3a2c0c);color:var(--warn)}
+.sch{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px}
+.sch li{border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:grid;grid-template-columns:auto 1fr 90px;gap:8px;align-items:center}
+.sch li input[type=checkbox]{width:22px;min-height:22px;height:22px;accent-color:var(--blue)}
+.sch li .nm{font-size:14px;font-weight:600;color:var(--ink)}
+.sch li .nm small{display:block;font-weight:500;color:var(--mute);font-size:12px}
+.sch li input.v{min-height:40px;text-align:right}
+.row2{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn2{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--blue);background:transparent;color:light-dark(var(--blue),#9db4ff);font-weight:600;font-size:14px;cursor:pointer}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:13.5px}
+.checks li{padding:6px 10px;border-radius:8px;background:light-dark(#fff6e5,#3a2c0c);color:var(--warn);font-weight:600}
+.checks li.ok{background:light-dark(#e6fbf6,#0d3a33);color:light-dark(#06604f,#7ff0d6)}
+.preview{display:grid;gap:16px}
+.sheet{width:100%;overflow:hidden;border-radius:6px;box-shadow:0 6px 24px rgba(6,30,100,.18);background:#fff;position:relative}
+.sheet>.page{transform-origin:0 0}
+.sheet.over{outline:4px solid #f2b705}
+#stage{position:absolute;left:-10000px;top:0;width:794px}
+</style>
+</head>
+<body>
+<div class="bar">
+  <h1><a href="../">Counsellor <span>tools</span></a> · Scholarship offer</h1>
+  <div class="acts">
+    <button class="btn" id="waBtn" type="button">Copy WhatsApp message</button>
+    <button class="btn main" id="pdfBtn" type="button">Save PDF</button>
+  </div>
+  <p id="msg" role="status" aria-live="polite"></p>
+</div>
+
+<div class="wrap">
+<form class="form" id="f" autocomplete="off" onsubmit="return false">
+  <ul class="checks" id="checks"></ul>
+
+  <details open>
+    <summary>1 · Learner and programme</summary>
+    <div class="grid">
+      <label class="full">Learner's full name<input id="name" maxlength="60" placeholder="e.g. Riya Sharma"></label>
+      <label class="full">University<select id="uni"></select></label>
+      <label class="full">Programme<select id="progPick"></select></label>
+      <label class="full">Programme name on the offer<input id="prog" maxlength="70"></label>
+      <label>Total programme fee (₹)<input id="list" inputmode="numeric"></label>
+      <label>Semesters<input id="sems" inputmode="numeric"></label>
+      <label class="full">Exam fee per semester not covered by the scholarship (₹)<input id="exam" inputmode="numeric" placeholder="0"></label>
+    </div>
+    <p class="src" id="src"></p>
+  </details>
+
+  <details open>
+    <summary>2 · Scholarships</summary>
+    <p class="hint">Tick the ones this learner gets. Change the % if the offer is different this week.</p>
+    <ul class="sch" id="sch"></ul>
+    <div class="grid" style="margin-top:10px">
+      <label class="full">Another scholarship (name)<input id="cName" maxlength="50" placeholder="e.g. Merit Scholarship"></label>
+      <label>Its %<input id="cPct" inputmode="decimal" placeholder="10"></label>
+      <label>or a fixed ₹<input id="cAmt" inputmode="numeric" placeholder="5000"></label>
+    </div>
+  </details>
+
+  <details open>
+    <summary>3 · Payment, cashback and validity</summary>
+    <div class="grid">
+      <label class="full">Payment discount<select id="pay"></select></label>
+      <label>Custom payment discount %<input id="payPct" inputmode="decimal" placeholder="optional"></label>
+      <label>or fixed ₹<input id="payAmt" inputmode="numeric" placeholder="optional"></label>
+      <label>College Vidya cashback (₹)<input id="cash" inputmode="numeric" placeholder="0"></label>
+      <label>Offer valid till<input id="valid" type="date"></label>
+      <div class="full"><span class="hint">One-time charges shown on page 2</span><ul class="sch" id="adm"></ul></div>
+      <label class="full">EMI line (optional)<input id="emi" maxlength="80" placeholder="e.g. No-Cost EMI available on the semester fee"></label>
+      <label class="full">Offer number<input id="ref" maxlength="30"></label>
+    </div>
+  </details>
+
+  <details>
+    <summary>4 · Picture, perks and documents</summary>
+    <label>Picture for page 1 (optional)<input id="img" type="file" accept="image/*"></label>
+    <p class="hint">Use a photo you are allowed to share. Left empty, page 1 shows a plain design with the university's name. Don't use a university's logo, crest or letterhead: the offer comes from College Vidya.</p>
+    <div class="row2"><button class="btn2" type="button" id="imgClear">Remove picture</button></div>
+    <label style="margin-top:10px">What the learner gets (one per line)<textarea id="perks"></textarea></label>
+    <label style="margin-top:10px">Documents to keep ready (one per line)<textarea id="docs"></textarea></label>
+  </details>
+
+  <details>
+    <summary>5 · Your details</summary>
+    <p class="hint">Remembered on this device and shared with the other tools. Learner details are never saved.</p>
+    <div class="grid">
+      <label>Your name<input id="adv" maxlength="40"></label>
+      <label>Your role<input id="role" maxlength="50"></label>
+      <label>WhatsApp or call<input id="phone" maxlength="30" inputmode="tel"></label>
+      <label>Helpline<input id="help" maxlength="30"></label>
+      <label class="full">Sign-off line<input id="sign" maxlength="60"></label>
+      <label>Date on the offer<input id="date" type="date"></label>
+    </div>
+  </details>
+</form>
+
+<section class="preview" id="preview" aria-label="Offer preview"></section>
+</div>
+<div id="stage" aria-hidden="true"></div>
+
+<script src="engine.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const {esc, inr, num, semsFor} = CVOffer;
+const say = t => { $('msg').textContent = t; };
+let UNIS = [], GUIDE = [], CUR = null, PROGS = [], PAYS = [], IMG = '', CHECKS = {};
+
+/* advisor details, shared with the other tools */
+const ADV = ['adv','role','phone','help','sign'];
+const DEF = {adv:'Kshitij', role:'Career Development Advisor', phone:'', help:'1800 420 5757', sign:'Guiding dreams to reality'};
+let saved = {}; try { saved = JSON.parse(localStorage.getItem('cvAdvisor') || '{}') || {}; } catch(e) {}
+ADV.forEach(k => { $(k).value = typeof saved[k] === 'string' && saved[k] ? saved[k] : DEF[k]; });
+const saveAdv = () => { try { const o = JSON.parse(localStorage.getItem('cvAdvisor') || '{}') || {}; ADV.forEach(k => o[k] = $(k).value); localStorage.setItem('cvAdvisor', JSON.stringify(o)); } catch(e) {} };
+const pad = n => String(n).padStart(2,'0');
+const iso = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const today = new Date();
+$('date').value = iso(today);
+$('valid').value = iso(new Date(today.getFullYear(), today.getMonth(), today.getDate() + 3));
+const newRef = () => `CV-SO-${String(today.getFullYear()).slice(2)}${pad(today.getMonth()+1)}${pad(today.getDate())}-${Math.floor(100 + Math.random() * 900)}`;
+$('ref').value = newRef();
+
+const UG_DOCS = ['Photo ID: Aadhaar, PAN, passport or voter ID', 'Recent passport-size photo', 'Class 10 marksheet', 'Class 12 marksheet'];
+const PG_DOCS = UG_DOCS.concat(['Graduation marksheets and degree']);
+
+/* university and programme lists */
+const isAmt = s => s.kind === 'amt' || !!s.amt;
+const curProg = () => PROGS[+$('progPick').value];
+const tillOf = (s, p) => (s.main && p && p.till) || s.till || '';
+const ended = (s, p) => { const t = tillOf(s, p); return !!t && t < iso(today); };
+/* an offer never outlives the university's own deadline by default */
+function capValid(){
+  const ends = [...document.querySelectorAll('#sch input[type=checkbox]:checked')].map(cb => tillOf(CUR.schemes[+cb.dataset.i], curProg())).filter(Boolean).sort();
+  const def = iso(new Date(today.getFullYear(), today.getMonth(), today.getDate() + 3));
+  if(!validTouched) $('valid').value = ends[0] && ends[0] < def ? ends[0] : def;
+}
+let validTouched = false;
+$('valid').addEventListener('input', () => { validTouched = true; });
+function progsFor(u){
+  if(u.progs && u.progs.length) return u.progs.map(p => ({...p}));
+  return GUIDE.filter(r => r.n === u.n && num(r.t)).map(r => {
+    const list = num(r.t), otp = num((r.o || '').replace(/^.*?₹/, ''));
+    return {p:r.p, sems:semsFor(r.p), list, otp: u.guideOtp && otp && otp < list ? otp : 0};
+  });
+}
+function fillUni(){
+  $('uni').innerHTML = UNIS.map((u,i) => `<option value="${i}">${esc(u.n)}${u.verified ? '' : ' (check fees)'}</option>`).join('');
+  pickUni();
+}
+function pickUni(){
+  CUR = UNIS[+$('uni').value] || null; if(!CUR) return;
+  PROGS = progsFor(CUR);
+  $('progPick').innerHTML = PROGS.map((p,i) => `<option value="${i}">${esc(p.p)} · ${inr(p.list)}</option>`).join('') + '<option value="-1">Another programme (type it in)</option>';
+  $('sch').innerHTML = (CUR.schemes || []).map((s,i) => `<li><input type="checkbox" data-i="${i}" ${s.on && !ended(s) ? 'checked' : ''} aria-label="${esc(s.l)}">
+<div class="nm">${esc(s.l)}<small>${esc(s.who || '')}${s.check ? ' · from your sheet, confirm' : ''}${s.till ? ' · till ' + CVOffer.fmtDate(s.till) : ''}</small></div>
+<input class="v" data-v="${i}" value="${isAmt(s) ? (num(s.amt) || '') : (s.pct == null ? '' : num(s.pct))}" placeholder="${isAmt(s) ? '₹' : '%'}" inputmode="decimal" aria-label="${isAmt(s) ? 'Amount in rupees' : 'Percent'}"></li>`).join('') || '<li><div class="nm" style="grid-column:1/-1">No scholarships saved for this university. Add one below.</div></li>';
+  $('adm').innerHTML = (CUR.admin || []).map((a,i) => `<li><input type="checkbox" data-a="${i}" ${a.check ? '' : 'checked'} aria-label="${esc(a.l)}"><div class="nm">${esc(a.l)}${a.check ? '<small>from your sheet, not on the site</small>' : ''}</div><input class="v" data-av="${i}" value="${num(a.v)}" inputmode="numeric" aria-label="Amount in rupees"></li>`).join('') || '<li><div class="nm" style="grid-column:1/-1">None saved.</div></li>';
+  $('perks').value = (CUR.perks || []).join('\n');
+  $('src').textContent = CUR.src || '';
+  $('src').className = 'src' + (CUR.verified ? '' : ' chk');
+  pickProg();
+}
+function pickProg(){
+  const i = +$('progPick').value, p = PROGS[i];
+  PAYS = ((p && p.pay) || CUR.pay || []).filter(x => num(x.pct) || num(x.amt));
+  $('pay').innerHTML = '<option value="">None</option>' + PAYS.map((x,k) => `<option value="${k}">${esc(x.l)}${num(x.pct) ? ' · ' + num(x.pct) + '%' : ' · ' + inr(x.amt)}</option>`).join('');
+  $('payPct').value = '';
+  if(p){ $('prog').value = p.p; $('list').value = p.list; $('sems').value = p.sems; $('exam').value = p.exam || '';
+    const main = (CUR.schemes || []).findIndex(s => s.main);
+    if(main >= 0 && (p.pct != null || p.amt != null)){
+      const s = CUR.schemes[main], val = isAmt(s) ? p.amt : p.pct, v = document.querySelector(`[data-v="${main}"]`), cb = document.querySelector(`[data-i="${main}"]`);
+      v.value = val || ''; cb.checked = !!(s.on && val && !ended(s, p));
+    }
+    if(p.otp){ $('payAmt').value = p.list - p.otp; $('payPct').value = ''; } else { $('payAmt').value = ''; }
+  } else { $('prog').value = ''; $('list').value = ''; $('sems').value = ''; $('exam').value = ''; $('prog').focus(); }
+  capValid();
+  $('docs').value = (/^\s*(Online\s+)?(M|PG)/i.test($('prog').value) ? PG_DOCS : UG_DOCS).join('\n');
+  render();
+}
+$('uni').addEventListener('change', pickUni);
+$('progPick').addEventListener('change', pickProg);
+
+/* picture */
+$('img').addEventListener('change', () => {
+  const f = $('img').files[0]; if(!f) return;
+  /* the PDF step ignores object-fit, so crop to the 674 x 230 frame here */
+  const url = URL.createObjectURL(f), im = new Image();
+  im.onload = () => {
+    const W = 1348, H = 460, k = Math.max(W / im.naturalWidth, H / im.naturalHeight), c = document.createElement('canvas');
+    c.width = W; c.height = H;
+    c.getContext('2d').drawImage(im, (W - im.naturalWidth * k) / 2, (H - im.naturalHeight * k) / 2, im.naturalWidth * k, im.naturalHeight * k);
+    IMG = c.toDataURL('image/jpeg', 0.9); URL.revokeObjectURL(url); render(); say('Picture added to page 1.');
+  };
+  im.onerror = () => { URL.revokeObjectURL(url); say('That picture could not be opened. Try a JPG or PNG.'); };
+  im.src = url;
+});
+$('imgClear').addEventListener('click', () => { IMG = ''; $('img').value = ''; render(); say('Picture removed.'); });
+
+/* state */
+function state(){
+  const schemes = [];
+  document.querySelectorAll('#sch input[type=checkbox]').forEach(cb => {
+    if(!cb.checked) return;
+    const s = CUR.schemes[+cb.dataset.i], v = num(document.querySelector(`[data-v="${cb.dataset.i}"]`).value);
+    if(!v) return;
+    schemes.push({l:s.l, who:s.who, id:s.id, noEmi:s.noEmi, excl:s.excl, sem1:s.sem1, full:s.full, cat:s.cat, check:s.check, till:tillOf(s, curProg()), ...(isAmt(s) ? {amt:v} : {pct:v})});
+  });
+  if($('cName').value.trim() && (num($('cPct').value) || num($('cAmt').value)))
+    schemes.push(num($('cAmt').value) ? {l:$('cName').value.trim(), amt:num($('cAmt').value)} : {l:$('cName').value.trim(), pct:num($('cPct').value)});
+  let pay = null;
+  if(num($('payPct').value) || num($('payAmt').value)) pay = {l: $('pay').value !== '' ? PAYS[+$('pay').value].l : 'One-time payment', pct:num($('payAmt').value) ? 0 : num($('payPct').value), amt:num($('payAmt').value)};
+  else if($('pay').value !== '') pay = {...PAYS[+$('pay').value]};
+  const name = $('name').value.trim();
+  /* semester details only hold while the fee is the one saved for the programme */
+  const cp = curProg(), p = cp && num($('list').value) === cp.list && num($('sems').value) === cp.sems ? cp : {};
+  return {name, first:name.split(/\s+/)[0] || '', prog:$('prog').value.trim(), uni:CUR ? CUR.n : '', uniShort:CUR ? (CUR.short || CUR.n) : '',
+    list:$('list').value, sems:$('sems').value, exam:$('exam').value, schemes, pay, cashback:$('cash').value, emi:$('emi').value.trim(),
+    valid:$('valid').value, date:$('date').value, ref:$('ref').value.trim(), image:IMG, checked:CUR && CUR.verified ? CUR.checked : '',
+    perks:$('perks').value.split('\n').map(s => s.trim()).filter(Boolean).slice(0,4), docs:$('docs').value.split('\n').map(s => s.trim()).filter(Boolean).slice(0,5),
+    semFee:p.semFee, split:p.split,
+    admin:[...document.querySelectorAll('#adm input[type=checkbox]:checked')].map(c => ({l:CUR.admin[+c.dataset.a].l, v:document.querySelector(`[data-av="${c.dataset.a}"]`).value, check:CUR.admin[+c.dataset.a].check}))};
+}
+const adv = () => ({adv:$('adv').value.trim(), role:$('role').value.trim(), wa:$('phone').value.trim(), help:$('help').value.trim(), sign:$('sign').value.trim(), logoBase:''});
+function warnings(D, C){
+  const w = [];
+  if(!D.name) w.push('Add the learner\'s name.');
+  if(!C.list) w.push('Add the total programme fee.');
+  if(CUR && !CUR.verified) w.push(`${CUR.n}: fees and scholarships come from your course list, which marks them as historical. Check them before you send.`);
+  const onEmi = /emi|loan/i.test(D.emi + ' ' + (D.pay ? D.pay.l : ''));
+  if(onEmi) D.schemes.concat(D.pay || []).filter(s => s.noEmi).forEach(s => w.push(`${s.l} does not apply with EMI or a loan.`));
+  D.schemes.filter(s => s.check).forEach(s => w.push(`${s.l} is from your sheet, not the university's site. Get it confirmed first.`));
+  if(D.pay && D.pay.check) w.push(`${D.pay.l} discount: the site shows it on only some of this university's pages. Get it confirmed first.`);
+  D.admin.filter(a => a.check).forEach(a => w.push(`${a.l} is from your sheet, not the university's site. Get it confirmed first.`));
+  if(CUR.offerOnly && D.schemes.length + (D.pay ? 1 : 0) > 1) w.push(`${CUR.short || CUR.n} allows only one scholarship or offer at a time.`);
+  if(CUR.oneOnly && D.schemes.filter(s => s.cat).length > 1) w.push(`${CUR.short || CUR.n} allows only one scholarship at a time.`);
+  D.schemes.forEach(s => { if(s.till && s.till < iso(today)) w.push(`${s.l} ended on ${CVOffer.fmtDate(s.till)}. Check the university's page for a new date.`); else if(s.till && D.valid > s.till) w.push(`${s.l} ends on ${CVOffer.fmtDate(s.till)}, before this offer's validity date.`); });
+  (CUR.schemes || []).forEach((s, i) => { const p = curProg(); if(s.on && ended(s, p) && !(s.main && p && !p.pct && !p.amt) && !document.querySelector(`[data-i="${i}"]`).checked) w.push(`${s.l} ended on ${CVOffer.fmtDate(tillOf(s, p))}, so it is unticked. If the university has extended it, tick it again.`); });
+  if(CUR.checked && (today - new Date(CUR.checked)) / 864e5 > 7) w.push(`These fees were last checked on ${CVOffer.fmtDate(CUR.checked)}. Check the university's page before you send.`);
+  if(D.schemes.some(s => s.excl) && D.schemes.length > 1) w.push('Jai Jawan already waives the full tuition, so leave the other scholarships unticked.');
+  if(D.valid && D.valid < iso(today)) w.push('The validity date has already passed.');
+  if(!C.lines.length && !C.payOff && !C.cash) w.push(PAYS.length && !CUR.schemes.some(s => s.on && s.main && !curProg()?.till && curProg()?.pct) ? 'No saving yet. Tick a scholarship, or pick a payment discount in section 3.' : 'No scholarship is ticked, so the offer shows no saving.');
+  return w;
+}
+function fit(){ document.querySelectorAll('.sheet').forEach(s => { const p = s.firstElementChild, k = s.clientWidth / 794; p.style.transform = `scale(${k})`; s.style.height = (1123 * k) + 'px'; }); }
+function overflow(){
+  const bad = [];
+  document.querySelectorAll('#preview .sheet').forEach((s, i) => {
+    const p = s.firstElementChild, r = p.getBoundingClientRect(), k = r.height / 1123 || 1;
+    const low = [...p.children].filter(c => !c.matches('.foot')).reduce((m, c) => Math.max(m, (c.getBoundingClientRect().bottom - r.top) / k), 0);
+    const over = low > 1123 - 52; s.classList.toggle('over', over);
+    if(over) bad.push(`Page ${i+1} is too full. Shorten the perks or documents.`);
+  });
+  return bad;
+}
+function render(){
+  if(!CUR) return;
+  const D = state(), R = CVOffer.pages(D, adv());
+  $('preview').innerHTML = R.pages.map(p => `<div class="sheet">${p.html}</div>`).join('');
+  fit();
+  requestAnimationFrame(() => {
+    const items = warnings(D, R.C).concat(overflow());
+    $('checks').innerHTML = items.length ? items.map(w => `<li>${esc(w)}</li>`).join('') : `<li class="ok">Ready: ${esc(D.name)} saves ${inr(R.C.list - (R.C.lines.length ? R.C.net : R.C.lowest))} on ${esc(D.prog)}.</li>`;
+  });
+}
+/* the password screen hides the page, so draw again once the preview gets a width */
+let lastW = 0;
+new ResizeObserver(() => { clearTimeout(window._ft); window._ft = setTimeout(() => { const w = $('preview').clientWidth, was = lastW; lastW = w; if(w && !was) render(); else fit(); }, 60); }).observe($('preview'));
+let rt;
+$('f').addEventListener('input', ev => { if(ADV.includes(ev.target.id)) saveAdv(); if(['uni','progPick','img'].includes(ev.target.id)) return; clearTimeout(rt); rt = setTimeout(render, 200); });
+$('f').addEventListener('change', ev => { if(ev.target.type === 'checkbox' || ev.target.id === 'pay'){ if(ev.target.dataset.i) capValid(); if(ev.target.id === 'pay'){ $('payPct').value = ''; $('payAmt').value = ''; } render(); } });
+document.fonts && document.fonts.ready.then(render);
+
+/* WhatsApp message */
+$('waBtn').addEventListener('click', () => {
+  const D = state(), C = CVOffer.compute(D);
+  const lines = [`Hi ${D.first || ''}, here is your scholarship offer for *${D.prog}* at *${D.uni}*.`.replace('Hi ,','Hi,'), '',
+    `Programme fee: ${inr(C.list)}`].concat(C.lines.map(x => `${x.l}${x.pct ? ' (' + x.pct + '%' + (x.sem1 ? ' of semester 1' : '') + ')' : ''}: −${inr(x.v)}`),
+    [`*Your fee: ${inr(C.net)}* (${C.how.row.charAt(0).toLowerCase() + C.how.row.slice(1)})`]);
+  if(C.lowest < C.net) lines.push(`Lowest you pay: *${inr(C.lowest)}*`);
+  if(D.valid) lines.push('', `Offer valid till ${CVOffer.fmtDate(D.valid)}.`);
+  lines.push('', 'The full offer PDF is attached. Let me know when we can lock your seat.', '', $('adv').value.trim(), $('sign').value.trim());
+  const txt = lines.join('\n');
+  navigator.clipboard.writeText(txt).then(() => say('WhatsApp message copied.'), () => say('Copy was blocked. Try again.'));
+});
+
+/* PDF */
+async function save(blob, name){
+  const file = new File([blob], name, {type:'application/pdf'});
+  if(window.matchMedia('(pointer: coarse)').matches && navigator.canShare?.({files:[file]})){
+    try { await navigator.share({files:[file], title:name}); say('PDF shared.'); return; }
+    catch(e){ if(e && e.name === 'AbortError'){ say('Sharing cancelled.'); return; } }
+  }
+  const url = URL.createObjectURL(blob), a = document.createElement('a');
+  a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+  say(`Downloaded “${name}”.`);
+}
+$('pdfBtn').addEventListener('click', async () => {
+  if(!window.html2canvas || !window.jspdf){ say('The PDF tools are still loading. Try again in a few seconds.'); return; }
+  { const c = CVOffer.compute(state()); if(!c.sch && !c.payOff && !c.cash){ say('This offer has no saving yet. Tick a scholarship or a payment discount first.'); return; } }
+  const btn = $('pdfBtn'); btn.disabled = true;
+  try{
+    await document.fonts.ready;
+    const D = state(), R = CVOffer.pages(D, adv()), stage = $('stage');
+    const pdf = new window.jspdf.jsPDF({unit:'mm', format:'a4', orientation:'portrait', compress:true});
+    for(let i = 0; i < R.pages.length; i++){
+      say(`Building page ${i+1} of ${R.pages.length}…`);
+      stage.innerHTML = R.pages[i].html;
+      await Promise.all([...stage.querySelectorAll('img')].map(im => im.complete ? 0 : new Promise(r => { im.onload = im.onerror = r; })));
+      const canvas = await html2canvas(stage.firstElementChild, {scale:2, backgroundColor:'#ffffff', logging:false, width:794, height:1123, windowWidth:794, useCORS:true});
+      if(i) pdf.addPage();
+      pdf.addImage(canvas.toDataURL('image/jpeg', 0.9), 'JPEG', 0, 0, 210, 297, undefined, 'FAST');
+    }
+    stage.innerHTML = '';
+    const name = `College Vidya scholarship offer - ${D.name || 'Learner'} - ${D.uniShort}.pdf`.replace(/[\\/:*?"<>|]/g, '');
+    await save(pdf.output('blob'), name);
+    $('ref').value = newRef();
+  }catch(e){ say('Something went wrong while building the PDF. Please try again.'); }
+  finally{ btn.disabled = false; }
+});
+
+/* data */
+Promise.all([
+  fetch('../data/scholarships.json').then(r => r.ok ? r.json() : {universities:[]}).catch(() => ({universities:[]})),
+  fetch('../data/universities.json').then(r => r.ok ? r.json() : []).catch(() => [])
+]).then(([s, g]) => { UNIS = s.universities || []; GUIDE = Array.isArray(g) ? g : []; if(!UNIS.length){ say('Could not load the university list.'); return; } fillUni(); });
+}
+</script>
+</body>
+</html>
