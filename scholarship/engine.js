@@ -26,7 +26,7 @@ function compute(S){
   const how = full ? {lab:'PAY IN', big:'1 or 2 parts', sm:'within 15 days', row:'Paid in full, in one or two parts', plan:null}
     : s1 ? {lab:'FIRST SEMESTER', big:inr(one - s1), sm:`then ${inr(one)} each`, row:`${inr(one - s1)} in semester 1, then ${inr(one)} a semester`, plan:`${inr(one - s1)} first, then ${inr(one)} each`}
     : split ? {lab:'FIRST SEMESTER', big:inr(one), sm:`${sems} semesters`, row:`${inr(one)} in semester 1`, plan:`${inr(one)} in semester 1`}
-    : {lab:'PER SEMESTER', big:inr(net / sems), sm:`${sems} semesters`, row:`${inr(net / sems)} per semester`, plan:`${inr(net / sems)} each semester`};
+    : {lab:'PER SEMESTER', big:inr(sch ? net / sems : semFee), sm:`${sems} semesters`, row:`${inr(sch ? net / sems : semFee)} per semester`, plan:`${inr(sch ? net / sems : semFee)} each semester`};
   const listNote = split ? 'By semester: ' + split.filter(Boolean).map(inr).join(' + ') : num(S.semFee) ? `${sems} semesters, ${inr(semFee)} each` : `${sems} semesters × ${inr(list / sems)}`;
   const pay = S.pay && (num(S.pay.pct) || num(S.pay.amt)) ? S.pay : null;
   const payOff = pay ? (num(pay.amt) || Math.round(net * num(pay.pct) / 100)) : 0;
