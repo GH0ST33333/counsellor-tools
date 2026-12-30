@@ -47,7 +47,7 @@ function pages(D, A){
   const uni = D.uni || 'Your university', prog = D.prog || 'Online programme';
   const valid = fmtDate(D.valid), date = fmtDate(D.date);
   const foot = n => `<div class="foot"><span>www.collegevidya.com</span><span>${n ? String(n).padStart(2,'0') : ''}</span></div>`;
-  const top = n => `<div class="top"><img class="logo" src="${e(lb)}logo_blue.png" alt="College Vidya"><div class="meta"><b>SCHOLARSHIP OFFER</b><span>${e(D.ref || '')}</span></div></div>`;
+  const top = n => `<div class="top"><img class="logo" src="${e(lb)}logo_blue.png" alt="College Vidya"><div class="meta"><b>${D.style === 'low' ? 'LOWEST FEE OFFER' : 'SCHOLARSHIP OFFER'}</b><span>${e(D.ref || '')}</span></div></div>`;
   const art = D.image ? `<div class="art"><img src="${e(D.image)}" alt=""></div>`
     : `<div class="art blank"><div class="ring r1"></div><div class="ring r2"></div><div class="artname">${e(D.uniShort || uni)}</div><div class="artprog">${e(prog)}</div></div>`;
   const out = [];
@@ -57,8 +57,37 @@ function pages(D, A){
   const payHow = C.payOff ? {lab:'PAYING', big:/annual|year/i.test(C.pay.l || '') ? 'Yearly' : 'In full', sm:'to get this price'} : {lab:C.how.lab, big:C.how.big, sm:C.how.sm};
   const block = only ? payHow : C.how;
 
-  // page 1: the offer
-  out.push({id:'offer', html:`<div class="page p1">
+  // page 1, option 2: lowest price first
+  const low = D.style === 'low', title = low ? 'LOWEST FEE OFFER' : 'SCHOLARSHIP OFFER';
+  const cond = C.payOff ? (/annual|year/i.test(C.pay.l || '') ? 'when you pay the fee yearly' : 'when you pay the full fee at once')
+    : C.full ? 'when you pay in one or two parts within 15 days' : C.how.row.charAt(0).toLowerCase() + C.how.row.slice(1);
+  const extra = C.admin.filter(a => !/adjusted/i.test(a.l)).reduce((a, x) => a + x.v, 0);
+  const sum = [`<div><span>Programme fee</span><s>${inr(C.list)}</s></div>`]
+    .concat(C.lines.map(x => `<div><span>${e(x.l)}${x.who ? `<small>${e(x.who)}</small>` : ''}</span><b>− ${inr(x.v)}</b></div>`))
+    .concat(C.payOff ? [`<div><span>${e(C.pay.l)} discount</span><b>− ${inr(C.payOff)}</b></div>`] : [])
+    .concat(C.cash ? [`<div><span>College Vidya cashback<small>Credited after your admission is confirmed</small></span><b>− ${inr(C.cash)}</b></div>`] : []);
+  if(low) out.push({id:'offer', html:`<div class="page p1 lowp">
+<div class="band"><img class="logo" src="${e(lb)}logo_white.png" alt="College Vidya"><div class="meta"><b>${title}</b><span>${e(D.ref || '')}</span><span>${e(date)}</span></div></div>
+<div class="hello">
+  <div class="kick">PREPARED FOR</div>
+  <div class="who">${e(D.name || 'Learner')}</div>
+  <h1>${e(first)}, <em>your lowest fee</em></h1>
+  <p class="lead"><b>${e(prog)}</b> at <b>${e(uni)}</b></p>
+</div>
+<div class="price"><span class="lab">THE LOWEST YOU PAY</span><strong>${inr(C.lowest)}</strong><p>${e(cond)}${C.cash ? `, after your ${inr(C.cash)} cashback` : ''}</p>${C.list > C.lowest ? `<span class="pct">YOU SAVE ${inr(C.list - C.lowest)}</span>` : ''}</div>
+<div class="sum">${sum.join('')}<div class="end"><span>Lowest you pay</span><b>${inr(C.lowest)}</b></div></div>
+${extra ? `<p class="plus">Plus ${inr(extra)} in one-time charges, listed on page 2.</p>` : ''}
+${D.image || sum.length <= 3 ? art : ''}
+${valid ? `<div class="valid"><span>PRICE VALID TILL</span><b>${e(valid)}</b><i>Worked out from the discounts listed above. The university confirms them at admission.</i></div>` : ''}
+<div class="cvrow">
+  <div><b>Unbiased guidance</b><span>Compare approved online universities with one advisor.</span></div>
+  <div><b>Admission help</b><span>Forms, documents and fee steps, done with you.</span></div>
+  <div><b>Support after admission</b><span>College Vidya stays with you till your degree.</span></div>
+</div>
+${foot(1)}</div>`});
+
+  // page 1, option 1: scholarship first
+  else out.push({id:'offer', html:`<div class="page p1">
 <div class="band"><img class="logo" src="${e(lb)}logo_white.png" alt="College Vidya"><div class="meta"><b>SCHOLARSHIP OFFER</b><span>${e(D.ref || '')}</span><span>${e(date)}</span></div></div>
 <div class="hello">
   <div class="kick">PREPARED FOR</div>
@@ -103,7 +132,7 @@ ${foot(1)}</div>`});
     ['Confirm your programme', `Tell ${adv} your specialisation.`],
     ['Register on the university portal', `${adv} sends you the official ${e(D.uniShort || uni)} admission link.`],
     ['Upload your documents', 'Clear scans of the originals.'],
-    [C.full ? 'Pay the full fee' : 'Pay your first fee', valid ? `Before ${e(valid)}, to keep the ${word}.` : `To keep the ${word}.`]
+    [C.full || (low && C.payOff && !/annual|year/i.test(C.pay.l || '')) ? 'Pay the full fee' : 'Pay your first fee', valid ? `Before ${e(valid)}, to keep the ${word}.` : `To keep the ${word}.`]
   ];
   out.push({id:'details', html:`<div class="page p2">${top(2)}
 <div class="kick">YOUR FEE, LINE BY LINE</div>

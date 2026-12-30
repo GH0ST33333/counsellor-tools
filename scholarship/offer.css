@@ -93,3 +93,23 @@ table.fee tr.low2 td:last-child{color:#06604f}
 .cvrow>div{border-top:3px solid #16DDB6;padding-top:9px}
 .cvrow b{display:block;font-size:13.5px;color:#0e1a3a}
 .cvrow span{display:block;font-size:12px;color:#55607d;line-height:1.4}
+
+/* option 2: lowest price first */
+.lowp .price{margin:24px 60px 0;background:#1044E9;color:#fff;border-radius:20px;padding:26px 30px;position:relative}
+.lowp .price .lab{color:#b9c9ff}
+.lowp .price strong{display:block;font:800 68px/1.08 Montserrat,Arial,sans-serif;letter-spacing:-1.5px;margin:6px 0 4px}
+.lowp .price p{margin:0;font-size:16px;font-weight:600;color:#dbe4ff}
+.lowp .price .pct{position:absolute;right:30px;top:26px;background:#16DDB6;color:#06322c;font:800 13px/1 Montserrat,Arial,sans-serif;letter-spacing:1px;padding:9px 14px;border-radius:999px}
+.sum{margin:18px 60px 0;border:1px solid #d6ddef;border-radius:16px;overflow:hidden}
+.sum>div{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:9px 20px;border-bottom:1px solid #e9edf8;font-size:15px}
+.sum>div:last-child{border-bottom:0}
+.sum small{display:block;font-size:12px;color:#55607d}
+.sum s{color:#8792b0;font-weight:600}
+.sum b{color:#0b8f73;white-space:nowrap}
+.sum .end{background:#e6fbf6;font-weight:800}
+.sum .end b{font-size:19px;color:#06604f}
+.plus{margin:10px 60px 0;font-size:12.5px;color:#55607d}
+.lowp .art{height:130px;margin-top:18px}
+.lowp .art .artname{font-size:34px;bottom:48px}
+.lowp .art .artprog{bottom:22px}
+.lowp .art img{height:230px;margin-top:-50px}

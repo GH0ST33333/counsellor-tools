@@ -70,6 +70,7 @@ textarea{min-height:96px;resize:vertical}
   <details open>
     <summary>1 · Learner and programme</summary>
     <div class="grid">
+      <label class="full">Offer style<select id="style"><option value="">Option 1: scholarship first</option><option value="low">Option 2: lowest price first</option></select></label>
       <label class="full">Learner's full name<input id="name" maxlength="60" placeholder="e.g. Riya Sharma"></label>
       <label class="full">University<select id="uni"></select></label>
       <label class="full">Programme<select id="progPick"></select></label>
@@ -185,6 +186,7 @@ function fillUni(){
   pickUni();
 }
 function pickUni(){
+  AUTO = null;
   CUR = UNIS[+$('uni').value] || null; if(!CUR) return;
   PROGS = progsFor(CUR);
   $('progPick').innerHTML = PROGS.map((p,i) => `<option value="${i}">${esc(p.p)} · ${inr(p.list)}</option>`).join('') + '<option value="-1">Another programme (type it in)</option>';
@@ -198,6 +200,7 @@ function pickUni(){
   pickProg();
 }
 function pickProg(){
+  undoAuto();
   const i = +$('progPick').value, p = PROGS[i];
   PAYS = ((p && p.pay) || CUR.pay || []).filter(x => num(x.pct) || num(x.amt));
   $('pay').innerHTML = '<option value="">None</option>' + PAYS.map((x,k) => `<option value="${k}">${esc(x.l)}${num(x.pct) ? ' · ' + num(x.pct) + '%' : ' · ' + inr(x.amt)}</option>`).join('');
@@ -210,10 +213,29 @@ function pickProg(){
     }
     if(p.otp){ $('payAmt').value = p.list - p.otp; $('payPct').value = ''; } else { $('payAmt').value = ''; }
   } else { $('prog').value = ''; $('list').value = ''; $('sems').value = ''; $('exam').value = ''; $('prog').focus(); }
-  capValid();
+  autoLow(); capValid();
   $('docs').value = (/^\s*(Online\s+)?(M|PG)/i.test($('prog').value) ? PG_DOCS : UG_DOCS).join('\n');
   render();
 }
+/* option 2 opens with the lowest fee, so pick the payment discount that gets there. Discounts that still need confirming are left for the advisor. */
+let AUTO = null;
+function undoAuto(){
+  if(!AUTO) return;
+  AUTO.off.forEach(i => { const cb = document.querySelector(`[data-i="${i}"]`); if(cb) cb.checked = true; });
+  $('pay').value = ''; AUTO = null;
+}
+function autoLow(){
+  if($('style').value !== 'low' || !CUR || $('pay').value !== '' || num($('payPct').value) || num($('payAmt').value)) return;
+  const ticks = [...document.querySelectorAll('#sch input[type=checkbox]:checked')], low = () => CVOffer.compute(state()).lowest;
+  let best = {v:low(), k:'', off:false};
+  const alone = CUR.offerOnly && ticks.length;
+  if(alone) ticks.forEach(c => { c.checked = false; });
+  PAYS.forEach((p, k) => { if(p.check) return; $('pay').value = k; const v = low(); if(v < best.v) best = {v, k:String(k), off:alone}; });
+  $('pay').value = best.k;
+  if(alone && !best.off) ticks.forEach(c => { c.checked = true; });
+  if(best.k !== '') AUTO = {off:best.off ? ticks.map(c => c.dataset.i) : []};
+}
+$('style').addEventListener('change', () => { if($('style').value === 'low') autoLow(); else undoAuto(); capValid(); render(); });
 $('uni').addEventListener('change', pickUni);
 $('progPick').addEventListener('change', pickProg);
 
@@ -250,7 +272,7 @@ function state(){
   const name = $('name').value.trim();
   /* semester details only hold while the fee is the one saved for the programme */
   const cp = curProg(), p = cp && num($('list').value) === cp.list && num($('sems').value) === cp.sems ? cp : {};
-  return {name, first:name.split(/\s+/)[0] || '', prog:$('prog').value.trim(), uni:CUR ? CUR.n : '', uniShort:CUR ? (CUR.short || CUR.n) : '',
+  return {style:$('style').value, name, first:name.split(/\s+/)[0] || '', prog:$('prog').value.trim(), uni:CUR ? CUR.n : '', uniShort:CUR ? (CUR.short || CUR.n) : '',
     list:$('list').value, sems:$('sems').value, exam:$('exam').value, schemes, pay, cashback:$('cash').value, emi:$('emi').value.trim(),
     valid:$('valid').value, date:$('date').value, ref:$('ref').value.trim(), image:IMG, checked:CUR && CUR.verified ? CUR.checked : '',
     perks:$('perks').value.split('\n').map(s => s.trim()).filter(Boolean).slice(0,4), docs:$('docs').value.split('\n').map(s => s.trim()).filter(Boolean).slice(0,5),
@@ -284,8 +306,9 @@ function overflow(){
   document.querySelectorAll('#preview .sheet').forEach((s, i) => {
     const p = s.firstElementChild, r = p.getBoundingClientRect(), k = r.height / 1123 || 1;
     const low = [...p.children].filter(c => !c.matches('.foot')).reduce((m, c) => Math.max(m, (c.getBoundingClientRect().bottom - r.top) / k), 0);
-    const over = low > 1123 - 52; s.classList.toggle('over', over);
-    if(over) bad.push(`Page ${i+1} is too full. Shorten the perks or documents.`);
+    const cv = p.querySelector('.cvrow'), flow = cv ? [...p.children].filter(c => !c.matches('.foot,.cvrow')).reduce((m, c) => Math.max(m, c.getBoundingClientRect().bottom), 0) : 0;
+    const over = low > 1123 - 52 || (cv && flow > cv.getBoundingClientRect().top); s.classList.toggle('over', over);
+    if(over) bad.push(`Page ${i+1} is too full. ${i ? 'Shorten the perks or documents.' : 'Untick a scholarship or remove the picture.'}`);
   });
   return bad;
 }
@@ -304,16 +327,17 @@ let lastW = 0;
 new ResizeObserver(() => { clearTimeout(window._ft); window._ft = setTimeout(() => { const w = $('preview').clientWidth, was = lastW; lastW = w; if(w && !was) render(); else fit(); }, 60); }).observe($('preview'));
 let rt;
 $('f').addEventListener('input', ev => { if(ADV.includes(ev.target.id)) saveAdv(); if(['uni','progPick','img'].includes(ev.target.id)) return; clearTimeout(rt); rt = setTimeout(render, 200); });
-$('f').addEventListener('change', ev => { if(ev.target.type === 'checkbox' || ev.target.id === 'pay'){ if(ev.target.dataset.i) capValid(); if(ev.target.id === 'pay'){ $('payPct').value = ''; $('payAmt').value = ''; } render(); } });
+$('f').addEventListener('change', ev => { if(ev.target.type === 'checkbox' || ev.target.id === 'pay'){ if(ev.target.id === 'pay' || ev.target.dataset.i) AUTO = null; if(ev.target.dataset.i) capValid(); if(ev.target.id === 'pay'){ $('payPct').value = ''; $('payAmt').value = ''; } render(); } });
 document.fonts && document.fonts.ready.then(render);
 
 /* WhatsApp message */
 $('waBtn').addEventListener('click', () => {
   const D = state(), C = CVOffer.compute(D);
-  const lines = [`Hi ${D.first || ''}, here is your scholarship offer for *${D.prog}* at *${D.uni}*.`.replace('Hi ,','Hi,'), '',
+  const low = D.style === 'low';
+  const lines = [low ? `Hi ${D.first || ''}, the lowest fee for *${D.prog}* at *${D.uni}* is *${inr(C.lowest)}*.`.replace('Hi ,','Hi,') : `Hi ${D.first || ''}, here is your scholarship offer for *${D.prog}* at *${D.uni}*.`.replace('Hi ,','Hi,'), '',
     `Programme fee: ${inr(C.list)}`].concat(C.lines.map(x => `${x.l}${x.pct ? ' (' + x.pct + '%' + (x.sem1 ? ' of semester 1' : '') + ')' : ''}: −${inr(x.v)}`),
     [`*Your fee: ${inr(C.net)}* (${C.how.row.charAt(0).toLowerCase() + C.how.row.slice(1)})`]);
-  if(C.lowest < C.net) lines.push(`Lowest you pay: *${inr(C.lowest)}*`);
+  if(C.lowest < C.net) lines.push(`Lowest you pay: *${inr(C.lowest)}*${C.payOff ? ` with ${C.pay.l.toLowerCase()}` : ''}${C.cash ? `${C.payOff ? ' and' : ' with'} your College Vidya cashback` : ''}`);
   if(D.valid) lines.push('', `Offer valid till ${CVOffer.fmtDate(D.valid)}.`);
   lines.push('', 'The full offer PDF is attached. Let me know when we can lock your seat.', '', $('adv').value.trim(), $('sign').value.trim());
   const txt = lines.join('\n');
@@ -349,7 +373,7 @@ $('pdfBtn').addEventListener('click', async () => {
       pdf.addImage(canvas.toDataURL('image/jpeg', 0.9), 'JPEG', 0, 0, 210, 297, undefined, 'FAST');
     }
     stage.innerHTML = '';
-    const name = `College Vidya scholarship offer - ${D.name || 'Learner'} - ${D.uniShort}.pdf`.replace(/[\\/:*?"<>|]/g, '');
+    const name = `College Vidya ${D.style === 'low' ? 'lowest fee' : 'scholarship'} offer - ${D.name || 'Learner'} - ${D.uniShort}.pdf`.replace(/[\\/:*?"<>|]/g, '');
     await save(pdf.output('blob'), name);
     $('ref').value = newRef();
   }catch(e){ say('Something went wrong while building the PDF. Please try again.'); }
