@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="../shared/gate.js" data-gate="manager"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Skywalker: manager dashboard</title>
+<meta name="claude:search" content="A manager dashboard for an admissions counselling team. Set which online universities show for each learner budget, preview the ranking for a programme, check the fee sheet against official fees and open every counsellor tool. Plain blue and white panels with tabs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef2fb,#0b1430);--panel:light-dark(#fff,#13204a);--ink:light-dark(#0e1a3a,#e9eeff);--mute:light-dark(#55607d,#a9b4d6);--line:light-dark(#d6ddef,#2a3970);--blue:#1044E9;--mint:#16DDB6;--warn:light-dark(#8a5a00,#ffc65c);--bad:light-dark(#b3261e,#ff8a75);--ok:light-dark(#0a7a5c,#16DDB6)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Montserrat,system-ui,sans-serif}
+header{background:#0b1430;color:#fff;padding:22px 20px}
+header div{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;justify-content:space-between}
+h1{margin:0;font:italic 600 32px/1.1 "Playfair Display",Georgia,serif}
+h1 span{color:var(--mint)}
+header p{margin:0;color:#b9c6ee;font-size:13px}
+nav.tabs{max-width:1100px;margin:14px auto 0;padding:0 20px;display:flex;flex-wrap:wrap;gap:6px}
+nav.tabs button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:7px 14px;font:600 14px Montserrat;cursor:pointer}
+nav.tabs button[aria-selected=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+main{max-width:1100px;margin:0 auto;padding:16px 20px 60px}
+section.tab{display:none}section.tab.on{display:block}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.panel h2{margin:0 0 4px;font-size:17px}
+.note{color:var(--mute);font-size:13px;margin:4px 0 10px}
+label{font-size:13px;font-weight:600;color:var(--mute);display:inline-grid;gap:3px}
+input,select,textarea,button{font:inherit;color:inherit}
+input,select,textarea{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+textarea{width:100%;min-height:140px;font:12px/1.4 ui-monospace,monospace}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:7px 12px;font-weight:600;cursor:pointer}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.danger{color:var(--bad)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--mint);outline-offset:1px}
+.band{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px}
+.band .row input.lbl{min-width:180px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:999px;padding:2px 4px 2px 10px;font-size:13px;background:var(--bg)}
+.chip b{font-weight:600;margin-right:4px}
+.chip small{color:var(--mute);margin-right:4px}
+.chip button{border:0;background:none;cursor:pointer;padding:2px 5px;border-radius:6px;color:var(--mute)}
+.chip button:hover{color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.st-match{color:var(--ok);font-weight:700}.st-mismatch{color:var(--bad);font-weight:700}.st-partial,.st-unclear,.st-not-found{color:var(--warn);font-weight:700}
+.fit-fits{color:var(--ok);font-weight:700}.fit-stretch{color:var(--warn);font-weight:700}.fit-over{color:var(--mute);font-weight:700}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+a.tool{display:block;border:1px solid var(--line);border-radius:12px;padding:14px;color:inherit;text-decoration:none;background:var(--panel)}
+a.tool:hover{border-color:var(--blue)}
+a.tool h3{margin:0 0 4px;font-size:16px}a.tool p{margin:0;color:var(--mute);font-size:13px}
+.who{font-size:12px;font-weight:700;color:var(--mint)}
+.saved{font-size:12px;color:var(--ok);min-height:1em}
+</style>
+</head>
+<body>
+<header><div><h1>Sky<span>walker</span></h1><p>Manager dashboard. Ranking rules, fee checks and every tool in one place. Your rules are saved in this browser only.</p></div></header>
+<nav class="tabs" role="tablist" aria-label="Sections">
+  <button role="tab" aria-selected="true" data-tab="rules">Ranking rules</button>
+  <button role="tab" aria-selected="false" data-tab="preview">Preview a learner</button>
+  <button role="tab" aria-selected="false" data-tab="fees">Fee check</button>
+  <button role="tab" aria-selected="false" data-tab="tools">All tools</button>
+  <button role="tab" aria-selected="false" data-tab="backup">Backup</button>
+</nav>
+<main>
+<section class="tab on" id="tab-rules">
+  <div class="panel">
+    <h2>How the ranking works</h2>
+    <p class="note">For each budget, universities show in the order you set below, if they offer the programme. A university up to the stretch margin over the budget shows as "Just above your budget". Pinned universities always show; when one is far over budget it goes last as the premium option. These rules feed the learner showcase page on this site and stay off the counsellor pages.</p>
+    <div class="row">
+      <label>Stretch margin (%)<input type="number" id="g-stretch" min="0" max="50" step="1"></label>
+      <label>Universities shown<input type="number" id="g-max" min="1" max="8" step="1"></label>
+      <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="g-hide"> Hide universities far over budget</label>
+    </div>
+    <div class="chips" id="pins"></div>
+    <span class="saved" id="saved" role="status"></span>
+  </div>
+  <div class="panel"><h2>Budget bands</h2><p class="note">Use the arrows to change the order. Add a university with the picker at the end of each band.</p><div id="bands"></div>
+    <div class="row" style="margin-top:12px"><button class="btn" type="button" id="addband">Add a band</button><button class="btn danger" type="button" id="reset">Reset to the starting rules</button></div></div>
+</section>
+
+<section class="tab" id="tab-preview">
+  <div class="panel"><h2>Preview what a learner sees</h2>
+    <div class="row"><label>Programme<select id="p-prog"></select></label><label>Budget<select id="p-band"></select></label><a class="btn primary" id="p-open" href="../showcase/" target="_blank" rel="noopener">Open the learner page</a></div>
+    <table style="margin-top:12px"><thead><tr><th>#</th><th>University</th><th>Fee used</th><th>Total</th><th>EMI</th><th>Budget</th></tr></thead><tbody id="p-rows"></tbody></table>
+    <p class="note" id="p-skip"></p>
+  </div>
+</section>
+
+<section class="tab" id="tab-fees">
+  <div class="panel"><h2>Your fee sheet against the official sites</h2>
+    <p class="note" id="f-src"></p>
+    <div class="row"><label>Show<select id="f-show"><option value="bad">Mismatches and unclear</option><option value="all">Everything</option></select></label><label>University<select id="f-uni"><option value="">All</option></select></label></div>
+    <table style="margin-top:12px"><thead><tr><th>University</th><th>Item</th><th>Your sheet</th><th>Official</th><th>Status</th></tr></thead><tbody id="f-rows"></tbody></table>
+  </div>
+</section>
+
+<section class="tab" id="tab-tools">
+  <div class="panel"><h2>Every tool</h2><p class="note">The counsellor pages are what the team uses. The others are yours.</p><div class="grid" id="toolgrid"></div></div>
+</section>
+
+<section class="tab" id="tab-backup">
+  <div class="panel"><h2>Back up or move your rules</h2>
+    <p class="note">Rules live in this browser. Copy them here to keep a backup or to load them on another computer.</p>
+    <div class="row"><button class="btn" type="button" id="b-copy">Copy rules</button><button class="btn" type="button" id="b-dl">Download rules file</button><span class="saved" id="b-msg" role="status"></span></div>
+    <label style="display:grid;margin-top:12px">Paste rules to load them<textarea id="b-in" spellcheck="false"></textarea></label>
+    <div class="row" style="margin-top:8px"><button class="btn primary" type="button" id="b-load">Load pasted rules</button></div>
+  </div>
+</section>
+</main>
+
+<script src="../shared/rank.js"></script>
+<script src="rules.js"></script>
+<script>
+(function(){
+'use strict';
+var R = window.CVRank, $ = function(id){return document.getElementById(id)};
+var esc = function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var U = [], byId = {}, rules;
+var clone = function(o){return JSON.parse(JSON.stringify(o))};
+function load(){ try { var r = JSON.parse(localStorage.getItem('cvRules') || 'null'); if (valid(r)) return r; } catch(e) {} return clone(window.CV_RULES_DEFAULT); }
+function valid(r){ return r && Array.isArray(r.bands) && r.bands.every(function(b){return b && typeof b.id==='string' && typeof b.label==='string' && Array.isArray(b.order)}); }
+var tSave;
+function save(){ try { localStorage.setItem('cvRules', JSON.stringify(rules)); $('saved').textContent='Saved'; clearTimeout(tSave); tSave=setTimeout(function(){$('saved').textContent=''},1500);} catch(e) { $('saved').textContent='Could not save in this browser'; } drawPreview(); }
+rules = load();
+
+function nameOf(id){ var u=byId[id]; return u ? u.name.replace(/\s*\(.*\)/,'') : id; }
+function uniOptions(skip){ return '<option value="">Add a university</option>'+U.filter(function(u){return skip.indexOf(u.id)<0}).map(function(u){return '<option value="'+esc(u.id)+'">'+esc(nameOf(u.id))+(u.priority?' (priority)':'')+'</option>'}).join(''); }
+
+function drawGlobal(){
+  $('g-stretch').value = Math.round((rules.stretch||0)*100);
+  $('g-max').value = rules.showMax || 4;
+  $('g-hide').checked = rules.hideOver !== false;
+  var pins = rules.pin || [];
+  $('pins').innerHTML = '<b style="font-size:13px">Pinned:</b> '+pins.map(function(id,i){return '<span class="chip"><b>'+esc(nameOf(id))+'</b><button type="button" data-unpin="'+i+'" aria-label="Unpin '+esc(nameOf(id))+'">&times;</button></span>'}).join('')+
+    ' <select id="addpin" aria-label="Pin a university">'+uniOptions(pins)+'</select>';
+}
+function feeTag(id){ var u=byId[id], f=u&&R.feeFor(u,'MBA'); return f ? R.lakh(f.total)+' MBA' : 'no MBA'; }
+function drawBands(){
+  $('bands').innerHTML = rules.bands.map(function(b,bi){
+    return '<div class="band"><div class="row">'+
+      '<label>Name<input class="lbl" data-b="'+bi+'" data-f="label" value="'+esc(b.label)+'"></label>'+
+      '<label>Top of budget (Rs, empty = no limit)<input type="number" step="5000" min="0" data-b="'+bi+'" data-f="max" value="'+(b.max==null?'':b.max)+'"></label>'+
+      '<label style="display:flex;gap:6px;align-items:center"><input type="checkbox" data-b="'+bi+'" data-f="emi" '+(b.emi?'checked':'')+'> EMI band</label>'+
+      '<button class="btn danger" type="button" data-delband="'+bi+'">Remove band</button></div>'+
+      '<div class="chips">'+b.order.map(function(id,i){return '<span class="chip"><small>'+(i+1)+'</small><b>'+esc(nameOf(id))+'</b><small>'+esc(feeTag(id))+'</small>'+
+        '<button type="button" data-up="'+bi+':'+i+'" aria-label="Move up">&#8593;</button><button type="button" data-down="'+bi+':'+i+'" aria-label="Move down">&#8595;</button><button type="button" data-rm="'+bi+':'+i+'" aria-label="Remove">&times;</button></span>'}).join('')+
+      '<select data-add="'+bi+'" aria-label="Add a university to '+esc(b.label)+'">'+uniOptions(b.order)+'</select></div></div>';
+  }).join('');
+}
+function drawRules(){ drawGlobal(); drawBands(); fillBandSelect(); }
+
+$('tab-rules').addEventListener('input', function(e){
+  var t=e.target, bi=t.getAttribute('data-b');
+  if (t.id==='g-stretch') rules.stretch = Math.max(0, Number(t.value)||0)/100;
+  else if (t.id==='g-max') rules.showMax = Math.max(1, Math.min(8, Number(t.value)||4));
+  else if (bi!=null){ var b=rules.bands[bi], f=t.getAttribute('data-f');
+    if (f==='label') b.label=t.value; else if (f==='max') b.max = t.value===''?null:Number(t.value); else if (f==='emi') b.emi=t.checked; fillBandSelect(); }
+  else return;
+  save();
+});
+$('tab-rules').addEventListener('change', function(e){
+  var t=e.target;
+  if (t.id==='g-hide'){ rules.hideOver=t.checked; save(); return; }
+  if (t.id==='addpin' && t.value){ (rules.pin=rules.pin||[]).push(t.value); drawGlobal(); save(); return; }
+  var a=t.getAttribute('data-add'); if (a!=null && t.value){ rules.bands[a].order.push(t.value); drawBands(); save(); }
+});
+$('tab-rules').addEventListener('click', function(e){
+  var t=e.target.closest('button'); if(!t) return;
+  var k, p;
+  if ((k=t.getAttribute('data-unpin'))!=null){ rules.pin.splice(k,1); drawGlobal(); save(); return; }
+  if ((k=t.getAttribute('data-delband'))!=null){ if(sure(t)){ rules.bands.splice(k,1); drawRules(); save(); } return; }
+  ['up','down','rm'].forEach(function(act){ var v=t.getAttribute('data-'+act); if(v==null) return; p=v.split(':').map(Number); var o=rules.bands[p[0]].order, i=p[1];
+    if (act==='up' && i>0){ o.splice(i-1,0,o.splice(i,1)[0]); }
+    if (act==='down' && i<o.length-1){ o.splice(i+1,0,o.splice(i,1)[0]); }
+    if (act==='rm'){ o.splice(i,1); }
+    drawBands(); save(); });
+});
+$('addband').addEventListener('click', function(){ rules.bands.push({id:'b'+Date.now().toString(36), label:'New band', max:null, order:[]}); drawRules(); save(); });
+$('reset').addEventListener('click', function(){ if(sure($('reset'))){ rules=clone(window.CV_RULES_DEFAULT); drawRules(); save(); } });
+// Two clicks to confirm, so nothing is lost by one stray click.
+function sure(b){ if (b.dataset.sure){ return true; } var was=b.textContent; b.dataset.sure=1; b.textContent='Click again to confirm'; setTimeout(function(){ if(document.body.contains(b)){ delete b.dataset.sure; b.textContent=was; } },4000); return false; }
+
+// Preview
+$('p-prog').innerHTML = R.PROGS.map(function(p){return '<option>'+p+'</option>'}).join('');
+function fillBandSelect(){ var v=$('p-band').value; $('p-band').innerHTML = rules.bands.map(function(b){return '<option value="'+esc(b.id)+'">'+esc(b.label)+'</option>'}).join(''); if (v) $('p-band').value=v; if((!v || !$('p-band').value) && rules.bands.length) $('p-band').value = rules.bands[Math.min(3,rules.bands.length-1)].id; }
+function drawPreview(){
+  if (!U.length) return;
+  var prog=$('p-prog').value, bid=$('p-band').value, b=rules.bands.filter(function(x){return x.id===bid})[0];
+  var list = R.rank(U, rules, {prog:prog, band:bid});
+  $('p-rows').innerHTML = list.map(function(x,i){ return '<tr><td>'+(i+1)+'</td><td>'+esc(nameOf(x.rec.id))+(x.pinned?' <small>(pinned)</small>':'')+'</td><td>'+esc(x.fee.label)+'</td><td>'+esc(R.inr(x.fee.total))+'</td><td>'+(x.fee.emi?esc(R.inr(x.fee.emi.amount))+'/month':'&ndash;')+'</td><td class="fit-'+x.fit+'">'+(b&&b.max?{fits:'Inside',stretch:'Just above',over:'Premium (pinned)'}[x.fit]:'No limit')+'</td></tr>'; }).join('') || '<tr><td colspan="6">No university in this band offers '+esc(prog)+'.</td></tr>';
+  var shown={}; list.forEach(function(x){shown[x.rec.id]=1});
+  var skipped = (b?b.order:[]).filter(function(id){return !shown[id]}).map(function(id){ var u=byId[id]; return nameOf(id)+(u&&R.offers(u,prog)?' (over budget or past the limit)':' (no '+prog+')'); });
+  $('p-skip').textContent = skipped.length ? 'Left out: '+skipped.join(', ')+'.' : '';
+  $('p-open').href = '../showcase/?prog='+encodeURIComponent(prog)+'&band='+encodeURIComponent(bid);
+}
+$('p-prog').addEventListener('change', drawPreview); $('p-band').addEventListener('change', drawPreview);
+
+// Fee check
+function drawFees(){
+  var show=$('f-show').value, uni=$('f-uni').value, rows=[];
+  U.forEach(function(u){ if (uni && u.id!==uni) return; (u.fee_check||[]).forEach(function(c){ var st=String(c.status||'').toLowerCase(); if (show==='bad' && st==='match') return; rows.push('<tr><td>'+esc(nameOf(u.id))+'</td><td>'+esc(c.item)+'</td><td>'+esc(c.sheet)+'</td><td>'+esc(c.official)+(c.note?'<br><small>'+esc(c.note)+'</small>':'')+'</td><td class="st-'+esc(st.replace(/\s+/g,'-'))+'">'+esc(c.status)+'</td></tr>'); }); });
+  $('f-rows').innerHTML = rows.join('') || '<tr><td colspan="5">Nothing to show.</td></tr>';
+}
+$('f-show').addEventListener('change', drawFees); $('f-uni').addEventListener('change', drawFees);
+
+// Tools
+var TOOLS = [
+  {who:'Learner', name:'Learner showcase', path:'../showcase/', about:'The page to screen-share on Google Meet: the learner\u2019s shortlist with fees, EMI, how they study and exams.'},
+  {who:'Counsellors', name:'Learner handout', path:'../handout/', about:'The 7-page College Vidya guide saved as a PDF.'},
+  {who:'Counsellors', name:'Detailed learner report', path:'../report/', about:'Full comparison report from a pasted intake.'},
+  {who:'Counsellors', name:'Follow-up cadences', path:'../cadences/', about:'The team\u2019s WhatsApp and email follow-ups for 13 learner situations.'},
+  {who:'Counsellors', name:'Scholarship offer maker', path:'../scholarship/', about:'A PDF scholarship offer for one learner.'},
+  {who:'Counsellors', name:'University hub', path:'../hub/', about:'Every university on the course list, with a PDF brief for each priority university.'},
+  {who:'You', name:'Daily fee check', path:'../fee-watch/', about:'The daily check of priority universities\u2019 official fee pages, with what changed.'}
+];
+$('toolgrid').innerHTML = TOOLS.map(function(t){return '<a class="tool" href="'+esc(t.path)+'"><span class="who">'+esc(t.who)+'</span><h3>'+esc(t.name)+'</h3><p>'+esc(t.about)+'</p></a>'}).join('');
+
+// Backup
+function json(){ return JSON.stringify(rules, null, 2); }
+$('b-copy').addEventListener('click', function(){ (navigator.clipboard?navigator.clipboard.writeText(json()):Promise.reject()).then(function(){$('b-msg').textContent='Copied'},function(){ $('b-in').value=json(); $('b-msg').textContent='Copy the text in the box below'; }); });
+$('b-dl').addEventListener('click', function(){ var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([json()],{type:'application/json'})); a.download='ranking-rules.json'; a.click(); setTimeout(function(){URL.revokeObjectURL(a.href)},1000); });
+$('b-load').addEventListener('click', function(){ try { var r=JSON.parse($('b-in').value); if(!valid(r)) throw 0; rules=r; drawRules(); save(); $('b-msg').textContent='Loaded'; } catch(e) { $('b-msg').textContent='That text is not a rules file'; } });
+
+// Tabs
+document.querySelector('.tabs').addEventListener('click', function(e){ var t=e.target.getAttribute('data-tab'); if(!t) return;
+  document.querySelectorAll('.tabs button').forEach(function(b){ b.setAttribute('aria-selected', String(b.getAttribute('data-tab')===t)); });
+  document.querySelectorAll('section.tab').forEach(function(s){ s.classList.toggle('on', s.id==='tab-'+t); });
+  if (t==='preview') drawPreview(); if (t==='fees') drawFees(); });
+
+fetch('../hub/data/universities.json').then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(d){
+  U = d.slice().sort(function(a,b){ return (b.priority?1:0)-(a.priority?1:0) || (a.order||99)-(b.order||99); });
+  U.forEach(function(u){ byId[u.id]=u; });
+  $('f-uni').innerHTML += U.map(function(u){return '<option value="'+esc(u.id)+'">'+esc(nameOf(u.id))+'</option>'}).join('');
+  var dt = U.map(function(u){return u.updated}).filter(Boolean).sort().pop();
+  $('f-src').textContent = 'From the University hub research'+(dt?', last updated '+dt:'')+'. Official fees change often: check before quoting.';
+  drawRules(); drawPreview(); drawFees();
+}).catch(function(){ document.querySelector('main').insertAdjacentHTML('afterbegin','<div class="panel">Could not load the universities. Reload the page.</div>'); drawRules(); });
+})();
+</script>
+</body>
+</html>
