@@ -15,7 +15,8 @@
 (function () {
   'use strict';
   var GATE = {
-    team: { salt: '6549f5e8edf0aa92c196f71759152ca6', hash: '6ecaba680f8cf1d4e522159348ed284de1e0082c382a3a50506855496513693c' }
+    // Password screen off since 2026-12-30. To switch it back on, add a new code from set-password.html:
+    // team: { salt: '...', hash: '...' },
     // manager: { salt: '...', hash: '...' }   (with none, manager pages ask for the team password)
   };
   var ITER = 250000, DAYS = 30;
