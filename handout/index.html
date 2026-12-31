@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=Playfair+Display:ital,wght@1,500;1,600;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="benefits.css">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#eef2fb,#0b1430);--panel:light-dark(#ffffff,#13204a);--ink:light-dark(#0e1a3a,#e9eeff);--mute:light-dark(#55607d,#a9b4d6);--line:light-dark(#d6ddef,#2a3970);--blue:#1044E9;--deep:#063BA7;--mint:#16DDB6}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -285,6 +286,7 @@ details.hand>summary{font-size:13.5px;font-weight:600;color:light-dark(var(--blu
       <label class="chk"><input type="checkbox" id="pAssured" checked>CV Assured</label>
       <label class="chk"><input type="checkbox" id="pTools" checked>Tools and CV Sara</label>
       <label class="chk"><input type="checkbox" id="pNext" checked>Next steps and thank you</label>
+      <label class="chk"><input type="checkbox" id="pBenefits">Benefits handbook (5 more pages)</label>
     </details>
   </form>
 
@@ -294,6 +296,7 @@ details.hand>summary{font-size:13.5px;font-weight:600;color:light-dark(var(--blu
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="benefits.js"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -728,6 +731,8 @@ function pages(D){
         </div>
       </div>`));
   }
+  /* the College Vidya benefits handbook, after the guide (benefits.js) */
+  if($('pBenefits').checked && window.CVBenefits) out.push(...CVBenefits.pages(D, n+1));
   return out;
 }
 

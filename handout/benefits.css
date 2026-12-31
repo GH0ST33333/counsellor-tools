@@ -1,0 +1,92 @@
+/* Styles for the benefits handbook pages (benefits.js). Everything is scoped to .bh. */
+.bh *{box-sizing:border-box}
+.bh{width:794px;height:1123px;position:relative;overflow:hidden;background:#fff;color:#0e1a3a;font:400 13px/1.45 Montserrat,Arial,sans-serif;padding:0 60px}
+.bh .logo{position:absolute;left:60px;top:56px;height:46px}
+.bh .pno{position:absolute;top:56px;right:60px;font:600 22px/1 Montserrat,Arial,sans-serif;color:#a1b5f6}
+.bh .foot{position:absolute;left:60px;right:60px;bottom:32px;display:flex;justify-content:space-between;font:400 12px/1.2 Montserrat,Arial,sans-serif;color:#8792b0;letter-spacing:1.5px}
+.bh .foot.w{color:#a9bdfa}
+.bh .in{position:absolute;left:60px;right:60px;top:127px}
+.bh .kick{font:700 13px/1.2 Montserrat,Arial,sans-serif;letter-spacing:2px}
+.bh h2{font:italic 700 34px/1.1 "Playfair Display",Georgia,serif;margin:7px 0 10px;color:#0e1a3a}
+.bh h2 em{color:#4F74EE;font-weight:500}
+.bh h3{font:italic 700 21px/1.2 "Playfair Display",Georgia,serif;color:#1044E9;margin:17px 0 8px}
+.bh .lead{font:400 15px/1.5 Montserrat,Arial,sans-serif;color:#3a4566;margin:0 0 14px}
+.bh .hero{position:absolute;left:0;top:0;width:794px;height:560px;background:#1044E9;color:#fff;overflow:hidden}
+.bh .hero .glow{position:absolute;right:-140px;top:60px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,#3a6af2 0%,rgba(16,68,233,0) 70%)}
+.bh .hero .bar{position:absolute;right:0;top:40px;width:250px;height:54px;background:#0c3ccf}
+.bh .hero .logo{height:53px}
+.bh .hero .tag{position:absolute;left:60px;top:179px;font:600 12px/1.2 Montserrat,Arial,sans-serif;letter-spacing:2px}
+.bh .hero h1{position:absolute;left:60px;top:206px;margin:0;font:italic 500 66px/68.6px "Playfair Display",Georgia,serif;white-space:nowrap}
+.bh .hero h1 b{font:800 66px/68.6px Montserrat,Arial,sans-serif;font-style:normal;color:#16DDB6;letter-spacing:-2px}
+.bh .hero .sub{position:absolute;left:60px;top:363px;width:640px;font:italic 500 16.5px/24.75px "Playfair Display",Georgia,serif;color:#dbe4ff}
+.bh .figs{position:absolute;left:60px;right:60px;top:423.5px;display:flex;gap:12px}
+.bh .figs div{flex:1;height:102.5px;background:#0c3ccf;border-radius:14px;padding:9px 14px}
+.bh .figs b{display:block;font:800 28px/34px Montserrat,Arial,sans-serif}
+.bh .figs span{display:block;font:600 11px/14.85px Montserrat,Arial,sans-serif;letter-spacing:1px;color:#b9c9ff;margin-top:3px}
+.bh .row{display:flex;gap:10px;margin-bottom:10px}
+.bh .card{flex:1;display:block;position:relative;background:#fff;border:1.5px solid #d6ddef;border-radius:14px;padding:13px 15.5px 14px}
+.bh .card.hi{background:#f3f6ff;border-color:#1044E9}
+.bh .card .k{display:block;font:700 11px/1.25 Montserrat,Arial,sans-serif;letter-spacing:1px;color:#1044E9;padding-right:20px}
+.bh .card .t{display:block;font:700 16px/1.25 Montserrat,Arial,sans-serif;color:#0e1a3a;margin:5px 0 5px}
+.bh .card .d{display:block;font:400 13px/18.85px Montserrat,Arial,sans-serif;color:#3a4566}
+.bh .card .go,.bh .panel .go,.bh .mini .go{position:absolute;right:14px;top:13px;width:13px;height:13px}
+.bh .sm h3{margin:21px 0 9px}
+.bh .sm .card{padding:13px 15.5px 13px}
+.bh .sm .card .t{font-size:15px;margin:4px 0 3px}
+.bh .sm .card .d{font-size:12.5px;line-height:17.6px}
+.bh .vow{background:#e6fbf6;border-left:4px solid #16DDB6;border-radius:0 10px 10px 0;padding:13px 16px;font:italic 600 17px/24px "Playfair Display",Georgia,serif;color:#0e1a3a}
+.bh .tap{display:inline-block;width:10px;height:10px;margin:0 1px}
+.bh .fn{font:400 11.5px/16.7px Montserrat,Arial,sans-serif;color:#55607d}
+.bh .panel{display:flex;position:relative;border:1.5px solid #1044E9;border-radius:18px;background:#f3f6ff;overflow:hidden}
+.bh .panel .l{width:262px;flex:none;background:#1044E9;color:#fff;padding:22px 20px 18px 22px}
+.bh .panel .l .k{font:700 11px/1.25 Montserrat,Arial,sans-serif;letter-spacing:2px;color:#b9c9ff}
+.bh .panel .l .big{font:800 44px/46px Montserrat,Arial,sans-serif;letter-spacing:-1.5px;margin:12px 0 13px}
+.bh .panel .l .big i{font:italic 500 48px/46px "Playfair Display",Georgia,serif;color:#16DDB6;letter-spacing:0}
+.bh .panel .l .s{font:italic 500 15px/21.75px "Playfair Display",Georgia,serif;color:#dbe4ff}
+.bh .panel .r{flex:1;padding:17px 20px 17px}
+.bh .panel .r .k{font:700 11px/1.25 Montserrat,Arial,sans-serif;letter-spacing:1px;color:#1044E9}
+.bh .panel .r .h{font:italic 700 22px/26px "Playfair Display",Georgia,serif;margin:4px 0 4px}
+.bh .panel .r .d{font:400 13px/18.85px Montserrat,Arial,sans-serif;color:#3a4566;margin-bottom:10px}
+.bh .tiles{display:flex;flex-wrap:wrap;gap:7px}
+.bh .tiles div{width:calc(50% - 3.5px);background:#fff;border:1.5px solid #d6ddef;border-radius:10px;padding:8px 11px 8px}
+.bh .tiles b{display:block;font:700 13.5px/17px Montserrat,Arial,sans-serif}
+.bh .tiles span{display:block;font:500 11.5px/16px Montserrat,Arial,sans-serif;color:#55607d;margin-top:3px}
+.bh .kit .l{width:301.5px}
+.bh .kit .l .big{font-size:54px;line-height:66px;margin:4px 0 14px}
+.bh .kit .l .big i{font-size:54px}
+.bh .kit .r{padding:14px 20px 15px}
+.bh .kit .r .h{font-size:24px;line-height:27.6px}
+.bh .band{position:absolute;left:0;right:0;bottom:0;background:#1044E9;color:#fff;padding:0 60px}
+.bh .band h4{font:800 46px/56px Montserrat,Arial,sans-serif;letter-spacing:-1.5px;margin:0}
+.bh .band .t2{font:italic 500 17px/22.6px "Playfair Display",Georgia,serif;margin-top:5px}
+.bh .band .t2 i{color:#16DDB6}
+.bh .ct{display:flex;gap:10px;margin-top:17px}
+.bh .ct div{flex:1;background:#0c3ccf;border-radius:12px;padding:11px 14px 12px;font:700 15.5px/19px Montserrat,Arial,sans-serif}
+.bh .ct span{display:block;font:600 10.5px/13px Montserrat,Arial,sans-serif;letter-spacing:1px;color:#a9bdfa;margin-bottom:5px}
+.bh .sign{margin-top:11px;font:italic 600 17px/22.6px "Playfair Display",Georgia,serif}
+.bh .sign b{font:700 14px Montserrat,Arial,sans-serif;font-style:normal;color:#16DDB6}
+.bh .two{display:flex;gap:10px;margin-bottom:14px}
+.bh .two>div{flex:1;border-radius:14px;padding:11px 15px 12px;font:400 13px/18.85px Montserrat,Arial,sans-serif}
+.bh .two .k{font:700 11px/1.25 Montserrat,Arial,sans-serif;letter-spacing:1px;margin-bottom:5px}
+.bh .two .a{background:#f6f8fe;border:1px solid #d6ddef;color:#3a4566}
+.bh .two .a .k{color:#55607d}
+.bh .two .b{background:#1044E9;color:#dbe4ff;border:1px solid #1044E9}
+.bh .two .b .k{color:#16DDB6}
+.bh .money .card{padding:12px 14px 11px}
+.bh .money .k{color:#55607d}
+.bh .money .upto{display:block;font:600 11.5px/14px Montserrat,Arial,sans-serif;color:#55607d;margin-top:7px}
+.bh .money .n{display:block;font:800 30px/36px Montserrat,Arial,sans-serif;color:#1044E9}
+.bh .money .d{font-size:12.5px;line-height:18.1px;margin-top:5px}
+.bh .ev{display:flex;flex-wrap:wrap;column-gap:22px}
+.bh .ev div{width:calc(50% - 11px);position:relative;padding:9px 0 9px 22px;border-bottom:1px solid #e4e9fb;font:500 13px/18px Montserrat,Arial,sans-serif;color:#3a4566}
+.bh .ev i{position:absolute;left:3px;top:14px;width:8px;height:8px;border-radius:50%;background:#16DDB6}
+.bh .ev div:nth-child(n+3){border-bottom:0}
+.sheet>.bh{transform-origin:0 0}
+.bh .in.low{top:590px}
+.bh .in.low .lead{font-size:16px;margin-bottom:17px}
+.bh .vow{margin-top:22px}
+.bh .fn.mid{margin:9px 0 20px}
+.bh .band{height:290px;padding-top:31px}
+.bh .band.find{height:240px;padding-top:28px}
+.bh .band.find h4{font-size:36px;line-height:42px}
+.bh .row.money{margin:12px 0 8px}
