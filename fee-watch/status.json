@@ -1,10 +1,10 @@
 {
- "checked_at": "2026-12-30T11:06:00.763Z",
+ "checked_at": "2026-12-31T11:26:06.637Z",
  "universities": [
   {
    "id": "amity-university",
    "name": "Amity University",
-   "checked_at": "2026-12-30T11:06:00.763Z",
+   "checked_at": "2026-12-31T11:26:06.637Z",
    "pages": [
     {
      "label": "Online MBA",
@@ -353,7 +353,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-30T11:06:00.763Z"
+     "last_read_at": "2026-12-31T11:26:06.637Z"
     },
     {
      "label": "Online BBA",
@@ -698,7 +698,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-30T11:06:00.763Z"
+     "last_read_at": "2026-12-31T11:26:06.637Z"
     }
    ],
    "hub_not_seen": [],
@@ -1012,7 +1012,7 @@
   {
    "id": "lovely-professional-university",
    "name": "Lovely Professional University",
-   "checked_at": "2026-12-30T11:06:00.763Z",
+   "checked_at": "2026-12-31T11:26:06.637Z",
    "pages": [
     {
      "label": "Online MBA",
@@ -1031,7 +1031,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-30T11:06:00.763Z"
+     "last_read_at": "2026-12-31T11:26:06.637Z"
     },
     {
      "label": "Online MCA",
@@ -1050,7 +1050,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-30T11:06:00.763Z"
+     "last_read_at": "2026-12-31T11:26:06.637Z"
     },
     {
      "label": "Online MCA AR/VR Game Development",
@@ -1069,7 +1069,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-30T11:06:00.763Z"
+     "last_read_at": "2026-12-31T11:26:06.637Z"
     },
     {
      "label": "Online BBA",
@@ -1088,7 +1088,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-30T11:06:00.763Z"
+     "last_read_at": "2026-12-31T11:26:06.637Z"
     },
     {
      "label": "Online BCA",
@@ -1107,7 +1107,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-30T11:06:00.763Z"
+     "last_read_at": "2026-12-31T11:26:06.637Z"
     }
    ],
    "hub_not_seen": [
@@ -1325,7 +1325,7 @@
   {
    "id": "chandigarh-university",
    "name": "Chandigarh University",
-   "checked_at": "2026-12-30T11:06:00.763Z",
+   "checked_at": "2026-12-31T11:26:06.637Z",
    "pages": [
     {
      "label": "Online MBA",
@@ -1354,7 +1354,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-30T11:06:00.763Z"
+     "last_read_at": "2026-12-31T11:26:06.637Z"
     },
     {
      "label": "Online BBA",
@@ -1403,7 +1403,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-30T11:06:00.763Z"
+     "last_read_at": "2026-12-31T11:26:06.637Z"
     },
     {
      "label": "Online BCA",
@@ -1432,7 +1432,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-30T11:06:00.763Z"
+     "last_read_at": "2026-12-31T11:26:06.637Z"
     },
     {
      "label": "Online MCA",
@@ -1455,7 +1455,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-30T11:06:00.763Z"
+     "last_read_at": "2026-12-31T11:26:06.637Z"
     }
    ],
    "hub_not_seen": [
@@ -1839,14 +1839,11 @@
   {
    "id": "uttaranchal-university",
    "name": "Uttaranchal University",
-   "checked_at": "2026-12-30T11:06:00.763Z",
+   "checked_at": "2026-12-31T11:26:06.637Z",
    "pages": [
     {
      "label": "Online MBA",
      "url": "https://www.onlineuu.in/mba.php",
-     "state": "not_read",
-     "error": "fetch failed",
-     "last_read_at": "2026-12-29T11:29:11.084Z",
      "amounts": [
       2500,
       3733,
@@ -1858,14 +1855,26 @@
       103600,
       144000,
       148000
-     ]
+     ],
+     "context": {
+      "2500": "ailable for limited time. - Above fees include the examination fee of [Rs. 2500]/- per semester. Eligibility A Bachelor’s degree o",
+      "3733": "e: INR 37,000 INR 25,900 Scholarship Applied No-Cost EMI: Starting at [INR 3,733] - Early Bird Scholarship is available for limited",
+      "25900": "arship + 2,000 Additional Concession Applied Semester Fee: INR 37,000 [INR 25,900] Scholarship Applied No-Cost EMI: Starting at INR",
+      "37000": "9,800 Scholarship + 2,000 Additional Concession Applied Semester Fee: [INR 37,000] INR 25,900 Scholarship Applied No-Cost EMI: Start",
+      "49800": "olarship + 4,000 Additional Concession Applied Annual Fee: INR 72,000 [INR 49,800] Scholarship + 2,000 Additional Concession Applied",
+      "72000": "99,600 Scholarship + 4,000 Additional Concession Applied Annual Fee: [INR 72,000] INR 49,800 Scholarship + 2,000 Additional Concess",
+      "99600": "tal Program Fee: INR 1,48,000 INR 1,03,600 One Time Fee: INR 1,44,000 [INR 99,600] Scholarship + 4,000 Additional Concession Applied",
+      "103600": "Fee* Avail 30% Early Bird Scholarship Total Program Fee: INR 1,48,000 [INR 1,03,600] One Time Fee: INR 1,44,000 INR 99,600 Scholarship",
+      "144000": "cholarship Total Program Fee: INR 1,48,000 INR 1,03,600 One Time Fee: [INR 1,44,000] INR 99,600 Scholarship + 4,000 Additional Concess",
+      "148000": "ects Program Fee* Avail 30% Early Bird Scholarship Total Program Fee: [INR 1,48,000] INR 1,03,600 One Time Fee: INR 1,44,000 INR 99,60"
+     },
+     "state": "same",
+     "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
+     "last_read_at": "2026-12-31T11:26:06.637Z"
     },
     {
      "label": "Online MCA",
      "url": "https://www.onlineuu.in/mca.php",
-     "state": "not_read",
-     "error": "fetch failed",
-     "last_read_at": "2026-12-29T11:29:11.084Z",
      "amounts": [
       2500,
       3667,
@@ -1877,14 +1886,26 @@
       102000,
       116000,
       120000
-     ]
+     ],
+     "context": {
+      "2500": "ailable for limited time. - Above fees include the examination fee of [Rs. 2500]/- per semester. Eligibility Passed B.C.A/ B.Sc. (",
+      "3667": "e: INR 30,000 INR 25,500 Scholarship Applied No-Cost EMI: Starting at [INR 3,667] - Early Bird Scholarship is available for limited",
+      "25500": "arship + 2,000 Additional Concession Applied Semester Fee: INR 30,000 [INR 25,500] Scholarship Applied No-Cost EMI: Starting at INR",
+      "30000": "9,000 Scholarship + 2,000 Additional Concession Applied Semester Fee: [INR 30,000] INR 25,500 Scholarship Applied No-Cost EMI: Start",
+      "49000": "olarship + 4,000 Additional Concession Applied Annual Fee: INR 58,000 [INR 49,000] Scholarship + 2,000 Additional Concession Applied",
+      "58000": "98,000 Scholarship + 4,000 Additional Concession Applied Annual Fee: [INR 58,000] INR 49,000 Scholarship + 2,000 Additional Concess",
+      "98000": "tal Program Fee: INR 1,20,000 INR 1,02,000 One Time Fee: INR 1,16,000 [INR 98,000] Scholarship + 4,000 Additional Concession Applied",
+      "102000": "Fee* Avail 15% Early Bird Scholarship Total Program Fee: INR 1,20,000 [INR 1,02,000] One Time Fee: INR 1,16,000 INR 98,000 Scholarship",
+      "116000": "cholarship Total Program Fee: INR 1,20,000 INR 1,02,000 One Time Fee: [INR 1,16,000] INR 98,000 Scholarship + 4,000 Additional Concess",
+      "120000": "ects Program Fee* Avail 15% Early Bird Scholarship Total Program Fee: [INR 1,20,000] INR 1,02,000 One Time Fee: INR 1,16,000 INR 98,00"
+     },
+     "state": "same",
+     "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
+     "last_read_at": "2026-12-31T11:26:06.637Z"
     },
     {
      "label": "Online BBA",
      "url": "https://www.onlineuu.in/bba.php",
-     "state": "not_read",
-     "error": "fetch failed",
-     "last_read_at": "2026-12-29T11:29:11.084Z",
      "amounts": [
       2417,
       2500,
@@ -1896,14 +1917,26 @@
       108000,
       114000,
       120000
-     ]
+     ],
+     "context": {
+      "2417": "e: INR 20,000 INR 18,000 Scholarship Applied No-Cost EMI: Starting at [INR 2,417] - Early Bird Scholarship is available for limited",
+      "2500": "ailable for limited time. - Above fees include the examination fee of [Rs. 2500]/- per semester. Eligibility 10+2 Pass candidates",
+      "18000": "arship + 2,000 Additional Concession Applied Semester Fee: INR 20,000 [INR 18,000] Scholarship Applied No-Cost EMI: Starting at INR",
+      "20000": "4,000 Scholarship + 2,000 Additional Concession Applied Semester Fee: [INR 20,000] INR 18,000 Scholarship Applied No-Cost EMI: Start",
+      "34000": "olarship + 6,000 Additional Concession Applied Annual Fee: INR 38,000 [INR 34,000] Scholarship + 2,000 Additional Concession Applied",
+      "38000": ",02,000 Scholarship + 6,000 Additional Concession Applied Annual Fee: [INR 38,000] INR 34,000 Scholarship + 2,000 Additional Concess",
+      "102000": "tal Program Fee: INR 1,20,000 INR 1,08,000 One Time Fee: INR 1,14,000 [INR 1,02,000] Scholarship + 6,000 Additional Concession Applied",
+      "108000": "Early Bird Scholarship on Program Fee Total Program Fee: INR 1,20,000 [INR 1,08,000] One Time Fee: INR 1,14,000 INR 1,02,000 Scholarsh",
+      "114000": "rogram Fee Total Program Fee: INR 1,20,000 INR 1,08,000 One Time Fee: [INR 1,14,000] INR 1,02,000 Scholarship + 6,000 Additional Conce",
+      "120000": "e* Avail 10% Early Bird Scholarship on Program Fee Total Program Fee: [INR 1,20,000] INR 1,08,000 One Time Fee: INR 1,14,000 INR 1,02,"
+     },
+     "state": "same",
+     "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
+     "last_read_at": "2026-12-31T11:26:06.637Z"
     },
     {
      "label": "Online BCA",
      "url": "https://www.onlineuu.in/bca.php",
-     "state": "not_read",
-     "error": "fetch failed",
-     "last_read_at": "2026-12-29T11:29:11.084Z",
      "amounts": [
       2417,
       2500,
@@ -1915,14 +1948,26 @@
       108000,
       114000,
       120000
-     ]
+     ],
+     "context": {
+      "2417": "e: INR 20,000 INR 18,000 Scholarship Applied No-Cost EMI: Starting at [INR 2,417] - Early Bird Scholarship is available for limited",
+      "2500": "ailable for limited time. - Above fees include the examination fee of [Rs. 2500]/- per semester. Eligibility 10+2 Pass candidates",
+      "18000": "arship + 2,000 Additional Concession Applied Semester Fee: INR 20,000 [INR 18,000] Scholarship Applied No-Cost EMI: Starting at INR",
+      "20000": "4,000 Scholarship + 2,000 Additional Concession Applied Semester Fee: [INR 20,000] INR 18,000 Scholarship Applied No-Cost EMI: Start",
+      "34000": "olarship + 6,000 Additional Concession Applied Annual Fee: INR 38,000 [INR 34,000] Scholarship + 2,000 Additional Concession Applied",
+      "38000": ",02,000 Scholarship + 6,000 Additional Concession Applied Annual Fee: [INR 38,000] INR 34,000 Scholarship + 2,000 Additional Concess",
+      "102000": "tal Program Fee: INR 1,20,000 INR 1,08,000 One Time Fee: INR 1,14,000 [INR 1,02,000] Scholarship + 6,000 Additional Concession Applied",
+      "108000": "Early Bird Scholarship on Program Fee Total Program Fee: INR 1,20,000 [INR 1,08,000] One Time Fee: INR 1,14,000 INR 1,02,000 Scholarsh",
+      "114000": "rogram Fee Total Program Fee: INR 1,20,000 INR 1,08,000 One Time Fee: [INR 1,14,000] INR 1,02,000 Scholarship + 6,000 Additional Conce",
+      "120000": "e* Avail 10% Early Bird Scholarship on Program Fee Total Program Fee: [INR 1,20,000] INR 1,08,000 One Time Fee: INR 1,14,000 INR 1,02,"
+     },
+     "state": "same",
+     "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
+     "last_read_at": "2026-12-31T11:26:06.637Z"
     },
     {
      "label": "Online BA",
      "url": "https://www.onlineuu.in/ba.php",
-     "state": "not_read",
-     "error": "fetch failed",
-     "last_read_at": "2026-12-29T11:29:11.084Z",
      "amounts": [
       1722,
       2500,
@@ -1934,11 +1979,26 @@
       67500,
       69000,
       75000
-     ]
+     ],
+     "context": {
+      "1722": "e: INR 12,500 INR 11,250 Scholarship Applied No-Cost EMI: Starting at [INR 1,722] - Early Bird Scholarship is available for limited",
+      "2500": "ailable for limited time. - Above fees include the examination fee of [Rs. 2500]/- per semester. Eligibility 10+2 Pass candidates",
+      "11250": "arship + 2,000 Additional Concession Applied Semester Fee: INR 12,500 [INR 11,250] Scholarship Applied No-Cost EMI: Starting at INR",
+      "12500": "0,500 Scholarship + 2,000 Additional Concession Applied Semester Fee: [INR 12,500] INR 11,250 Scholarship Applied No-Cost EMI: Start",
+      "20500": "olarship + 6,000 Additional Concession Applied Annual Fee: INR 23,000 [INR 20,500] Scholarship + 2,000 Additional Concession Applied",
+      "23000": "61,500 Scholarship + 6,000 Additional Concession Applied Annual Fee: [INR 23,000] INR 20,500 Scholarship + 2,000 Additional Concess",
+      "61500": "Fee Total Program Fee: INR 75,000 INR 67,500 One Time Fee: INR 69,000 [INR 61,500] Scholarship + 6,000 Additional Concession Applied",
+      "67500": "% Early Bird Scholarship on Program Fee Total Program Fee: INR 75,000 [INR 67,500] One Time Fee: INR 69,000 INR 61,500 Scholarship +",
+      "69000": "on Program Fee Total Program Fee: INR 75,000 INR 67,500 One Time Fee: [INR 69,000] INR 61,500 Scholarship + 6,000 Additional Concess",
+      "75000": "e* Avail 10% Early Bird Scholarship on Program Fee Total Program Fee: [INR 75,000] INR 67,500 One Time Fee: INR 69,000 INR 61,500 Sc"
+     },
+     "state": "same",
+     "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
+     "last_read_at": "2026-12-31T11:26:06.637Z"
     }
    ],
    "hub_not_seen": [],
-   "state": "check_by_hand",
+   "state": "same",
    "hub_fees": {
     "11250": [
      "BA: per semester"
@@ -1995,7 +2055,7 @@
   {
    "id": "alliance-university",
    "name": "Alliance University",
-   "checked_at": "2026-12-30T11:06:00.763Z",
+   "checked_at": "2026-12-31T11:26:06.637Z",
    "pages": [
     {
      "label": "Online MBA",
@@ -2022,7 +2082,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-30T11:06:00.763Z"
+     "last_read_at": "2026-12-31T11:26:06.637Z"
     },
     {
      "label": "Online BBA",
@@ -2049,7 +2109,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-30T11:06:00.763Z"
+     "last_read_at": "2026-12-31T11:26:06.637Z"
     },
     {
      "label": "Online BCom (Hons)",
@@ -2078,7 +2138,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-30T11:06:00.763Z"
+     "last_read_at": "2026-12-31T11:26:06.637Z"
     }
    ],
    "hub_not_seen": [
@@ -2133,7 +2193,7 @@
   {
    "id": "dy-patil-university-pune",
    "name": "DY Patil University (Pune)",
-   "checked_at": "2026-12-30T11:06:00.763Z",
+   "checked_at": "2026-12-31T11:26:06.637Z",
    "pages": [
     {
      "label": "Fee structure",
@@ -2174,7 +2234,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-30T11:06:00.763Z"
+     "last_read_at": "2026-12-31T11:26:06.637Z"
     },
     {
      "label": "Online MBA",
@@ -2195,7 +2255,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-30T11:06:00.763Z"
+     "last_read_at": "2026-12-31T11:26:06.637Z"
     },
     {
      "label": "MBA for Working Professionals",
@@ -2214,7 +2274,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-30T11:06:00.763Z"
+     "last_read_at": "2026-12-31T11:26:06.637Z"
     },
     {
      "label": "Online MCA",
@@ -2235,7 +2295,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-30T11:06:00.763Z"
+     "last_read_at": "2026-12-31T11:26:06.637Z"
     },
     {
      "label": "Online BBA",
@@ -2264,7 +2324,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-30T11:06:00.763Z"
+     "last_read_at": "2026-12-31T11:26:06.637Z"
     },
     {
      "label": "Online BCA",
@@ -2287,7 +2347,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-30T11:06:00.763Z"
+     "last_read_at": "2026-12-31T11:26:06.637Z"
     },
     {
      "label": "Online BCom",
@@ -2304,7 +2364,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-30T11:06:00.763Z"
+     "last_read_at": "2026-12-31T11:26:06.637Z"
     }
    ],
    "hub_not_seen": [
@@ -2542,7 +2602,7 @@
   {
    "id": "manipal-university-jaipur",
    "name": "Manipal University Jaipur",
-   "checked_at": "2026-12-30T11:06:00.763Z",
+   "checked_at": "2026-12-31T11:26:06.637Z",
    "pages": [
     {
      "label": "Online MBA (MUJ)",
@@ -2573,7 +2633,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-30T11:06:00.763Z"
+     "last_read_at": "2026-12-31T11:26:06.637Z"
     },
     {
      "label": "Online MCA (MUJ)",
@@ -2604,7 +2664,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-30T11:06:00.763Z"
+     "last_read_at": "2026-12-31T11:26:06.637Z"
     },
     {
      "label": "Online BCA (MUJ)",
@@ -2633,7 +2693,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-30T11:06:00.763Z"
+     "last_read_at": "2026-12-31T11:26:06.637Z"
     },
     {
      "label": "Online BCom (MUJ)",
@@ -2662,7 +2722,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-30T11:06:00.763Z"
+     "last_read_at": "2026-12-31T11:26:06.637Z"
     }
    ],
    "hub_not_seen": [
@@ -2850,7 +2910,7 @@
   {
    "id": "shoolini-university",
    "name": "Shoolini University",
-   "checked_at": "2026-12-30T11:06:00.763Z",
+   "checked_at": "2026-12-31T11:26:06.637Z",
    "pages": [
     {
      "label": "Online MBA",
@@ -2883,7 +2943,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-30T11:06:00.763Z"
+     "last_read_at": "2026-12-31T11:26:06.637Z"
     },
     {
      "label": "MBA Premium",
@@ -2902,7 +2962,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-30T11:06:00.763Z"
+     "last_read_at": "2026-12-31T11:26:06.637Z"
     },
     {
      "label": "Online BBA",
@@ -2931,7 +2991,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-30T11:06:00.763Z"
+     "last_read_at": "2026-12-31T11:26:06.637Z"
     },
     {
      "label": "Online BCA",
@@ -2960,7 +3020,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-30T11:06:00.763Z"
+     "last_read_at": "2026-12-31T11:26:06.637Z"
     },
     {
      "label": "Online BCom (Hons)",
@@ -2977,7 +3037,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-30T11:06:00.763Z"
+     "last_read_at": "2026-12-31T11:26:06.637Z"
     },
     {
      "label": "Online MCA",
@@ -3006,7 +3066,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-30T11:06:00.763Z"
+     "last_read_at": "2026-12-31T11:26:06.637Z"
     },
     {
      "label": "Online MSc Data Science",
@@ -3023,7 +3083,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-30T11:06:00.763Z"
+     "last_read_at": "2026-12-31T11:26:06.637Z"
     }
    ],
    "hub_not_seen": [
@@ -3222,7 +3282,7 @@
   {
    "id": "sikkim-manipal-university",
    "name": "Sikkim Manipal University",
-   "checked_at": "2026-12-30T11:06:00.763Z",
+   "checked_at": "2026-12-31T11:26:06.637Z",
    "pages": [
     {
      "label": "Online MBA",
@@ -3239,7 +3299,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-30T11:06:00.763Z"
+     "last_read_at": "2026-12-31T11:26:06.637Z"
     },
     {
      "label": "MBA fee table",
@@ -3290,7 +3350,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-30T11:06:00.763Z"
+     "last_read_at": "2026-12-31T11:26:06.637Z"
     },
     {
      "label": "Online BBA",
@@ -3313,7 +3373,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-30T11:06:00.763Z"
+     "last_read_at": "2026-12-31T11:26:06.637Z"
     },
     {
      "label": "Online MCA",
@@ -3330,7 +3390,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-30T11:06:00.763Z"
+     "last_read_at": "2026-12-31T11:26:06.637Z"
     },
     {
      "label": "Online BCom",
@@ -3347,7 +3407,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-30T11:06:00.763Z"
+     "last_read_at": "2026-12-31T11:26:06.637Z"
     }
    ],
    "hub_not_seen": [
