@@ -422,9 +422,7 @@ const CV_ASSURED = `<div class="kick">CV ASSURED</div>
   <div><h5>Free 1:1 Counselling</h5><p>Talk to an expert advisor as often as you need, before and after you enroll, at no cost.</p></div>
   <div><h5>100% Refund Assistance</h5><p>UGC-aligned, guided withdrawal, with active university follow-ups till resolved.</p></div>
   <div><h5>Post-Admission Support</h5><p>One toll-free number, one email, one team, coordinating with your university whenever you need it.</p></div>
-</div>
-<div class="kick">ACCOUNTABILITY THAT MEANS SOMETHING</div>
-<p class="lead">Experience pressure tactics from our career development advisors? Report it and we'll refund your fees. Our commitment to learners comes with real consequences if we fall short.</p>`;
+</div>`;
 
 const TOOL_LINKS = [['Career Finder','https://collegevidya.com/career-finder/','Programs that match your interests and goals'],['Student Reviews','https://collegevidya.com/universities/reviews/','Real experiences from real students'],['Checklist: Pick the Right Uni','https://collegevidya.com/checklist/online-degree-course/','So nothing important slips through'],['EMI Calculator','https://collegevidya.com/emi-partners/','Know your monthly commitment up front'],['Will I Pass My Online Degree?','https://collegevidya.com/passing-percentage/','An honest check before you commit'],['LMS Experience','https://collegevidya.com/universities/lms-learning-management-system/','See how classes and exams run online'],['Coupons','https://collegevidya.com/coupons/','University coupons and cashback'],['Online University Expo','https://collegevidya.com/virtualexpo/','Meet universities and ask questions']];
 const CV_TOOLS = `<div class="kick">FREE FOR EVERYONE · EXCLUSIVE AFTER ADMISSION</div>
