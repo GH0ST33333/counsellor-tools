@@ -1,10 +1,10 @@
 {
- "checked_at": "2026-12-31T11:26:06.637Z",
+ "checked_at": "2027-01-01T11:39:59.029Z",
  "universities": [
   {
    "id": "amity-university",
    "name": "Amity University",
-   "checked_at": "2026-12-31T11:26:06.637Z",
+   "checked_at": "2027-01-01T11:39:59.029Z",
    "pages": [
     {
      "label": "Online MBA",
@@ -241,7 +241,7 @@
       "38400": "},{\\\"__typename\\\":\\\"ComponentProgramDetailsFeesItem\\\",\\\"FeesInInr\\\":\\\"[₹38,400]\\\",\\\"FeesInUSD\\\":null,\\\"Type\\\":\\\"PerSemester\\\"},{\\",
       "41700": "},{\\\"__typename\\\":\\\"ComponentProgramDetailsFeesItem\\\",\\\"FeesInInr\\\":\\\"[₹41,700]\\\",\\\"FeesInUSD\\\":null,\\\"Type\\\":\\\"PerSemester\\\"},{\\",
       "45900": "},{\\\"__typename\\\":\\\"ComponentProgramDetailsFeesItem\\\",\\\"FeesInInr\\\":\\\"[₹45,900]\\\",\\\"FeesInUSD\\\":\\\"$$840\\\",\\\"Type\\\":\\\"PerSemester\\",
-      "47100": "ester Fee. Early-Bird Scholarship Ends \\u003cspan style=\\\\\\\"color:hsl([47,100]%,51%);\\\\\\\"\\u003e31 Dec 2026.\\u003c/span\\u003e\\u00",
+      "47100": "ester Fee. Early-Bird Scholarship Ends \\u003cspan style=\\\\\\\"color:hsl([47,100]%,51%);\\\\\\\"\\u003e10 Jan 2026.\\u003c/span\\u003e\\u00",
       "47500": "},{\\\"__typename\\\":\\\"ComponentProgramDetailsFeesItem\\\",\\\"FeesInInr\\\":\\\"[₹47,500]\\\",\\\"FeesInUSD\\\":\\\"$$880\\\",\\\"Type\\\":\\\"PerSemester\\",
       "49750": "},{\\\"__typename\\\":\\\"ComponentProgramDetailsFeesItem\\\",\\\"FeesInInr\\\":\\\"[₹49,750]\\\",\\\"FeesInUSD\\\":\\\"$$1250\\\",\\\"Type\\\":\\\"PerSemester",
       "49800": "},{\\\"__typename\\\":\\\"ComponentProgramDetailsFeesItem\\\",\\\"FeesInInr\\\":\\\"[₹49,800]\\\",\\\"FeesInUSD\\\":\\\"$$1000\\\",\\\"Type\\\":\\\"PerSemester",
@@ -353,7 +353,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-31T11:26:06.637Z"
+     "last_read_at": "2027-01-01T11:39:59.029Z"
     },
     {
      "label": "Online BBA",
@@ -587,7 +587,7 @@
       "38400": "},{\\\"__typename\\\":\\\"ComponentProgramDetailsFeesItem\\\",\\\"FeesInInr\\\":\\\"[₹38,400]\\\",\\\"FeesInUSD\\\":null,\\\"Type\\\":\\\"PerSemester\\\"},{\\",
       "41700": "},{\\\"__typename\\\":\\\"ComponentProgramDetailsFeesItem\\\",\\\"FeesInInr\\\":\\\"[₹41,700]\\\",\\\"FeesInUSD\\\":null,\\\"Type\\\":\\\"PerSemester\\\"},{\\",
       "45900": "},{\\\"__typename\\\":\\\"ComponentProgramDetailsFeesItem\\\",\\\"FeesInInr\\\":\\\"[₹45,900]\\\",\\\"FeesInUSD\\\":\\\"$$840\\\",\\\"Type\\\":\\\"PerSemester\\",
-      "47100": "ester Fee. Early-Bird Scholarship Ends \\u003cspan style=\\\\\\\"color:hsl([47,100]%,51%);\\\\\\\"\\u003e31 Dec 2026.\\u003c/span\\u003e\\u00",
+      "47100": "ester Fee. Early-Bird Scholarship Ends \\u003cspan style=\\\\\\\"color:hsl([47,100]%,51%);\\\\\\\"\\u003e10 Jan 2026.\\u003c/span\\u003e\\u00",
       "47500": "},{\\\"__typename\\\":\\\"ComponentProgramDetailsFeesItem\\\",\\\"FeesInInr\\\":\\\"[₹47,500]\\\",\\\"FeesInUSD\\\":\\\"$$880\\\",\\\"Type\\\":\\\"PerSemester\\",
       "49750": "},{\\\"__typename\\\":\\\"ComponentProgramDetailsFeesItem\\\",\\\"FeesInInr\\\":\\\"[₹49,750]\\\",\\\"FeesInUSD\\\":\\\"$$1250\\\",\\\"Type\\\":\\\"PerSemester",
       "49800": "},{\\\"__typename\\\":\\\"ComponentProgramDetailsFeesItem\\\",\\\"FeesInInr\\\":\\\"[₹49,800]\\\",\\\"FeesInUSD\\\":\\\"$$1000\\\",\\\"Type\\\":\\\"PerSemester",
@@ -698,7 +698,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-31T11:26:06.637Z"
+     "last_read_at": "2027-01-01T11:39:59.029Z"
     }
    ],
    "hub_not_seen": [],
@@ -1012,7 +1012,7 @@
   {
    "id": "lovely-professional-university",
    "name": "Lovely Professional University",
-   "checked_at": "2026-12-31T11:26:06.637Z",
+   "checked_at": "2027-01-01T11:39:59.029Z",
    "pages": [
     {
      "label": "Online MBA",
@@ -1026,12 +1026,12 @@
      "context": {
       "1000": "semester and excludes the initial non-refundable registration fee of [₹ 1000] . Your achievement can fund your upskilling dream",
       "2000": "d Afghanistan. The fee indicated above includes an examination fee of [₹ 2000] per semester and excludes the initial non-refunda",
-      "40400": "dent Grant with No-Cost EMI Application Deadline: 31 st Dec '26 ₹ Fee [₹ 40,400] / Sem. No-Cost EMI available Application Deadline",
+      "40400": "udent Grant with No-Cost EMI Application Deadline: 9 th Jan '27 ₹ Fee [₹ 40,400] / Sem. No-Cost EMI available Application Deadline",
       "50000": "e Type Semester Lumpsum Payment Mode One-Time Payment EMI Actual Fee: [Rs. 50,000] Applicable Fee: Rs. 40,400 per sem You have to pa"
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-31T11:26:06.637Z"
+     "last_read_at": "2027-01-01T11:39:59.029Z"
     },
     {
      "label": "Online MCA",
@@ -1045,12 +1045,12 @@
      "context": {
       "1000": "semester and excludes the initial non-refundable registration fee of [₹ 1000] . Your achievement can fund your upskilling dream",
       "2000": "d Afghanistan. The fee indicated above includes an examination fee of [₹ 2000] per semester and excludes the initial non-refunda",
-      "32400": "dent Grant with No-Cost EMI Application Deadline: 31 st Dec '26 ₹ Fee [₹ 32,400] / Sem. No-Cost EMI available Application Deadline",
+      "32400": "udent Grant with No-Cost EMI Application Deadline: 9 th Jan '27 ₹ Fee [₹ 32,400] / Sem. No-Cost EMI available Application Deadline",
       "40000": "e Type Semester Lumpsum Payment Mode One-Time Payment EMI Actual Fee: [Rs. 40,000] Applicable Fee: Rs. 32,400 per sem You have to pa"
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-31T11:26:06.637Z"
+     "last_read_at": "2027-01-01T11:39:59.029Z"
     },
     {
      "label": "Online MCA AR/VR Game Development",
@@ -1064,12 +1064,12 @@
      "context": {
       "1000": "semester and excludes the initial non-refundable registration fee of [₹ 1000] . Your achievement can fund your upskilling dream",
       "2000": "d Afghanistan. The fee indicated above includes an examination fee of [₹ 2000] per semester and excludes the initial non-refunda",
-      "32400": "dent Grant with No-Cost EMI Application Deadline: 31 st Dec '26 ₹ Fee [₹ 32,400] / Sem. No-Cost EMI available Application Deadline",
+      "32400": "udent Grant with No-Cost EMI Application Deadline: 9 th Jan '27 ₹ Fee [₹ 32,400] / Sem. No-Cost EMI available Application Deadline",
       "40000": "e Type Semester Lumpsum Payment Mode One-Time Payment EMI Actual Fee: [Rs. 40,000] Applicable Fee: Rs. 32,400 per sem You have to pa"
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-31T11:26:06.637Z"
+     "last_read_at": "2027-01-01T11:39:59.029Z"
     },
     {
      "label": "Online BBA",
@@ -1083,12 +1083,12 @@
      "context": {
       "1000": "semester and excludes the initial non-refundable registration fee of [₹ 1000] . Your achievement can fund your upskilling dream",
       "2000": "d Afghanistan. The fee indicated above includes an examination fee of [₹ 2000] per semester and excludes the initial non-refunda",
-      "20400": "dent Grant with No-Cost EMI Application Deadline: 31 st Dec '26 ₹ Fee [₹ 20,400] / Sem. No-Cost EMI available Application Deadline",
+      "20400": "udent Grant with No-Cost EMI Application Deadline: 9 th Jan '27 ₹ Fee [₹ 20,400] / Sem. No-Cost EMI available Application Deadline",
       "25000": "e Type Semester Lumpsum Payment Mode One-Time Payment EMI Actual Fee: [Rs. 25,000] Applicable Fee: Rs. 20,400 per sem You have to pa"
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-31T11:26:06.637Z"
+     "last_read_at": "2027-01-01T11:39:59.029Z"
     },
     {
      "label": "Online BCA",
@@ -1102,12 +1102,12 @@
      "context": {
       "1000": "semester and excludes the initial non-refundable registration fee of [₹ 1000] . Your achievement can fund your upskilling dream",
       "2000": "d Afghanistan. The fee indicated above includes an examination fee of [₹ 2000] per semester and excludes the initial non-refunda",
-      "20400": "dent Grant with No-Cost EMI Application Deadline: 31 st Dec '26 ₹ Fee [₹ 20,400] / Sem. No-Cost EMI available Application Deadline",
+      "20400": "udent Grant with No-Cost EMI Application Deadline: 9 th Jan '27 ₹ Fee [₹ 20,400] / Sem. No-Cost EMI available Application Deadline",
       "25000": "e Type Semester Lumpsum Payment Mode One-Time Payment EMI Actual Fee: [Rs. 25,000] Applicable Fee: Rs. 20,400 per sem You have to pa"
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-31T11:26:06.637Z"
+     "last_read_at": "2027-01-01T11:39:59.029Z"
     }
    ],
    "hub_not_seen": [
@@ -1325,7 +1325,7 @@
   {
    "id": "chandigarh-university",
    "name": "Chandigarh University",
-   "checked_at": "2026-12-31T11:26:06.637Z",
+   "checked_at": "2027-01-01T11:39:59.029Z",
    "pages": [
     {
      "label": "Online MBA",
@@ -1354,7 +1354,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-31T11:26:06.637Z"
+     "last_read_at": "2027-01-01T11:39:59.029Z"
     },
     {
      "label": "Online BBA",
@@ -1403,7 +1403,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-31T11:26:06.637Z"
+     "last_read_at": "2027-01-01T11:39:59.029Z"
     },
     {
      "label": "Online BCA",
@@ -1432,7 +1432,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-31T11:26:06.637Z"
+     "last_read_at": "2027-01-01T11:39:59.029Z"
     },
     {
      "label": "Online MCA",
@@ -1455,7 +1455,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-31T11:26:06.637Z"
+     "last_read_at": "2027-01-01T11:39:59.029Z"
     }
    ],
    "hub_not_seen": [
@@ -1839,7 +1839,7 @@
   {
    "id": "uttaranchal-university",
    "name": "Uttaranchal University",
-   "checked_at": "2026-12-31T11:26:06.637Z",
+   "checked_at": "2027-01-01T11:39:59.029Z",
    "pages": [
     {
      "label": "Online MBA",
@@ -1870,7 +1870,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-31T11:26:06.637Z"
+     "last_read_at": "2027-01-01T11:39:59.029Z"
     },
     {
      "label": "Online MCA",
@@ -1901,7 +1901,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-31T11:26:06.637Z"
+     "last_read_at": "2027-01-01T11:39:59.029Z"
     },
     {
      "label": "Online BBA",
@@ -1932,7 +1932,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-31T11:26:06.637Z"
+     "last_read_at": "2027-01-01T11:39:59.029Z"
     },
     {
      "label": "Online BCA",
@@ -1963,7 +1963,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-31T11:26:06.637Z"
+     "last_read_at": "2027-01-01T11:39:59.029Z"
     },
     {
      "label": "Online BA",
@@ -1994,7 +1994,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-31T11:26:06.637Z"
+     "last_read_at": "2027-01-01T11:39:59.029Z"
     }
    ],
    "hub_not_seen": [],
@@ -2055,7 +2055,7 @@
   {
    "id": "alliance-university",
    "name": "Alliance University",
-   "checked_at": "2026-12-31T11:26:06.637Z",
+   "checked_at": "2027-01-01T11:39:59.029Z",
    "pages": [
     {
      "label": "Online MBA",
@@ -2082,7 +2082,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-31T11:26:06.637Z"
+     "last_read_at": "2027-01-01T11:39:59.029Z"
     },
     {
      "label": "Online BBA",
@@ -2109,7 +2109,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-31T11:26:06.637Z"
+     "last_read_at": "2027-01-01T11:39:59.029Z"
     },
     {
      "label": "Online BCom (Hons)",
@@ -2138,7 +2138,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-31T11:26:06.637Z"
+     "last_read_at": "2027-01-01T11:39:59.029Z"
     }
    ],
    "hub_not_seen": [
@@ -2193,7 +2193,7 @@
   {
    "id": "dy-patil-university-pune",
    "name": "DY Patil University (Pune)",
-   "checked_at": "2026-12-31T11:26:06.637Z",
+   "checked_at": "2027-01-01T11:39:59.029Z",
    "pages": [
     {
      "label": "Fee structure",
@@ -2234,7 +2234,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-31T11:26:06.637Z"
+     "last_read_at": "2027-01-01T11:39:59.029Z"
     },
     {
      "label": "Online MBA",
@@ -2255,7 +2255,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-31T11:26:06.637Z"
+     "last_read_at": "2027-01-01T11:39:59.029Z"
     },
     {
      "label": "MBA for Working Professionals",
@@ -2274,7 +2274,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-31T11:26:06.637Z"
+     "last_read_at": "2027-01-01T11:39:59.029Z"
     },
     {
      "label": "Online MCA",
@@ -2295,7 +2295,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-31T11:26:06.637Z"
+     "last_read_at": "2027-01-01T11:39:59.029Z"
     },
     {
      "label": "Online BBA",
@@ -2324,7 +2324,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-31T11:26:06.637Z"
+     "last_read_at": "2027-01-01T11:39:59.029Z"
     },
     {
      "label": "Online BCA",
@@ -2347,7 +2347,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-31T11:26:06.637Z"
+     "last_read_at": "2027-01-01T11:39:59.029Z"
     },
     {
      "label": "Online BCom",
@@ -2364,7 +2364,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-31T11:26:06.637Z"
+     "last_read_at": "2027-01-01T11:39:59.029Z"
     }
    ],
    "hub_not_seen": [
@@ -2602,7 +2602,7 @@
   {
    "id": "manipal-university-jaipur",
    "name": "Manipal University Jaipur",
-   "checked_at": "2026-12-31T11:26:06.637Z",
+   "checked_at": "2027-01-01T11:39:59.029Z",
    "pages": [
     {
      "label": "Online MBA (MUJ)",
@@ -2633,7 +2633,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-31T11:26:06.637Z"
+     "last_read_at": "2027-01-01T11:39:59.029Z"
     },
     {
      "label": "Online MCA (MUJ)",
@@ -2664,7 +2664,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-31T11:26:06.637Z"
+     "last_read_at": "2027-01-01T11:39:59.029Z"
     },
     {
      "label": "Online BCA (MUJ)",
@@ -2693,7 +2693,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-31T11:26:06.637Z"
+     "last_read_at": "2027-01-01T11:39:59.029Z"
     },
     {
      "label": "Online BCom (MUJ)",
@@ -2722,7 +2722,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-31T11:26:06.637Z"
+     "last_read_at": "2027-01-01T11:39:59.029Z"
     }
    ],
    "hub_not_seen": [
@@ -2910,7 +2910,7 @@
   {
    "id": "shoolini-university",
    "name": "Shoolini University",
-   "checked_at": "2026-12-31T11:26:06.637Z",
+   "checked_at": "2027-01-01T11:39:59.029Z",
    "pages": [
     {
      "label": "Online MBA",
@@ -2943,7 +2943,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-31T11:26:06.637Z"
+     "last_read_at": "2027-01-01T11:39:59.029Z"
     },
     {
      "label": "MBA Premium",
@@ -2962,7 +2962,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-31T11:26:06.637Z"
+     "last_read_at": "2027-01-01T11:39:59.029Z"
     },
     {
      "label": "Online BBA",
@@ -2991,7 +2991,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-31T11:26:06.637Z"
+     "last_read_at": "2027-01-01T11:39:59.029Z"
     },
     {
      "label": "Online BCA",
@@ -3020,7 +3020,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-31T11:26:06.637Z"
+     "last_read_at": "2027-01-01T11:39:59.029Z"
     },
     {
      "label": "Online BCom (Hons)",
@@ -3037,7 +3037,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-31T11:26:06.637Z"
+     "last_read_at": "2027-01-01T11:39:59.029Z"
     },
     {
      "label": "Online MCA",
@@ -3066,7 +3066,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-31T11:26:06.637Z"
+     "last_read_at": "2027-01-01T11:39:59.029Z"
     },
     {
      "label": "Online MSc Data Science",
@@ -3083,7 +3083,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-31T11:26:06.637Z"
+     "last_read_at": "2027-01-01T11:39:59.029Z"
     }
    ],
    "hub_not_seen": [
@@ -3282,7 +3282,7 @@
   {
    "id": "sikkim-manipal-university",
    "name": "Sikkim Manipal University",
-   "checked_at": "2026-12-31T11:26:06.637Z",
+   "checked_at": "2027-01-01T11:39:59.029Z",
    "pages": [
     {
      "label": "Online MBA",
@@ -3299,7 +3299,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-31T11:26:06.637Z"
+     "last_read_at": "2027-01-01T11:39:59.029Z"
     },
     {
      "label": "MBA fee table",
@@ -3327,7 +3327,7 @@
       292000
      ],
      "context": {
-      "1500": "te of admission 31st Dec 2026 Application fee INR 500 for MUJ & SMU & [INR 1500] for MAHE Admission fee Students must pay a full s",
+      "1500": "ate of admission 2nd Jan 2027 Application fee INR 500 for MUJ & SMU & [INR 1500] for MAHE Admission fee Students must pay a full s",
       "4500": "r Fee Payment INR 30,000 INR 27,000 10% discount No-cost EMI Starting [INR 4,500]/ Month 12/6-month tenure An additional non-refund",
       "6517": "r Fee Payment INR 46,000 INR 39,100 15% discount No-cost EMI Starting [INR 6,517]/ Month 18/12/6-month tenure An additional non-ref",
       "12167": "ount Semester Fee Payment INR 73,000 No discount No-cost EMI Starting [INR 12,167]/ Month 24/18/12/6-month tenure An additional non-",
@@ -3350,7 +3350,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-31T11:26:06.637Z"
+     "last_read_at": "2027-01-01T11:39:59.029Z"
     },
     {
      "label": "Online BBA",
@@ -3373,7 +3373,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-31T11:26:06.637Z"
+     "last_read_at": "2027-01-01T11:39:59.029Z"
     },
     {
      "label": "Online MCA",
@@ -3390,7 +3390,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-31T11:26:06.637Z"
+     "last_read_at": "2027-01-01T11:39:59.029Z"
     },
     {
      "label": "Online BCom",
@@ -3407,7 +3407,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2026-12-31T11:26:06.637Z"
+     "last_read_at": "2027-01-01T11:39:59.029Z"
     }
    ],
    "hub_not_seen": [
